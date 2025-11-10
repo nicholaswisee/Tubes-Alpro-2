@@ -1,10 +1,10 @@
 #include "adt/main.h"
 
 int main() {
-    // Initialize();
-    // STARTCMD();
-    // STARTLINE();
-    STARTWORD();
-    // ClosePita();
+    Initialize();
+    do {
+        STARTCMD();
+    } while (!str_cmp("quit",currentWord.TabWord));
+    ClosePita();
     return 0;
 }

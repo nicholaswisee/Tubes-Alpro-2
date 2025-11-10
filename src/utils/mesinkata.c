@@ -92,7 +92,7 @@ void CopyWord(char type[]){
          break;
       }
       else if (currentChar == '\n'){
-         printf("[ERROR] : Perintah harus diakhiri ';'\n"); //tidak perlu clear pita karena udh bersih (kalau clear lgi bakal error)
+         printf("[ERROR] : Input harus diakhiri ';'\n"); //tidak perlu clear pita karena udh bersih (kalau clear lgi bakal error)
          InvalidInput = true;
          break;
       }
