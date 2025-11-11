@@ -1,0 +1,1 @@
+// TO-DO: Implementasi ADT Khusus (e.g. POST, FEEDS, ...)
