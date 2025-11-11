@@ -3,14 +3,21 @@
 
 
 //===== COUNT THE LENGTH OF A STRING =====
-int str_len (char str[]);
+int StrLen (char str[]);
 
 //===== COMPARE 2 STRING (CASE SENSITIVE) =====
-boolean str_cmp (char str1[], char str2[]);
+boolean StrCaseCmp (char str1[], char str2[]);
+
+//===== Compare 2 String (Case InSensitive) =====
+boolean StrCmp(char str1[], char str2[]);
 
 //===== COPY STR1 TO STR2 =====
-void str_cpy(char str1[], char str2[]);
+void StrCpy(char str1[], char str2[]);
 
 //===== CLEAR STRING =====
-void str_clr(char str[]);
+void StrClr(char str[]);
+
+//===== Print List of String =====
+void PrintLStr(char lstr[][15]);
+
 #endif
