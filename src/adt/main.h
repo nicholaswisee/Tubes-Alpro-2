@@ -3,12 +3,13 @@
 
 //Built-in Header
 #include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 //User-Defined Header
 #include "boolean.h"
 #include "string.h"
-#include "mesinkarakter.h"
-#include "mesinkata.h"
+#include "mesin.h"
 
 //Core Header
 #include "inisialisasi.h"
