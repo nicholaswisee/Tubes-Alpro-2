@@ -31,7 +31,7 @@ boolean IsEmpty(List L);
 
 int Length(List L);
 
-void Lambda(List L, void (*func)(ElType));
+void ListLambda(List L, void (*func)(ElType));
 
 
 #endif

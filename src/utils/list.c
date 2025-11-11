@@ -84,7 +84,7 @@ int Length(List L){
     return ctr;
 }
 
-void Lambda(List L, void (*func)(ElType)){
+void ListLambda(List L, void (*func)(ElType)){
     Address p = L.head;
     while (p != NULL) {
         func(p->info);
