@@ -1,4 +1,5 @@
 #include "../adt/tree.h"
+#include <stdlib.h>
 
 void CreateTree(Tree *T){
     T->root = NULL;

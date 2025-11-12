@@ -1,4 +1,5 @@
 #include "../adt/list.h"
+#include <stdlib.h>
 
 Address NewNode(ElType value){
     Address p = (Address) malloc(sizeof(Node));
