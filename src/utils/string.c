@@ -35,7 +35,7 @@ boolean StrCmp(char str1[], char str2[]){
 
 void StrCpy (char str1[], char str2[]){
     int i=0;
-    while (str1[i] != '\0' && str1[i] != '\n'){
+    while (str1[i] != '\0'){
         str2[i] = str1[i];
         i++;
     }
@@ -49,6 +49,7 @@ void StrClr(char str[]){
         i++;
     }
 }
+
 
 void PrintLStr(char lstr[][15]){
     int i=0;
@@ -72,4 +73,8 @@ void ConcatStr(char str1[], char str2[], char result[]){
         j++;
     }
     result[i] = '\0';
+}   
+
+int StrToInt(char str[]){
+    return (int) strtol(str,NULL, 10);
 }

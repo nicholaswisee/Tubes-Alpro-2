@@ -38,8 +38,8 @@ void ClosePita(){
 }
 
 void START(){
-    pita = stdin; 
-    ADV();
+   pita = stdin; 
+   ADV();
 }
 
 void ADV(){
@@ -134,18 +134,14 @@ void CopyLine(){
    int i=0;
    ClearWord(&currentWord);
    while(currentChar != MARK){
+      while(currentChar == '\0') //impossible, but just prevent the case
+         ADV();
       currentWord.tabWord[i] =  currentChar;
       i++;
       ADV();
-      if (currentChar == '\n'){
-         printf("[ERROR] : Input harus diakhiri ';'\n"); //tidak perlu clear pita karena udh bersih (kalau clear lgi bakal error)
-         ClearWord(&currentWord);
-         invalidInput = true;
-         return;
-      }
    }
-   //hilangkan spasi sebelum titik koma
-   while(currentWord.tabWord[i-1]==32){
+   //remove all spaces and \n before semicolon (;)
+   while(currentWord.tabWord[i-1]==32 || currentWord.tabWord[i-1]=='\n'){
       currentWord.tabWord[i-1] = '\0';
       i--;
    }
