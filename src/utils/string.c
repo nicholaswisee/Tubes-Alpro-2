@@ -35,7 +35,7 @@ boolean StrCmp(char str1[], char str2[]){
 
 void StrCpy (char str1[], char str2[]){
     int i=0;
-    while (str1[i] != '\0' && str1[i] != '\n'){
+    while (str1[i] != '\0'){
         str2[i] = str1[i];
         i++;
     }
@@ -50,6 +50,7 @@ void StrClr(char str[]){
     }
 }
 
+
 void PrintLStr(char lstr[][15]){
     int i=0;
     while(lstr[i][0] != '\0'){
@@ -58,3 +59,7 @@ void PrintLStr(char lstr[][15]){
     }
     printf("\n");
 }   
+
+int StrToInt(char str[]){
+    return (int) strtol(str,NULL, 10);
+}
