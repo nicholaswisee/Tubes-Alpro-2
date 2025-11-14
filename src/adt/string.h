@@ -25,4 +25,8 @@ void ConcatStr(char str1[], char str2[], char result[]);
 
 //===== Convert str to int =====
 int StrToInt(char str[]);
+
+//===== Concat String =====
+void ConcatStr(char str1[], char str2[], char result[]);
+
 #endif
