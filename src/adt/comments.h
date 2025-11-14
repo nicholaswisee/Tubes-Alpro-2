@@ -14,8 +14,30 @@ typedef struct
 
 extern List comments;
 
+//===== Get the Last Index Value on a Post =====
+int findLastCmtID(TreeAddress trAddr);
+int getLastCmtID(Address Addr);
+
+//===== Get Post Adress in Comments List =====
+Address getPostAdd(char postId[]);
+
+//===== Recursively find the address of Comment node ======
+TreeAddress findCommentNode(TreeAddress node, int id);
+
+//====== get the address of CommentNode for a specific post ======
+TreeAddress getCommentAddr(Address addr, char comId[]);
+
 //===== Write Comments function =====
-Comment WriteComment(char postId[], char comId[]);
+Comment* WriteComment(char postId[], char comId[]);
+
+//===== Dummy Comments as Root =====
+Tree *DummyComment(char postId[]);
+
+//===== Add Comment to list ======
+void AddComment(char postId[], char comId[]);
+
+//===== Print Comments on a post =====
+void PrintComments(TreeAddress node, int indent);
 
 
 //===== Main function of Comments =====
