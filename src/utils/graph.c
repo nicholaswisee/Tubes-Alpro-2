@@ -1,7 +1,7 @@
 #include "../adt/graph.h"
 #include <stdlib.h>
 
-EdgeNode* createEdgeNode(int dest) {
+EdgeNode* CreateEdgeNode(int dest) {
     EdgeNode* newNode = (EdgeNode*) malloc(sizeof(EdgeNode));
     if (!newNode) return NULL;
     newNode->dest = dest;
@@ -9,7 +9,7 @@ EdgeNode* createEdgeNode(int dest) {
     return newNode;
 }
 
-Graph* createGraph(int n) {
+Graph* CreateGraph(int n) {
     Graph* g = (Graph*) malloc(sizeof(Graph));
     if (!g) return NULL;
 
@@ -32,7 +32,7 @@ Graph* createGraph(int n) {
     return g;
 }
 
-void destroyGraph(Graph* g) {
+void DestroyGraph(Graph* g) {
     if (!g) return;
 
     for (int i = 0; i < g->numVertices; i++) {
@@ -49,7 +49,7 @@ void destroyGraph(Graph* g) {
     free(g);
 }
 
-void addEdge(Graph* g, int v1, int v2) {
+void AddEdge(Graph* g, int v1, int v2) {
     if (!g || v1 >= g->numVertices || v2 >= g->numVertices) return;
 
     // Avoid duplicate edges
@@ -60,7 +60,7 @@ void addEdge(Graph* g, int v1, int v2) {
     g->adjLists[v1] = newNode;	
 }
 
-void removeEdge(Graph* g, int v1, int v2) {
+void RemoveEdge(Graph* g, int v1, int v2) {
     if (!g || v1 >= g->numVertices || v2 >= g->numVertices) return;
 
     EdgeNode** curr = &g->adjLists[v1];
@@ -75,7 +75,7 @@ void removeEdge(Graph* g, int v1, int v2) {
     }
 }
 
-boolean hasEdge(Graph* g, int v1, int v2) {
+boolean HasEdge(Graph* g, int v1, int v2) {
     if (!g || v1 >= g->numVertices || v2 >= g->numVertices) return false;
 
     EdgeNode* curr = g->adjLists[v1];
@@ -87,7 +87,7 @@ boolean hasEdge(Graph* g, int v1, int v2) {
     return false;
 }
 
-void printGraph(Graph* g) {
+void PrintGraph(Graph* g) {
     if (!g) return;
     for (int i = 0; i < g->numVertices; i++) {
         printf("Vertex %d ->", i);

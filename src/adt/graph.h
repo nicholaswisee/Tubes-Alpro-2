@@ -19,25 +19,24 @@ typedef struct {
 } Graph;
 
 // Create single adjacency list element
-EdgeNode* createEdgeNode(int dest);
+EdgeNode* CreateEdgeNode(int dest);
 
 // Create a directed graph with n vertices
-Graph* createGraph(int n);
+Graph* CreateGraph(int n);
 
 // Destroy a graph and free all memory
-void destroyGraph(Graph* g);
+void DestroyGraph(Graph* g);
 
 // Add a directed edge v1 → v2
-void addEdge(Graph* g, int v1, int v2);
+void AddEdge(Graph* g, int v1, int v2);
 
 // Remove a directed edge v1 → v2
-void removeEdge(Graph* g, int v1, int v2);
+void RemoveEdge(Graph* g, int v1, int v2);
 
 // Check if edge v1 → v2 exists
-boolean hasEdge(Graph* g, int v1, int v2);
+boolean HasEdge(Graph* g, int v1, int v2);
 
 // Print graph adjacency list
-void printGraph(Graph* g);
-
+void PrintGraph(Graph* g);
 
 #endif
