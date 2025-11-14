@@ -9,7 +9,7 @@ int main() {
            if(currentCmd.sumAtt != 2)
                 printf("[ERROR] : Hanya terdapat 2 attribut pada perintah ini.\n");
             else
-                WriteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
+                MainComments(currentCmd.attribute[0],currentCmd.attribute[1]);
         }
         else if(StrCmp("quit",currentCmd.cmd) ){
             if(currentCmd.sumAtt != 0)
