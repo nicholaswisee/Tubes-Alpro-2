@@ -10,6 +10,10 @@
 #include "boolean.h"
 #include "string.h"
 #include "mesin.h"
+#include "tree.h"
+#include "list.h"
+#include "graph.h"
+#include "comments.h"
 
 //Core Header
 #include "inisialisasi.h"

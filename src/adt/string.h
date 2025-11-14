@@ -20,4 +20,6 @@ void StrClr(char str[]);
 //===== Print List of String =====
 void PrintLStr(char lstr[][15]);
 
+//===== Convert str to int =====
+int StrToInt(char str[]);
 #endif

@@ -44,6 +44,7 @@ void DeleteFirst(List *L, ElType *value){
             *value = p->info;
         }
         L->head = L->head->next;
+        free(p->info); //TODO : pastiin semua infonya pake malloc
         free(p);
     }
 }
@@ -66,7 +67,7 @@ void DeleteLast(List *L, ElType *value){
         } else {
             q->next = NULL;
         }
-
+        free(p->info); //TODO : pastiin semua infonya pake malloc
         free(p);
     }
 }

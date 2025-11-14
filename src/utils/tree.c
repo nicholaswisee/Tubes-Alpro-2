@@ -38,7 +38,7 @@ void DeleteSubtree(TreeAddress node){
         DeleteSubtree(p);
         p = q;
     }
-
+    free(node->info);//TODO : Semua info HARUS malloc (PASTIIN ULANG)
     free(node);
 }
 
