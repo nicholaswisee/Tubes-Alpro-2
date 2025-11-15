@@ -1,4 +1,5 @@
 #include "graph.h"
+
 #include <stdlib.h>
 
 // EdgeNode* CreateEdgeNode(int dest) {
@@ -57,7 +58,7 @@
 
 //     EdgeNode* newNode = createEdgeNode(v2);
 //     newNode->next = g->adjLists[v1];
-//     g->adjLists[v1] = newNode;	
+//     g->adjLists[v1] = newNode;
 // }
 
 // void RemoveEdge(Graph* g, int v1, int v2) {

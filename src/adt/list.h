@@ -15,23 +15,22 @@ typedef struct {
     Address head;
 } List;
 
-Address NewNode(ElType val);
+Address NewNode (ElType val);
 
-void CreateList(List *L);
+void CreateList (List* L);
 
-void InsertFirst(List *L, ElType val);
+void InsertFirst (List* L, ElType val);
 
-void InsertLast(List *L, ElType val);
+void InsertLast (List* L, ElType val);
 
-void DeleteFirst(List *L, ElType *val);
+void DeleteFirst (List* L, ElType* val);
 
-void DeleteAll(List *L, ElType *val);
+void DeleteAll (List* L, ElType* val);
 
-boolean IsEmpty(List L);
+boolean IsEmpty (List L);
 
-int Length(List L);
+int Length (List L);
 
-void ListLambda(List L, void (*func)(ElType));
-
+void ListLambda (List L, void (*func) (ElType));
 
 #endif

@@ -1,10 +1,7 @@
 BasedOnStyle: LLVM
 
 SpaceBeforeParens: Always
-SpaceBeforeParensOptions:
-  AfterControlStatements: Always
-  AfterFunctionDeclarationName: Always
-  AfterFunctionDefinitionName: Always
+
 IndentWidth: 4
 UseTab: Never
 
@@ -12,4 +9,5 @@ BreakBeforeBraces: Attach
 AllowShortBlocksOnASingleLine: Never
 
 PointerAlignment: Left
+
 ColumnLimit: 120

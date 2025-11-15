@@ -1,18 +1,16 @@
 #include "../adt/main.h"
 
-
-void Initialize(){
+void Initialize () {
     struct stat info;
 
-    printf("================================================================\n");
-    printf("Selamat datang di Groddit! \n");
-    printf("Masukkan folder konfigurasi untuk dimuat : ");
-    STARTLINE();
-    if (stat(currentWord.tabWord,&info)==0 && S_ISDIR(info.st_mode)){
-        printf("Folder konfigurasi berhasil dimuat.\n");
+    printf ("================================================================\n");
+    printf ("Selamat datang di Groddit! \n");
+    printf ("Masukkan folder konfigurasi untuk dimuat : ");
+    STARTLINE ();
+    if (stat (currentWord.tabWord, &info) == 0 && S_ISDIR (info.st_mode)) {
+        printf ("Folder konfigurasi berhasil dimuat.\n");
+    } else {
+        printf ("[ERROR] : Folder tidak ditemukan.\n");
     }
-    else{
-        printf("[ERROR] : Folder tidak ditemukan.\n");
-    }
-    printf("================================================================\n");
+    printf ("================================================================\n");
 }
