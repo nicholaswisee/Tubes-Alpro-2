@@ -1,6 +1,6 @@
 /* File: mesinkata.h */
 /* Definisi Mesin Word: Model Akuisisi Versi I */
-#include "../adt/main.h"
+#include "main.h"
 
 boolean endWord;
 boolean invalidInput;

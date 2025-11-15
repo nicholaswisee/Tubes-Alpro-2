@@ -1,4 +1,4 @@
-#include "../adt/list.h"
+#include "list.h"
 #include <stdlib.h>
 
 Address NewNode(ElType value){

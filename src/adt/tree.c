@@ -1,4 +1,4 @@
-#include "../adt/tree.h"
+#include "tree.h"
 #include <stdlib.h>
 
 void CreateTree(Tree *T){

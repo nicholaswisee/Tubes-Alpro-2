@@ -1,4 +1,4 @@
-#include "../adt/graph.h"
+#include "graph.h"
 #include <stdlib.h>
 
 EdgeNode* CreateEdgeNode(int dest) {

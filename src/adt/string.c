@@ -1,4 +1,4 @@
-#include "../adt/main.h"
+#include "main.h"
 
 
 int StrLen(char str[]){
