@@ -42,6 +42,16 @@ void StrCpy (char str1[], char str2[]){
     str2[i] = '\0';
 }
 
+void StrNCpy(const char *str1, char *str2, int size){
+    if(size <= 0) return;
+    int i = 0;
+    while (i < size - 1 && str1[i] != '\0') {
+        str2[i] = str1[i];
+        i++;
+    }
+    str2[i] = '\0';
+}
+
 void StrClr(char str[]){
     int i=0;
     while(str[i]!='\0'){
