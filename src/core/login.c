@@ -2,16 +2,16 @@
 
 #include <stdio.h>
 
-void login_userLogin () {
+void login_userLogin() {
     if (loginStatus) {
-        printf ("Anda sudah login sebagai %s\n", currentUser.username);
+        printf("Anda sudah login sebagai %s\n", currentUser.username);
         return;
     }
-    printf ("Masukkan username:\n");
-    STARTLINE ();
+    printf("Masukkan username:\n");
+    STARTLINE();
 
     if (currentWord.length == 0) {
-        printf ("Username tidak boleh kosong!\n");
+        printf("Username tidak boleh kosong!\n");
         return;
     }
 
@@ -21,8 +21,8 @@ void login_userLogin () {
     }
     username[currentWord.length] = '\0';
 
-    printf ("Masukkan kata sandi:\n");
-    STARTLINE ();
+    printf("Masukkan kata sandi:\n");
+    STARTLINE();
 
     char password[21];
     for (int i = 0; i < currentWord.length; i++) {
@@ -34,7 +34,7 @@ void login_userLogin () {
     boolean found = false;
 
     while (temp != NULL) {
-        if (StrCmp (temp->value.username, username) && StrCmp (temp->value.password, password)) {
+        if (StrCmp(temp->value.username, username) && StrCmp(temp->value.password, password)) {
             // Login berhasil
             currentUser = temp->value;
             loginStatus = true;
@@ -45,9 +45,9 @@ void login_userLogin () {
     }
 
     if (found) {
-        printf ("\nLogin berhasil, selamat datang di Groddit!\n");
+        printf("\nLogin berhasil, selamat datang di Groddit!\n");
     } else {
-        printf ("\nLogin gagal, username atau password yang dimasukkan tidak "
-                "valid.\n");
+        printf("\nLogin gagal, username atau password yang dimasukkan tidak "
+               "valid.\n");
     }
 }

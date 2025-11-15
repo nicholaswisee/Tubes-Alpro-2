@@ -2,10 +2,10 @@
 
 #include <stdlib.h>
 
-void CreateTree (Tree* T) { T->root = NULL; }
+void CreateTree(Tree* T) { T->root = NULL; }
 
-TreeAddress NewTreeNode (ElType value) {
-    TreeAddress p = (TreeAddress)malloc (sizeof (TreeNode));
+TreeAddress NewTreeNode(ElType value) {
+    TreeAddress p = (TreeAddress)malloc(sizeof(TreeNode));
     if (p != NULL) {
         p->info = value;
         p->first = NULL;
@@ -14,7 +14,7 @@ TreeAddress NewTreeNode (ElType value) {
     return p;
 }
 
-void AddChild (TreeAddress parent, TreeAddress child) {
+void AddChild(TreeAddress parent, TreeAddress child) {
     if (parent == NULL || child == NULL)
         return;
 
@@ -29,31 +29,31 @@ void AddChild (TreeAddress parent, TreeAddress child) {
     }
 }
 
-void DeleteSubtree (TreeAddress node) {
+void DeleteSubtree(TreeAddress node) {
     if (node == NULL)
         return;
 
     TreeAddress p = node->first;
     while (p != NULL) {
         TreeAddress q = p->next;
-        DeleteSubtree (p);
+        DeleteSubtree(p);
         p = q;
     }
-    free (node->info); // TODO : Semua info HARUS malloc (PASTIIN ULANG)
-    free (node);
+    free(node->info); // TODO : Semua info HARUS malloc (PASTIIN ULANG)
+    free(node);
 }
 
-boolean IsTreeEmpty (Tree T) { return T.root == NULL; }
+boolean IsTreeEmpty(Tree T) { return T.root == NULL; }
 
-void TreeLambda (TreeAddress node, void (*func) (ElType)) {
+void TreeLambda(TreeAddress node, void (*func)(ElType)) {
     if (node == NULL || func == NULL)
         return;
 
-    func (node->info);
+    func(node->info);
 
     TreeAddress p = node->first;
     while (p != NULL) {
-        TreeLambda (p, func);
+        TreeLambda(p, func);
         p = p->next;
     }
 }

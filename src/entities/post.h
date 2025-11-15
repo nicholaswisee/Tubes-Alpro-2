@@ -17,25 +17,25 @@ typedef struct {
 extern List posts;
 
 /* Membuat Post baru */
-Post* CreatePost (const char* postId, const char* subgrodditId, const char* authorId, const char* title,
-                  const char* content);
+Post* CreatePost(const char* postId, const char* subgrodditId, const char* authorId, const char* title,
+                 const char* content);
 
 /* Mencari Post berdasarkan postId */
-Post* GetPostById (const char* postId);
+Post* GetPostById(const char* postId);
 
 /* Mencari Post berdasarkan title */
-Post* GetPostByTitle (const char* title);
+Post* GetPostByTitle(const char* title);
 
 /* Menambahkan Post ke dalam List */
-void InsertPost (Post* p);
+void InsertPost(Post* p);
 
 /* Menampilkan Post berdasarkan postId */
-void ViewPost (const char* postId);
+void ViewPost(const char* postId);
 
 /* Menghapus Post berdasarkan postId */
-boolean DeletePost (const char* postId);
+boolean DeletePost(const char* postId);
 
 /* Mengecek apakah Post ada pada List atau tidak */
-boolean PostExists (const char* postId);
+boolean PostExists(const char* postId);
 
 #endif

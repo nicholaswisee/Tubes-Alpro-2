@@ -4,36 +4,36 @@
 
 // boolean loginStatus = false;
 
-void register_userRegister () {
+void register_userRegister() {
     if (loginStatus) {
-        printf ("Anda tidak dapat melakukan registrasi karena telah login sebagai "
-                "%s\n",
-                currentUser.username);
+        printf("Anda tidak dapat melakukan registrasi karena telah login sebagai "
+               "%s\n",
+               currentUser.username);
         return;
     }
 
-    if (!user_canCreateUser (&userList)) {
-        printf ("Maaf, jumlah user sudah mencapai batas maksimal. ");
+    if (!user_canCreateUser(&userList)) {
+        printf("Maaf, jumlah user sudah mencapai batas maksimal. ");
         return;
     }
 
-    printf ("Masukkan username:\n");
-    STARTLINE ();
+    printf("Masukkan username:\n");
+    STARTLINE();
 
     if (currentWord.length == 0) {
-        printf ("Username tidak boleh kosong!\n");
+        printf("Username tidak boleh kosong!\n");
         return;
     }
 
     if (currentWord.length > 255) {
-        printf ("Username maksimal 255 karakter!\n");
+        printf("Username maksimal 255 karakter!\n");
         return;
     }
 
     // Cek spasi
     for (int i = 0; i < currentWord.length; i++) {
         if (currentWord.tabWord[i] == ' ') {
-            printf ("Username tidak boleh mengandung spasi!\n");
+            printf("Username tidak boleh mengandung spasi!\n");
             return;
         }
     }
@@ -44,17 +44,17 @@ void register_userRegister () {
     }
     username[currentWord.length] = '\0';
 
-    if (user_isUserExist (&userList, username)) {
-        printf ("Maaf, username %s sudah terdaftar :(. ", username);
-        printf ("Harap pilih username yang lain.\n");
+    if (user_isUserExist(&userList, username)) {
+        printf("Maaf, username %s sudah terdaftar :(. ", username);
+        printf("Harap pilih username yang lain.\n");
         return;
     }
 
-    printf ("Masukkan kata sandi:\n");
-    STARTLINE ();
+    printf("Masukkan kata sandi:\n");
+    STARTLINE();
 
     if (currentWord.length < 8 || currentWord.length > 20) {
-        printf ("Kata sandi harus 8-20 karakter!\n");
+        printf("Kata sandi harus 8-20 karakter!\n");
         return;
     }
 
@@ -64,11 +64,11 @@ void register_userRegister () {
     }
     password[currentWord.length] = '\0';
 
-    if (user_createUser (username, password, &userList)) {
-        printf ("\nAkun dengan username %s berhasil didaftarkan! ", username);
-        printf ("Silahkan gunakan perintah LOGIN untuk mengakses fitur-fitur "
-                "Groddit\n");
+    if (user_createUser(username, password, &userList)) {
+        printf("\nAkun dengan username %s berhasil didaftarkan! ", username);
+        printf("Silahkan gunakan perintah LOGIN untuk mengakses fitur-fitur "
+               "Groddit\n");
     } else {
-        printf ("Gagal membuat user!\n");
+        printf("Gagal membuat user!\n");
     }
 }

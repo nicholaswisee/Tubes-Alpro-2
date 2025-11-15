@@ -26,42 +26,42 @@ extern char currentChar;
 extern boolean EOP;
 
 //===== Close Pita =====
-void ClosePita ();
+void ClosePita();
 
 //===== Flush Pita =====
-void ClearPita ();
+void ClearPita();
 
 //===== Clear Command =====
-void ClearCmd (Command* cmd);
+void ClearCmd(Command* cmd);
 
 //===== Clear Word ======
-void ClearWord (Word* w);
+void ClearWord(Word* w);
 
 //===== Copy each word from STDIN =====
-void CopyWord ();
+void CopyWord();
 
 //===== Copy a full line from STDIN =====
-void CopyLine ();
+void CopyLine();
 
 //===== Initialize pita as STDIN and start reading =====
-void START ();
+void START();
 
 //===== Read next char in STDIN =====
-void ADV ();
+void ADV();
 
 //===== Ignore Blanks (' ') while reading STDIN
-void IgnoreBlanks ();
+void IgnoreBlanks();
 
 //===== INITIALIZE COMMAND READING =====
-void STARTCMD ();
+void STARTCMD();
 
 //===== INITIALIZE LINE READING
-void STARTLINE ();
+void STARTLINE();
 
 //===== Initialize Word Reading
-void STARTWORD ();
+void STARTWORD();
 
 //===== Read Next Word =====
-void ADVWORD ();
+void ADVWORD();
 
 #endif

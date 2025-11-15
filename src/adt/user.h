@@ -31,25 +31,25 @@ extern boolean loginStatus;
 extern User currentUser;
 
 /* User */
-boolean user_canCreateUser ();
+boolean user_canCreateUser();
 
-void user_createUserId (int IdValue, char result[]);
+void user_createUserId(int IdValue, char result[]);
 
-boolean user_createUser (char username[], char password[], User_list* L);
+boolean user_createUser(char username[], char password[], User_list* L);
 
-void user_setCreatedAt (char result[]);
+void user_setCreatedAt(char result[]);
 
-boolean user_isUserExist (User_list* L, char username[]);
+boolean user_isUserExist(User_list* L, char username[]);
 
-int user_parseIdValue (char user_id[]);
+int user_parseIdValue(char user_id[]);
 
 /* User_list */
-UserAddress listuser_newUser (User value);
+UserAddress listuser_newUser(User value);
 
-void listuser_createUser (User_list* L, User value);
+void listuser_createUser(User_list* L, User value);
 
-int listuser_countNeff (User_list* L);
+int listuser_countNeff(User_list* L);
 
-User listuser_findLastUser (User_list* L);
+User listuser_findLastUser(User_list* L);
 
 #endif

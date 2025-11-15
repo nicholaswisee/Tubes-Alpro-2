@@ -2,6 +2,6 @@
 #define INISIALISASI_H
 
 //===== Find Configuration Folder =====
-void Initialize ();
+void Initialize();
 
 #endif

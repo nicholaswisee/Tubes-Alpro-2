@@ -2,30 +2,30 @@
 #define STRING_H
 
 //===== COUNT THE LENGTH OF A STRING =====
-int StrLen (char str[]);
+int StrLen(char str[]);
 
 //===== COMPARE 2 STRING (CASE SENSITIVE) =====
-boolean StrCaseCmp (char str1[], char str2[]);
+boolean StrCaseCmp(char str1[], char str2[]);
 
 //===== Compare 2 String (Case InSensitive) =====
-boolean StrCmp (char str1[], char str2[]);
+boolean StrCmp(char str1[], char str2[]);
 
 //===== COPY STR1 TO STR2 =====
-void StrCpy (char str1[], char str2[]);
+void StrCpy(char str1[], char str2[]);
 
 // Copy str1 to str2 with specific size
-void StrNCpy (const char* str1, char* str2, int size);
+void StrNCpy(const char* str1, char* str2, int size);
 
 //===== CLEAR STRING =====
-void StrClr (char str[]);
+void StrClr(char str[]);
 
 //===== Print List of String =====
-void PrintLStr (char lstr[][15]);
+void PrintLStr(char lstr[][15]);
 
 //===== Concat String =====
-void ConcatStr (char str1[], char str2[], char result[]);
+void ConcatStr(char str1[], char str2[], char result[]);
 
 //===== Convert str to int =====
-int StrToInt (char str[]);
+int StrToInt(char str[]);
 
 #endif

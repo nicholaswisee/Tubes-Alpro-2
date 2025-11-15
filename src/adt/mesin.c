@@ -10,116 +10,116 @@ static FILE* pita;
 char currentChar;
 boolean EOP;
 
-void IgnoreBlanks () {
+void IgnoreBlanks() {
     while (currentChar == BLANK) {
-        ADV (); // if blank (' ') read next char
+        ADV(); // if blank (' ') read next char
     }
 }
 
-void ClearWord (Word* w) {
-    StrClr (w->tabWord);
+void ClearWord(Word* w) {
+    StrClr(w->tabWord);
     w->length = 0;
 }
 
-void ClearPita () {
+void ClearPita() {
     int c;
-    while ((c = getchar ()) != '\n' && c != MARK)
+    while ((c = getchar()) != '\n' && c != MARK)
         ; // clear newline
 }
-void ClearCmd (Command* cmd) {
-    StrClr (cmd->cmd);
+void ClearCmd(Command* cmd) {
+    StrClr(cmd->cmd);
     for (int i = 0; i < cmd->sumAtt; i++) {
-        StrClr (cmd->attribute[i]);
+        StrClr(cmd->attribute[i]);
     }
     cmd->sumAtt = 0;
 }
-void ClosePita () { fclose (pita); }
+void ClosePita() { fclose(pita); }
 
-void START () {
+void START() {
     pita = stdin;
-    ADV ();
+    ADV();
 }
 
-void ADV () { fscanf (pita, "%c", &currentChar); }
+void ADV() { fscanf(pita, "%c", &currentChar); }
 
-void STARTCMD () {
+void STARTCMD() {
     do {
-        ClearCmd (&currentCmd);
-        printf (">> ");
-        STARTWORD ();
+        ClearCmd(&currentCmd);
+        printf(">> ");
+        STARTWORD();
         int position = 0;
         currentCmd.sumAtt = 0;
         while (!endWord) {
             // printf("%d : Posisi\n",position);
             if (position == 0) {
-                StrCpy (currentWord.tabWord, currentCmd.cmd);
+                StrCpy(currentWord.tabWord, currentCmd.cmd);
                 // printf("%s : currword\n",currentCmd.cmd);
             } else {
-                StrCpy (currentWord.tabWord, currentCmd.attribute[currentCmd.sumAtt]);
+                StrCpy(currentWord.tabWord, currentCmd.attribute[currentCmd.sumAtt]);
                 // printf("[DEBUG] current atribute :
                 // %s\n",currentCmd.attribute[currentCmd.sumAtt]);
                 currentCmd.sumAtt++;
             }
             // printf("%d : Posisi\n",position);
             position++;
-            ADVWORD ();
+            ADVWORD();
         }
     } while (invalidInput);
 }
 
-void STARTLINE () {
+void STARTLINE() {
     do {
-        ClearWord (&currentWord);
-        printf ("> ");
-        START ();
+        ClearWord(&currentWord);
+        printf("> ");
+        START();
         endWord = false;
-        CopyLine ();
+        CopyLine();
     } while (invalidInput);
 }
 
-void STARTWORD () {
-    START ();
-    IgnoreBlanks ();
+void STARTWORD() {
+    START();
+    IgnoreBlanks();
     if (currentChar == MARK) {
         invalidInput = false;
         endWord = true;
-        ClearPita ();
+        ClearPita();
     } else {
         endWord = false;
-        CopyWord ();
+        CopyWord();
     }
 }
 
-void ADVWORD () {
-    IgnoreBlanks ();
+void ADVWORD() {
+    IgnoreBlanks();
     if (currentChar == MARK) {
         invalidInput = false;
         endWord = true;
-        ClearPita ();
+        ClearPita();
     } else {
         endWord = false;
-        CopyWord ();
+        CopyWord();
     }
 }
 
-void CopyWord () {
+void CopyWord() {
     int i = 0;
-    ClearWord (&currentWord); // clear isi dari currentWord agar tidak overlap
+    ClearWord(&currentWord); // clear isi dari currentWord agar tidak overlap
     while (currentChar != MARK && currentChar != BLANK) {
         currentWord.tabWord[i] = currentChar;
         i++;
         if (currentChar == '\n') {
-            printf ("[ERROR] : Input harus diakhiri ';'\n"); // tidak perlu clear
-                                                             // pita karena udh
-                                                             // bersih (kalau clear
-                                                             // lgi bakal error)
-            ClearCmd (&currentCmd);
-            ClearWord (&currentWord);
+            printf("[ERROR] : Input harus diakhiri ';'\n"); // tidak perlu clear
+                                                            // pita karena udh
+                                                            // bersih (kalau clear
+                                                            // lgi bakal error)
+            ClearCmd(&currentCmd);
+            ClearWord(&currentWord);
             endWord = true;
             invalidInput = true;
             break;
         }
-        ADV ();
+        ADV();
     }
     if (currentChar == MARK) {
         invalidInput = false;
@@ -127,15 +127,15 @@ void CopyWord () {
     currentWord.length = i;
 }
 
-void CopyLine () {
+void CopyLine() {
     int i = 0;
-    ClearWord (&currentWord);
+    ClearWord(&currentWord);
     while (currentChar != MARK) {
         while (currentChar == '\0') // impossible, but just prevent the case
-            ADV ();
+            ADV();
         currentWord.tabWord[i] = currentChar;
         i++;
-        ADV ();
+        ADV();
     }
     // remove all spaces and \n before semicolon (;)
     while (currentWord.tabWord[i - 1] == 32 || currentWord.tabWord[i - 1] == '\n') {
@@ -143,6 +143,6 @@ void CopyLine () {
         i--;
     }
     invalidInput = false;
-    ClearPita ();
+    ClearPita();
     currentWord.length = i; // spasi dihitung
 }

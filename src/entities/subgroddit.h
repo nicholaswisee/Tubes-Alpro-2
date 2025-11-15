@@ -15,19 +15,19 @@ extern List subgroddits;
 // Subgroddit* CreateSubgroddit(const char* id, const char* name);
 
 // Mencari subgroddit berdasarkan nama ("r/xxx")
-Subgroddit* FindSubgroddit (const char* name);
+Subgroddit* FindSubgroddit(const char* name);
 
 // Mencari subgroddit berdasarkan ID
-Subgroddit* GetSubgrodditById (const char* id);
+Subgroddit* GetSubgrodditById(const char* id);
 
 // Menambahkan subgroddit ke list global
-void InsertSubgroddit (Subgroddit* s);
+void InsertSubgroddit(Subgroddit* s);
 
 // Menghapus subgroddit berdasarkan nama
 // Return true jika berhasil
-boolean DeleteSubgroddit (const char* name);
+boolean DeleteSubgroddit(const char* name);
 
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
-boolean SubgrodditExists (const char* name);
+boolean SubgrodditExists(const char* name);
 
 // #endif

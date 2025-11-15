@@ -9,6 +9,6 @@
 
 extern boolean loginStatus;
 
-void login_userLogin ();
+void login_userLogin();
 
 #endif
