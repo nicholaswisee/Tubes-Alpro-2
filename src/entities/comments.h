@@ -1,6 +1,8 @@
 #ifndef COMMENTS_H
 #define COMMENTS_H
 
+#include "../adt/main.h"
+
 typedef struct 
 {
     char postId[20]; //Key 

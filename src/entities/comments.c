@@ -1,4 +1,4 @@
-#include "../adt/main.h"
+#include "comments.h"
 
 List comments;
 //FOR EACH LIST, MAKE A DUMMY AS HEAD OF THE TREE
