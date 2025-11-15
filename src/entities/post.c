@@ -1,4 +1,5 @@
 #include "post.h"
+#include "comments.h"
 #include "subgroddit.h"
 #include <time.h>
 
@@ -77,7 +78,13 @@ void ViewPost(const char* postId){
         printf("%s\n\n",p->content);
         printf("↑ %d   ↓ %d\n\n", p->upVotes, p->downVotes);
         printf("Komentar:\n");
-        // TO-DO: Komentar Mapping
+        Address comment = getPostAdd(p->postId);
+        if(comment){
+            Tree *commentTree = (Tree*) comment->info;
+            PrintComments(commentTree->root, 0);
+        } else {
+            printf("Belum terdapat komentar.\n");
+        }
 
     } else {
         printf("Post dengan ID %s tidak ditemukan!\n",postId);
