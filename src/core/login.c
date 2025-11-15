@@ -29,7 +29,7 @@ void login_userLogin() {
     }
     password[currentWord.length] = '\0';
 
-    Address temp = userList.head;
+    UserAddress temp = userList.head;
     boolean found = false;
 
     while(temp != NULL){

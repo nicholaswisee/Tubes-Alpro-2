@@ -6,7 +6,6 @@
 #include <time.h>
 #include "boolean.h"
 #include "string.h"
-#include "listuser.h"
 
 typedef struct user {
     char user_id[8];
@@ -16,14 +15,14 @@ typedef struct user {
     char created_at[20];
 } User;
 
-typedef struct Node* Address;
-typedef struct Node {
+typedef struct UserNode* UserAddress;
+typedef struct UserNode {
     User value;
-    Address next;
-} Node;
+    UserAddress next;
+} UserNode;
 
 typedef struct {
-    Address head;
+    UserAddress head;
 } User_list;
 
 extern User_list userList;
@@ -44,7 +43,7 @@ boolean user_isUserExist(User_list *L, char username[]);
 int user_parseIdValue(char user_id[]);
 
 /* User_list */
-Address listuser_newUser(User value);
+UserAddress listuser_newUser(User value);
 
 void listuser_createUser(User_list *L, User value);
 

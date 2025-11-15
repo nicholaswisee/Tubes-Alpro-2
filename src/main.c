@@ -1,6 +1,6 @@
 #include "adt/main.h"
 
-boolean loginStatus = false;
+// boolean loginStatus = false;
 
 int main() {
     printf("Selamat datang di Groddit!\n");
@@ -16,9 +16,10 @@ int main() {
             break;
         } else if (!loginStatus) {
             printf("[ERROR]: Anda belum melakukan login!\n");
+            
         } else { /* loginStatus = true */            
             if (StrCmp("LOGOUT", currentCmd.cmd)){
-                user_logout();
+                logout_userLogout();
             }
             else if (StrCmp("COMMENT", currentCmd.cmd)){
                 if(currentCmd.sumAtt != 2){
@@ -33,7 +34,7 @@ int main() {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }
+    }
     ClosePita();
     return 0;
-    }
 }

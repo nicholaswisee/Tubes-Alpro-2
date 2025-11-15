@@ -78,18 +78,3 @@ void ConcatStr(char str1[], char str2[], char result[]){
 int StrToInt(char str[]){
     return (int) strtol(str,NULL, 10);
 }
-
-void ConcatStr(char str1[], char str2[], char result[]){
-    int i = 0;
-    while (str1[i] != '\0' && str1[i] != '\n'){
-        result[i] = str1[i];
-        i++;
-    }
-    int j = 0;
-    while (str2[j] != '\0' && str2[j] != '\n'){
-        result[i] = str2[j];
-        i++;
-        j++;
-    }
-    result[i] = '\0';
-}
