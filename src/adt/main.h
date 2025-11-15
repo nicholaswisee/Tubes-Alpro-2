@@ -14,6 +14,8 @@
 #include "list.h"
 #include "graph.h"
 #include "comments.h"
+#include "register.h"
+#include "login.h"
 
 //Core Header
 #include "inisialisasi.h"
