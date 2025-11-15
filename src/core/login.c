@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-void login_userLogin() {
+void UserLogin() {
     if (loginStatus) {
         printf("Anda sudah login sebagai %s\n", currentUser.username);
         return;

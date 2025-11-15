@@ -9,6 +9,6 @@
 
 extern boolean loginStatus;
 
-void register_userRegister();
+void UserRegister();
 
 #endif

@@ -7,12 +7,12 @@ User_list userList = {NULL};
 boolean loginStatus = false;
 User currentUser;
 
-boolean user_canCreateUser(User_list* L) {
-    int Neff = listuser_countNeff(L);
+boolean CanCreateUser(User_list* L) {
+    int Neff = CountNeff(L);
     return Neff < MAXUSERS;
 }
 
-void user_createUserId(int IdValue, char result[]) {
+void CreateUserId(int IdValue, char result[]) {
     char idUser[4];
 
     int temp = IdValue;
@@ -34,12 +34,12 @@ void user_createUserId(int IdValue, char result[]) {
     ConcatStr("USER", idUser, result);
 }
 
-boolean user_createUser(char username[], char password[], User_list* L) {
-    if (!user_canCreateUser(L)) {
+boolean CreateUser(char username[], char password[], User_list* L) {
+    if (!CanCreateUser(L)) {
         return false;
     }
 
-    if (user_isUserExist(L, username)) {
+    if (IsUserExist(L, username)) {
         return false;
     }
 
@@ -48,29 +48,29 @@ boolean user_createUser(char username[], char password[], User_list* L) {
     if (L->head == NULL) {
         idValue = 1;
     } else {
-        User lastUser = listuser_findLastUser(L);
+        User lastUser = FindLastUser(L);
         char tempId[8];
         StrCpy(lastUser.user_id, tempId);
 
-        idValue = user_parseIdValue(tempId) + 1;
+        idValue = ParseUserIdValue(tempId) + 1;
     }
 
     char userId[8];
 
-    user_createUserId(idValue, userId);
+    CreateUserId(idValue, userId);
 
     StrCpy(userId, newUser.user_id);
     StrCpy(username, newUser.username);
     StrCpy(password, newUser.password);
     newUser.karma = 0;
-    user_setCreatedAt(newUser.created_at);
+    SetUserCreatedAt(newUser.created_at);
 
-    listuser_createUser(&userList, newUser);
+    CreateUserToUserList(&userList, newUser);
 
     return true;
 }
 
-void user_setCreatedAt(char result[]) {
+void SetUserCreatedAt(char result[]) {
     time_t now = time(NULL);
     struct tm* t = localtime(&now);
 
@@ -78,7 +78,7 @@ void user_setCreatedAt(char result[]) {
             t->tm_min, t->tm_sec);
 }
 
-boolean user_isUserExist(User_list* L, char username[]) {
+boolean IsUserExist(User_list* L, char username[]) {
     UserAddress temp = userList.head;
     while (temp != NULL) {
         if (StrCmp(temp->value.username, username)) {
@@ -88,7 +88,7 @@ boolean user_isUserExist(User_list* L, char username[]) {
     return false;
 }
 
-int user_parseIdValue(char user_id[]) {
+int ParseUserIdValue(char user_id[]) {
     int idValue = 0;
     int i = 4;
     while (user_id[i] != '\0') {
@@ -98,7 +98,7 @@ int user_parseIdValue(char user_id[]) {
     return idValue;
 }
 
-UserAddress listuser_newUser(User value) {
+UserAddress NewUser(User value) {
     UserAddress p = (UserAddress)malloc(sizeof(UserNode));
     if (p != NULL) {
         p->value = value;
@@ -107,8 +107,8 @@ UserAddress listuser_newUser(User value) {
     return p;
 }
 
-void listuser_createUser(User_list* L, User value) {
-    UserAddress p = listuser_newUser(value);
+void CreateUserToUserList(User_list* L, User value) {
+    UserAddress p = NewUser(value);
     if (p != NULL) {
         if (L->head == NULL) {
             L->head = p;
@@ -122,7 +122,7 @@ void listuser_createUser(User_list* L, User value) {
     }
 }
 
-int listuser_countNeff(User_list* L) {
+int CountNeff(User_list* L) {
     int Neff = 0;
     UserAddress temp = L->head;
     while (temp != NULL) {
@@ -132,7 +132,7 @@ int listuser_countNeff(User_list* L) {
     return Neff;
 }
 
-User listuser_findLastUser(User_list* L) {
+User FindLastUser(User_list* L) {
     UserAddress tempHead = L->head;
     while (tempHead->next != NULL) {
         tempHead = tempHead->next;

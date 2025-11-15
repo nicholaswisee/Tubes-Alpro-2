@@ -4,7 +4,7 @@
 
 // boolean loginStatus = false;
 
-void register_userRegister() {
+void UserRegister() {
     if (loginStatus) {
         printf("Anda tidak dapat melakukan registrasi karena telah login sebagai "
                "%s\n",
@@ -12,7 +12,7 @@ void register_userRegister() {
         return;
     }
 
-    if (!user_canCreateUser(&userList)) {
+    if (!CanCreateUser(&userList)) {
         printf("Maaf, jumlah user sudah mencapai batas maksimal. ");
         return;
     }
@@ -44,7 +44,7 @@ void register_userRegister() {
     }
     username[currentWord.length] = '\0';
 
-    if (user_isUserExist(&userList, username)) {
+    if (IsUserExist(&userList, username)) {
         printf("Maaf, username %s sudah terdaftar :(. ", username);
         printf("Harap pilih username yang lain.\n");
         return;
@@ -64,7 +64,7 @@ void register_userRegister() {
     }
     password[currentWord.length] = '\0';
 
-    if (user_createUser(username, password, &userList)) {
+    if (CreateUser(username, password, &userList)) {
         printf("\nAkun dengan username %s berhasil didaftarkan! ", username);
         printf("Silahkan gunakan perintah LOGIN untuk mengakses fitur-fitur "
                "Groddit\n");

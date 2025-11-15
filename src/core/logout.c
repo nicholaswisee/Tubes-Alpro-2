@@ -3,7 +3,7 @@
 
 #include "../adt/user.h"
 
-void logout_userLogout() {
+void UserLogout() {
     if (!loginStatus) {
         printf("Anda belum login! Masuk terlebih dahulu untuk dapat mengakses "
                "Groddit.\n");

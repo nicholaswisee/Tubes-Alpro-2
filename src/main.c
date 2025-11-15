@@ -8,9 +8,9 @@ int main() {
     while (1) {
         STARTCMD();
         if (StrCmp("REGISTER", currentCmd.cmd)) {
-            register_userRegister();
+            UserRegister();
         } else if (StrCmp("LOGIN", currentCmd.cmd)) {
-            login_userLogin();
+            UserLogin();
         } else if (StrCmp("QUIT", currentCmd.cmd)) {
             printf("Anda telah keluar dari program Groddit.\n");
             break;
@@ -18,7 +18,7 @@ int main() {
             printf("[ERROR]: Anda belum melakukan login!\n");
         } else { /* loginStatus = true */
             if (StrCmp("LOGOUT", currentCmd.cmd)) {
-                logout_userLogout();
+                UserLogout();
             } 
             else if (StrCmp("COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2) 
