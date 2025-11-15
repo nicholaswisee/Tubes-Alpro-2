@@ -1,15 +1,15 @@
 #include "comments.h"
 
 List comments;
-//FOR EACH LIST, MAKE A DUMMY AS HEAD OF THE TREE
+// FOR EACH LIST, MAKE A DUMMY AS HEAD OF THE TREE
 
 
 
 Comment* WriteComment(char postId[], char comId[]){
     Comment *cmt = malloc(sizeof(Comment));
     STARTLINE();
-    StrCpy(currentWord.tabWord,cmt->contents); // set Comment content
-    //TODO : SET AUTHOR ID BASED ON CURR USER ID
+    StrCpy(currentWord.tabWord, cmt->contents); // set Comment content
+    // TODO : SET AUTHOR ID BASED ON CURR USER ID
     cmt->parentCommentId = StrToInt(comId); // set ParentCOmment ID
     StrCpy(postId,cmt->postId); // set Reply PostID
     cmt->downVotes = 0; // Initiate 0
@@ -24,15 +24,15 @@ Comment* WriteComment(char postId[], char comId[]){
     return cmt;
 }
 
-Tree* DummyComment(char postId[]){
-    Tree *tr = malloc(sizeof(Tree));
+Tree* DummyComment(char postId[]) {
+    Tree* tr = malloc(sizeof(Tree));
     CreateTree(tr);
-    //make dummy data
-    Comment *cmt = malloc(sizeof(Comment));
-    cmt->commentId =0;
+    // make dummy data
+    Comment* cmt = malloc(sizeof(Comment));
+    cmt->commentId = 0;
     cmt->contents[0] = '\0';
-    StrCpy(postId,cmt->postId);
-    //make root node
+    StrCpy(postId, cmt->postId);
+    // make root node
     tr->root = NewTreeNode(cmt);
     return tr;
 }
@@ -56,12 +56,12 @@ Tree* DummyComment(char postId[]){
 //     return findLastCmtID(trAddr);
 // }
 
-Address getPostAdd(char postId[]){
+Address getPostAdd(char postId[]) {
     Address curr = comments.head;
-    while(curr != NULL){
-        Tree *tr = (Tree*) curr->info;
-        Comment *cmt = (Comment*) tr->root->info;
-        if(StrCmp(postId,cmt->postId)){
+    while (curr != NULL) {
+        Tree* tr = (Tree*)curr->info;
+        Comment* cmt = (Comment*)tr->root->info;
+        if (StrCmp(postId, cmt->postId)) {
             return curr;
         }
         curr = curr->next;
@@ -122,7 +122,7 @@ void PrintComments(TreeAddress postAddr, int indent){
     
     TreeAddress child = postAddr->first;
     while (child != NULL) {
-        PrintComments(child, indent+1);
+        PrintComments(child, indent + 1);
         child = child->next;
     }
 }

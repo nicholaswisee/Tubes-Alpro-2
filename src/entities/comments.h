@@ -3,15 +3,14 @@
 
 #include "../adt/main.h"
 
-typedef struct 
-{
-    char postId[20]; //Key 
-    int commentId; //reset for every post id
+typedef struct {
+    char postId[20]; // Key
+    int commentId;   // reset for every post id
     char authorId[20];
     int parentCommentId;
     char contents[1000];
     int upVotes;
-    int downVotes;    
+    int downVotes;
 } Comment;
 
 extern List comments;
@@ -28,7 +27,7 @@ TreeAddress getCommentAddr(Address addr, char comId[]);
 Comment* WriteComment(char postId[], char comId[]);
 
 //===== Dummy Comments as Root =====
-Tree *DummyComment(char postId[]);
+Tree* DummyComment(char postId[]);
 
 
 //===== Delete Comments =====

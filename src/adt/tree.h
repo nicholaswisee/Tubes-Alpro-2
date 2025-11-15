@@ -18,7 +18,7 @@ typedef struct {
 
 TreeAddress NewTreeNode(ElType value);
 
-void CreateTree(Tree *T);
+void CreateTree(Tree* T);
 
 void AddChild(TreeAddress parent, TreeAddress child);
 
