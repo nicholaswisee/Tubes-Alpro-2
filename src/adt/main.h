@@ -16,6 +16,7 @@
 #include "comments.h"
 #include "register.h"
 #include "login.h"
+#include "logout.h"
 
 //Core Header
 #include "inisialisasi.h"

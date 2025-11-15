@@ -3,6 +3,8 @@
 #include <stdlib.h>
 
 User_list userList = {NULL};
+boolean loginStatus = false;
+User currentUser;
 
 boolean user_canCreateUser(User_list *L) {
     int Neff = listuser_countNeff(L);
@@ -31,21 +33,16 @@ void user_createUserId(int IdValue, char result[]){
     ConcatStr("USER", idUser, result);
 }
 
-int user_parseIdValue(char user_id[]){
-    int idValue = 0;
-    int i = 4;
-    while(user_id[i] != '\0'){
-        idValue = idValue * 10 + (user_id[i] - '0');
-        i++;
-    }
-    return idValue;
-}
 
 boolean user_createUser(char username[], char password[], User_list *L) {
     if (!user_canCreateUser(L)){
         return false;
     }
-    
+
+    if (user_isUserExist(L, username)){
+        return false;
+    }
+
     User newUser;
     int idValue;
     if(L->head == NULL){
@@ -57,34 +54,35 @@ boolean user_createUser(char username[], char password[], User_list *L) {
         
         idValue = user_parseIdValue(tempId) + 1;
     }
-
+    
     char userId[8];
     User_createUserId(idValue, userId);
-
+    
     StrCpy(userId, newUser.user_id);
     StrCpy(username, newUser.username);
     StrCpy(password, newUser.password);
     newUser.karma = 0;
     user_setCreatedAt(newUser.created_at);
-
+    
     listuser_createUser(&userList, newUser);
-
+    
     return true;
 }
 
 void user_setCreatedAt(char result[]){
     time_t now = time(NULL);
     struct tm *t = localtime(&now);
-
+    
     sprintf(result,"%04d-%02d-%02d %02d:%02d:%02d",
-            t->tm_year + 1900,
-            t->tm_mon + 1,
-            t->tm_mday,
-            t->tm_hour,
-            t->tm_min,
-            t->tm_sec                               );
+        t->tm_year + 1900,
+        t->tm_mon + 1,
+        t->tm_mday,
+        t->tm_hour,
+        t->tm_min,
+        t->tm_sec                               );
 }
-boolean user_isUserExist(char username[]){
+
+boolean user_isUserExist(User_list *L, char username[]){
     Address temp = userList.head;
     while(temp != NULL){
         if (StrCmp(temp->value.username, username)){
@@ -92,4 +90,14 @@ boolean user_isUserExist(char username[]){
         }
     }
     return false;
+}
+
+int user_parseIdValue(char user_id[]){
+    int idValue = 0;
+    int i = 4;
+    while(user_id[i] != '\0'){
+        idValue = idValue * 10 + (user_id[i] - '0');
+        i++;
+    }
+    return idValue;
 }
