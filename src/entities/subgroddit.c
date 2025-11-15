@@ -1,24 +1,22 @@
 #include "subgroddit.h"
-#include <stdlib.h>
 
+List subgroddits;
 
 Subgroddit* CreateSubgroddit(const char* id, const char* name) {
 	Subgroddit* newSubgroddit = (Subgroddit*)malloc(sizeof(Subgroddit));
 	if (newSubgroddit != NULL) {
-		strncpy(newSubgroddit->subgrodditId, id, sizeof(newSubgroddit->subgrodditId) - 1);
-		newSubgroddit->subgrodditId[sizeof(newSubgroddit->subgrodditId) - 1] = '\0';
-		strncpy(newSubgroddit->name, name, sizeof(newSubgroddit->name) - 1);
-		newSubgroddit->name[sizeof(newSubgroddit->name) - 1] = '\0';
+		StrNCpy(id, newSubgroddit->subgrodditId, sizeof(newSubgroddit->subgrodditId));
+		StrNCpy(name, newSubgroddit->name, sizeof(newSubgroddit->name));
 		newSubgroddit->posts.head = NULL; // Initialize the posts list
 	}
 	return newSubgroddit;
 }
 
-Subgroddit* FindSubgroddit(List* subgroddits, const char* name) {
-	Address current = subgroddits->head;
+Subgroddit* FindSubgroddit(const char* name) {
+	Address current = subgroddits.head;
 	while (current != NULL) {
 		Subgroddit* s = (Subgroddit*)current->info;
-		if (strcmp(s->name, name) == 0) {
+		if (StrCmp(s->name, name) == true) {
 			return s;
 		}
 		current = current->next;
@@ -26,20 +24,35 @@ Subgroddit* FindSubgroddit(List* subgroddits, const char* name) {
 	return NULL;
 }
 
-void InsertSubgroddit(List* subgroddits, Subgroddit* s) {
-	InsertLast(subgroddits, (ElType)s);
+Subgroddit* GetSubgrodditById(const char* id){
+	Address current = subgroddits.head;
+    while (current != NULL) {
+        Subgroddit* s = (Subgroddit*) current->info;
+        if (StrCmp(s->subgrodditId, (char*) id)){
+			return s;
+		}
+        current = current->next;
+    }
+    return NULL;
 }
 
-boolean DeleteSubgroddit(List* subgroddits, const char* name) {
-	Address current = subgroddits->head;
+void InsertSubgroddit(Subgroddit* s) {
+	if(s == NULL){
+		return;
+	}
+	InsertLast(&subgroddits, (ElType)s);
+}
+
+boolean DeleteSubgroddit(const char* name) {
+	Address current = subgroddits.head;
 	Address prev = NULL;
 	while (current != NULL) {
 		Subgroddit* s = (Subgroddit*)current->info;
-		if (strcmp(s->name, name) == 0) {
+		if (StrCmp(s->name, name) == true) {
 			// Found the subgroddit to delete
 			if (prev == NULL) {
 				// Deleting head
-				subgroddits->head = current->next;
+				subgroddits.head = current->next;
 			} else {
 				prev->next = current->next;
 			}
@@ -53,6 +66,6 @@ boolean DeleteSubgroddit(List* subgroddits, const char* name) {
 	return false; // Not found
 }
 
-boolean SubgrodditExists(List* subgroddits, const char* name) {
-	return FindSubgroddit(subgroddits, name) != NULL;
+boolean SubgrodditExists(const char* name) {
+	return FindSubgroddit(name) != NULL;
 }

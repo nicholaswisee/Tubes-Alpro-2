@@ -1,7 +1,7 @@
 #ifndef SUBGRODDIT_H
 #define SUBGRODDIT_H
 
-#include "../adt/list.h"
+#include "../adt/main.h"
 
 typedef struct {
     char subgrodditId[15];   // contoh: "S001"
@@ -9,20 +9,25 @@ typedef struct {
     List posts;              // list of Post* (void*)
 } Subgroddit;
 
+extern List subgroddits;
+
 // Membuat subgroddit baru
 Subgroddit* CreateSubgroddit(const char* id, const char* name);
 
 // Mencari subgroddit berdasarkan nama ("r/xxx")
-Subgroddit* FindSubgroddit(List* subgroddits, const char* name);
+Subgroddit* FindSubgroddit(const char* name);
+
+// Mencari subgroddit berdasarkan ID
+Subgroddit* GetSubgrodditById(const char* id);
 
 // Menambahkan subgroddit ke list global
-void InsertSubgroddit(List* subgroddits, Subgroddit* s);
+void InsertSubgroddit(Subgroddit* s);
 
 // Menghapus subgroddit berdasarkan nama
 // Return true jika berhasil
-boolean DeleteSubgroddit(List* subgroddits, const char* name);
+boolean DeleteSubgroddit(const char* name);
 
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
-boolean SubgrodditExists(List* subgroddits, const char* name);
+boolean SubgrodditExists(const char* name);
 
 #endif
