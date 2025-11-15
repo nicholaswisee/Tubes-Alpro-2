@@ -7,9 +7,15 @@ int main() {
         STARTCMD();
         if (StrCmp("comment",currentCmd.cmd)){
            if(currentCmd.sumAtt != 2)
-                printf("[ERROR] : Hanya terdapat 2 attribut pada perintah ini.\n");
+                printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
             else
-                MainComments(currentCmd.attribute[0],currentCmd.attribute[1]);
+                AddComment(currentCmd.attribute[0],currentCmd.attribute[1]);
+        }
+        else if(StrCmp("delete",currentCmd.cmd)){
+            if(currentCmd.sumAtt != 2)
+                printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+            else
+                DeleteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
         }
         else if(StrCmp("quit",currentCmd.cmd) ){
             if(currentCmd.sumAtt != 0)

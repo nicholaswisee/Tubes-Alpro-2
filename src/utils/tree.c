@@ -46,6 +46,30 @@ boolean IsTreeEmpty(Tree T){
     return T.root == NULL;
 }
 
+void DetachTreeNode(TreeAddress parent, TreeAddress target) {
+    if (parent->first == target) {
+        parent->first = target->next;
+        return;
+    }
+    TreeAddress curr = parent->first;
+    while (curr->next != NULL) {
+        if (curr->next == target) {
+            curr->next = target->next;
+            return;
+        }
+        curr = curr->next;
+    }
+}
+
+int CountTree(TreeAddress trAddr) {
+    if (trAddr == NULL)
+        return 0;
+    int count = 1;
+    count += CountTree(trAddr->first);
+    count += CountTree(trAddr->next);
+    return count;
+}
+
 void TreeLambda(TreeAddress node, void (*func)(ElType)){
     if(node == NULL || func == NULL) return;
 

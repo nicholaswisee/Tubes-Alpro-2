@@ -13,7 +13,7 @@
 #include "tree.h"
 #include "list.h"
 #include "graph.h"
-#include "comments.h"
+#include "../entities/comments.h"
 
 //Core Header
 #include "inisialisasi.h"
