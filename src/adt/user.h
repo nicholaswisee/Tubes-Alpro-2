@@ -9,8 +9,8 @@
 #include "listuser.h"
 
 typedef struct user {
-    char user_id[8];
-    char username[256];
+    char user_id[7];
+    char username[255];
     char password[20];
     int karma;
     char created_at[20];
