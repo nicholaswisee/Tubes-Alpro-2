@@ -1,24 +1,24 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-//Built-in Header
-#include <stdio.h>
+// Built-in Header
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
-//User-Defined Header
+// User-Defined Header
 #include "boolean.h"
-#include "string.h"
-#include "mesin.h"
-#include "tree.h"
-#include "list.h"
-#include "graph.h"
 #include "comments.h"
-#include "register.h"
+#include "graph.h"
+#include "list.h"
 #include "login.h"
 #include "logout.h"
+#include "mesin.h"
+#include "register.h"
+#include "string.h"
+#include "tree.h"
 
-//Core Header
+// Core Header
 #include "inisialisasi.h"
 
 #endif

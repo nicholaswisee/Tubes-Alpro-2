@@ -16,16 +16,16 @@ typedef struct {
     TreeAddress root;
 } Tree;
 
-TreeAddress NewTreeNode(ElType value);
+TreeAddress NewTreeNode (ElType value);
 
-void CreateTree(Tree *T);
+void CreateTree (Tree* T);
 
-void AddChild(TreeAddress parent, TreeAddress child);
+void AddChild (TreeAddress parent, TreeAddress child);
 
-void DeleteSubtree(TreeAddress node);
+void DeleteSubtree (TreeAddress node);
 
-boolean IsTreeEmpty(Tree T);
+boolean IsTreeEmpty (Tree T);
 
-void TreeLambda(TreeAddress node, void (*func)(ElType));
+void TreeLambda (TreeAddress node, void (*func) (ElType));
 
 #endif
