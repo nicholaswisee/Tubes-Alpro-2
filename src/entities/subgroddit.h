@@ -1,5 +1,5 @@
-#ifndef SUBGRODDIT_H
-#define SUBGRODDIT_H
+// #ifndef SUBGRODDIT_H
+// #define SUBGRODDIT_H
 
 #include "../adt/main.h"
 
@@ -11,8 +11,8 @@ typedef struct {
 
 extern List subgroddits;
 
-// Membuat subgroddit baru
-Subgroddit* CreateSubgroddit(const char* id, const char* name);
+// // Membuat subgroddit baru
+// Subgroddit* CreateSubgroddit(const char* id, const char* name);
 
 // Mencari subgroddit berdasarkan nama ("r/xxx")
 Subgroddit* FindSubgroddit(const char* name);
@@ -30,4 +30,4 @@ boolean DeleteSubgroddit(const char* name);
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
 boolean SubgrodditExists(const char* name);
 
-#endif
+// #endif

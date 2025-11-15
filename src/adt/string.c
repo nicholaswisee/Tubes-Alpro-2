@@ -68,6 +68,21 @@ void PrintLStr(char lstr[][15]){
         i++;
     }
     printf("\n");
+}
+
+void ConcatStr(char str1[], char str2[], char result[]){
+    int i = 0;
+    while (str1[i] != '\0' && str1[i] != '\n'){
+        result[i] = str1[i];
+        i++;
+    }
+    int j = 0;
+    while (str2[j] != '\0' && str2[j] != '\n'){
+        result[i] = str2[j];
+        i++;
+        j++;
+    }
+    result[i] = '\0';
 }   
 
 int StrToInt(char str[]){
