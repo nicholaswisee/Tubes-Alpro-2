@@ -26,6 +26,10 @@ void DeleteSubtree(TreeAddress node);
 
 boolean IsTreeEmpty(Tree T);
 
+void DetachTreeNode(TreeAddress parent, TreeAddress target);
+
+int CountTree(TreeAddress trAddr);
+
 void TreeLambda(TreeAddress node, void (*func)(ElType));
 
 #endif

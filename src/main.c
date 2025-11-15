@@ -19,15 +19,19 @@ int main() {
         } else { /* loginStatus = true */
             if (StrCmp("LOGOUT", currentCmd.cmd)) {
                 logout_userLogout();
-            } else if (StrCmp("COMMENT", currentCmd.cmd)) {
-                if (currentCmd.sumAtt != 2) {
-                    printf("[ERROR]: Hanya terdapat 2 attribut pada perintah "
-                           "ini.\n");
-                } else {
+            } 
+            else if (StrCmp("COMMENT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2) 
+                    printf("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
+                else 
                     MainComments(currentCmd.attribute[0], currentCmd.attribute[1]);
-                }
             }
-
+            else if (StrCmp("DELETE",currentCmd.cmd)){
+                if(currentCmd.sumAtt != 2)
+                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                else
+                    DeleteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
+            }
             else {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
