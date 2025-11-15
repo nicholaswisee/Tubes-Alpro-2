@@ -3,11 +3,8 @@
 #include <stdlib.h>
 
 User_list userList = {NULL};
-<<<<<<< HEAD
 boolean loginStatus = false;
 User currentUser;
-=======
->>>>>>> c5a7e1e9637cab736061e39d720bd2bc0ef8a271
 
 boolean user_canCreateUser(User_list *L) {
     int Neff = listuser_countNeff(L);
