@@ -14,6 +14,9 @@ boolean StrCmp(char str1[], char str2[]);
 //===== COPY STR1 TO STR2 =====
 void StrCpy(char str1[], char str2[]);
 
+// Copy str1 to str2 with specific size
+void StrNCpy(const char *str1, char *str2, int size);
+
 //===== CLEAR STRING =====
 void StrClr(char str[]);
 
