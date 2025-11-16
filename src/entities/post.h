@@ -7,7 +7,7 @@ typedef struct {
     char authorId[256];
     char title[256];
     char content[1024];
-    char createdAt[20]; // YYYY-MM-DD HH:MM:SS
+    char createdAt[32]; // YYYY-MM-DD HH:MM:SS
     int upVotes;
     int downVotes;
 } Post;

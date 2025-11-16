@@ -14,9 +14,7 @@ Post* CreatePost(const char* postId, const char* subgrodditId, const char* autho
 
         time_t now = time(NULL);
         struct tm* timeInfo = localtime(&now);
-        snprintf(newPost->createdAt, sizeof(newPost->createdAt), "%04d-%02d-%02d %02d:%02d:%02d",
-                 timeInfo->tm_year + 1900, timeInfo->tm_mon + 1, timeInfo->tm_mday, timeInfo->tm_hour, timeInfo->tm_min,
-                 timeInfo->tm_sec);
+        strftime(newPost->createdAt, sizeof(newPost->createdAt), "%Y-%m-%d %H:%M:%S", timeInfo);
         newPost->upVotes = 0;
         newPost->downVotes = 0;
         return newPost;
