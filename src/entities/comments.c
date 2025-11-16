@@ -10,7 +10,7 @@ Comment* WriteComment(char postId[], char comId[]){
     Comment *cmt = malloc(sizeof(Comment));
     STARTLINE();
     StrCpy(currentWord.tabWord, cmt->contents); // set Comment content
-    // TODO : SET AUTHOR ID BASED ON CURR USER ID
+    StrCpy(currentUser.user_id,cmt->authorId); //set author ID
     cmt->parentCommentId = StrToInt(comId); // set ParentCOmment ID
     StrCpy(postId,cmt->postId); // set Reply PostID
     cmt->downVotes = 0; // Initiate 0
@@ -18,10 +18,10 @@ Comment* WriteComment(char postId[], char comId[]){
     Address addr = getPostAdd(postId);
     if (addr != NULL)  {
         Tree* tr = (Tree*) addr->info;
-        cmt->commentId =CountTree(tr->root);
+        cmt->commentId =CountTree(tr->root); //set comment ID 
     }
     else
-        cmt->commentId = 1;
+        cmt->commentId = 1; //initiate comment ID if it was first cmt
     return cmt;
 }
 
@@ -67,9 +67,11 @@ Address getPostAdd(char postId[]) {
         }
         curr = curr->next;
     }
-    //TODO : FIND POST ID IN POST DATA BASE
-    //Add Dummy if Found in data base
-    // InsertLast(&comments,DummyComment(postId));
+    //Add Dummy if Found in post database
+    if(PostExists(postId)){
+        //Add dummy (add this post address to Comment List)
+        InsertLast(&comments,DummyComment(postId));
+    }
     return NULL;
 }
 
@@ -188,13 +190,9 @@ void AddComment(char postId[], char comId[]){
     printf("Masukkan isi komentar : \n");
     Comment* currCmt = WriteComment(postId, comId);
     Address addr = getPostAdd(postId);
-    if(addr == NULL){
-        //UNCOMMENT AFTER POST IMPLEMENTED
-        // printf("[ERROR] : Postingan %s tidak ditemukan\n",postId);
-        // return; 
-        //Add Dummy (delete after implement post)
-        InsertLast(&comments,DummyComment(postId));
-        addr = getPostAdd(postId);
+    if(addr == NULL){ //kosong di list of comment, dan juga list of post
+        printf("[ERROR] : Postingan %s tidak ditemukan\n",postId);
+        return; 
     }
     Tree *tr = (Tree*) addr->info;
     if(StrToInt(comId)==(-1)){
