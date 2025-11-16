@@ -1,7 +1,6 @@
 // #ifndef SUBGRODDIT_H
 // #define SUBGRODDIT_H
 
-#include "../adt/main.h"
 
 typedef struct {
     char subgrodditId[15]; // contoh: "S001"

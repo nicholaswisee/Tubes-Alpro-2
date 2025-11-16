@@ -1,9 +1,4 @@
-#include "post.h"
-
-#include <time.h>
-
-#include "comments.h"
-#include "subgroddit.h"
+#include "../adt/main.h"
 
 List posts;
 

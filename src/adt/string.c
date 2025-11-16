@@ -1,6 +1,6 @@
 #include "main.h"
 
-int StrLen(char str[]) {
+int StrLen(const char str[]) {
     int i = 0;
     while (str[i] != '\n' && str[i] != '\0') {
         i++;
@@ -8,7 +8,7 @@ int StrLen(char str[]) {
     return i;
 }
 
-boolean StrCaseCmp(char str1[], char str2[]) {
+boolean StrCaseCmp(const char str1[],const char str2[]) {
     if (StrLen(str1) != StrLen(str2))
         return false;
     else {
@@ -21,7 +21,7 @@ boolean StrCaseCmp(char str1[], char str2[]) {
     }
 }
 
-boolean StrCmp(char str1[], char str2[]) {
+boolean StrCmp(const char str1[],const char str2[]) {
     if (StrLen(str1) != StrLen(str2))
         return false;
     else {
@@ -34,7 +34,7 @@ boolean StrCmp(char str1[], char str2[]) {
     }
 }
 
-void StrCpy(char str1[], char str2[]) {
+void StrCpy(const char str1[], char str2[]) {
     int i = 0;
     while (str1[i] != '\0') {
         str2[i] = str1[i];

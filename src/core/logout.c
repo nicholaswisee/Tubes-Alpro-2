@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <string.h>
-
-#include "../adt/user.h"
+#include "../adt/main.h"
 
 void UserLogout() {
     if (!loginStatus) {
