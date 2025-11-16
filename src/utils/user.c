@@ -76,7 +76,7 @@ void SetUserCreatedAt(char result[]) {
 }
 
 boolean IsUserExist(User_list* L, char username[]) {
-    UserAddress temp = userList.head;
+    UserAddress temp = L->head;
     while (temp != NULL) {
         if (StrCmp(temp->value.username, username)) {
             return true;

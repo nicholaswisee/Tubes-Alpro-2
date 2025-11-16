@@ -8,6 +8,12 @@ void UserLogout() {
     }
 
     loginStatus = false;
-    memset(&currentUser, 0, sizeof(User));
+    
+    currentUser.user_id[0] = '\0';
+    currentUser.username[0] = '\0';
+    currentUser.password[0] = '\0';
+    currentUser.karma = 0;
+    currentUser.created_at[0] = '\0';
+
     printf("Anda berhasil logout!\n");
 }
