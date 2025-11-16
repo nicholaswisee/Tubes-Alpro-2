@@ -1,7 +1,6 @@
-#include "subgroddit.h"
+#include "../adt/main.h"
 
 List subgroddits;
-
 Subgroddit* CreateSubgroddit(const char* id, const char* name) {
     Subgroddit* newSubgroddit = (Subgroddit*)malloc(sizeof(Subgroddit));
     if (newSubgroddit != NULL) {

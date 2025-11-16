@@ -1,7 +1,4 @@
-#include "../adt/user.h"
-
-#include <stdio.h>
-#include <stdlib.h>
+#include "../adt/main.h"
 
 User_list userList = {NULL};
 boolean loginStatus = false;

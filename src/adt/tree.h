@@ -1,8 +1,6 @@
 #ifndef TREE_H
 #define TREE_H
 
-#include "boolean.h"
-
 typedef void* ElType;
 
 typedef struct TreeNode* TreeAddress;

@@ -1,8 +1,6 @@
 #ifndef POST_H
 #define POST_H
 
-#include "../adt/main.h"
-
 typedef struct {
     char postId[5];
     char subgrodditId[256];

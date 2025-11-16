@@ -2,16 +2,16 @@
 #define STRING_H
 
 //===== COUNT THE LENGTH OF A STRING =====
-int StrLen(char str[]);
+int StrLen(const char str[]);
 
 //===== COMPARE 2 STRING (CASE SENSITIVE) =====
-boolean StrCaseCmp(char str1[], char str2[]);
+boolean StrCaseCmp(const char str1[],const char str2[]);
 
 //===== Compare 2 String (Case InSensitive) =====
-boolean StrCmp(char str1[], char str2[]);
+boolean StrCmp(const char str1[],const char str2[]);
 
 //===== COPY STR1 TO STR2 =====
-void StrCpy(char str1[], char str2[]);
+void StrCpy(const char str1[], char str2[]);
 
 // Copy str1 to str2 with specific size
 void StrNCpy(const char* str1, char* str2, int size);

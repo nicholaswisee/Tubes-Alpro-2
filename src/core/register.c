@@ -1,6 +1,4 @@
-#include "../adt/register.h"
-
-#include <stdio.h>
+#include "../adt/main.h"
 
 // boolean loginStatus = false;
 

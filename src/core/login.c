@@ -1,6 +1,5 @@
-#include "../adt/login.h"
+#include "../adt/main.h"
 
-#include <stdio.h>
 
 void UserLogin() {
     if (loginStatus) {

@@ -1,6 +1,5 @@
-#include "graph.h"
+#include "main.h"
 
-#include <stdlib.h>
 
 // EdgeNode* CreateEdgeNode(int dest) {
 //     EdgeNode* newNode = (EdgeNode*) malloc(sizeof(EdgeNode));
