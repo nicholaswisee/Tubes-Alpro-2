@@ -23,8 +23,7 @@ void ClearWord(Word* w) {
 
 void ClearPita() {
     int c;
-    while ((c = getchar()) != '\n' && c != MARK)
-        ; // clear newline
+    while ((c = getchar()) != '\n' && c != MARK); // clear newline
 }
 void ClearCmd(Command* cmd) {
     StrClr(cmd->cmd);
@@ -42,6 +41,40 @@ void START() {
 
 void ADV() { fscanf(pita, "%c", &currentChar); }
 
+int ADVFile(FILE *file){return fscanf(file,"%c",&currentChar);}
+
+char*** STARTFile(FILE *file){
+    char ***res = malloc(1000 * sizeof(char**));
+    for(int i = 0; i < 1000; i++) {
+        res[i] = malloc(15 * sizeof(char*));
+        for(int j = 0; j < 15; j++) {
+            res[i][j] = malloc(1000 * sizeof(char));
+            res[i][j][0] = '\0';
+        }
+    }
+    int i=0,j=0,k=0;
+    while (ADVFile(file) != -1){
+        ;
+        if(currentChar == '\n'){
+            res[i][j][k] = '\0';
+            k=0; j=0; i++;
+            continue;
+        }
+        if(currentChar == ','){
+            res[i][j][k] = '\0';
+            k=0;j++;
+            continue;
+        }
+        if(currentChar == '"'){
+            while(ADVFile(file) != -1 && currentChar != '"'){
+                res[i][j][k++] =currentChar;
+            }
+            continue;
+        }
+        res[i][j][k++] = currentChar;
+    } 
+    return res;
+}
 void STARTCMD() {
     do {
         ClearCmd(&currentCmd);

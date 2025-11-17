@@ -62,7 +62,7 @@ void StrClr(char str[]) {
     }
 }
 
-void PrintLStr(char lstr[][15]) {
+void PrintLStr(char** lstr) {
     int i = 0;
     while (lstr[i][0] != '\0') {
         printf("%s; ", lstr[i]);
