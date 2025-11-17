@@ -4,39 +4,42 @@
 
 int main() {
     printf("Selamat datang di Groddit!\n");
-    // Initialize();
-    while (1) {
-        STARTCMD();
-        if (StrCmp("REGISTER", currentCmd.cmd)) {
-            UserRegister();
-        } else if (StrCmp("LOGIN", currentCmd.cmd)) {
-            UserLogin();
-        } else if (StrCmp("QUIT", currentCmd.cmd)) {
-            printf("Anda telah keluar dari program Groddit.\n");
-            break;
-        } else if (!loginStatus) {
-            printf("[ERROR]: Anda belum melakukan login!\n");
-        } else { /* loginStatus = true */
-            if (StrCmp("LOGOUT", currentCmd.cmd)) {
-                UserLogout();
-            } 
-            else if (StrCmp("COMMENT", currentCmd.cmd)) {
-                if (currentCmd.sumAtt != 2) 
-                    printf("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
-                else 
-                    AddComment(currentCmd.attribute[0], currentCmd.attribute[1]);
-            }
-            else if (StrCmp("DELETE",currentCmd.cmd)){
-                if(currentCmd.sumAtt != 2)
-                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
-                else
-                    DeleteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
-            }
-            else {
-                printf("[ERROR]: Perintah tidak dikenali!\n");
-            }
-        }
-    }
+    Initialize();
+    LoadFolder();
+    LoadFileComment();
+    PrintAll();
+    // while (1) {
+    //     STARTCMD();
+    //     if (StrCmp("REGISTER", currentCmd.cmd)) {
+    //         UserRegister();
+    //     } else if (StrCmp("LOGIN", currentCmd.cmd)) {
+    //         UserLogin();
+    //     } else if (StrCmp("QUIT", currentCmd.cmd)) {
+    //         printf("Anda telah keluar dari program Groddit.\n");
+    //         break;
+    //     } else if (!loginStatus) {
+    //         printf("[ERROR]: Anda belum melakukan login!\n");
+    //     } else { /* loginStatus = true */
+    //         if (StrCmp("LOGOUT", currentCmd.cmd)) {
+    //             UserLogout();
+    //         } 
+    //         else if (StrCmp("COMMENT", currentCmd.cmd)) {
+    //             if (currentCmd.sumAtt != 2) 
+    //                 printf("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
+    //             else 
+    //                 AddComment(currentCmd.attribute[0], currentCmd.attribute[1]);
+    //         }
+    //         else if (StrCmp("DELETE",currentCmd.cmd)){
+    //             if(currentCmd.sumAtt != 2)
+    //                 printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+    //             else
+    //                 DeleteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
+    //         }
+    //         else {
+    //             printf("[ERROR]: Perintah tidak dikenali!\n");
+    //         }
+    //     }
+    // }
     ClosePita();
     return 0;
 }

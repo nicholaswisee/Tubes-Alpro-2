@@ -6,4 +6,6 @@ extern char loadFolder[30];
 char*** ReadFile(char fileName[]);
 
 void LoadFolder();
+
+void LoadFileComment();
 #endif

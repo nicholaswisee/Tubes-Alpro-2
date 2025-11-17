@@ -61,7 +61,7 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
             return false;
         }
 
-        TreeAddress c = getCommentAddr(p, (char*)targetId);
+        TreeAddress c = getCommentAddr(p, StrToInt(targetId));
         if (!c) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
@@ -161,7 +161,7 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
             return false;
         }
 
-        TreeAddress c = getCommentAddr(p, (char*)targetId);
+        TreeAddress c = getCommentAddr(p,StrToInt(targetId));
         if (!c) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
@@ -260,7 +260,7 @@ boolean UndoVote(const char* targetType, const char* postId, const char* targetI
             return false;
         }
 
-        TreeAddress c = getCommentAddr(p, (char*)targetId);
+        TreeAddress c = getCommentAddr(p, StrToInt(targetId));
         if (!c) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
@@ -324,7 +324,7 @@ boolean IsSelfVote(const char* targetType, const char* postId, const char* targe
         if (!p)
             return false;
 
-        TreeAddress c = getCommentAddr(p, tId);
+        TreeAddress c = getCommentAddr(p, StrToInt(tId));
         if (!c)
             return false;
 
