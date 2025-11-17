@@ -14,6 +14,27 @@ char*** ReadFile(char fileName[]){
     return STARTFile(file);
 }
 
+void SaveFile(char*** isi, char fileName[]){
+    char path[100];
+    snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
+    FILE *file = fopen(path,"w");
+    if(!file){
+        printf("[ERROR] : Gagal Buat File %s\n",fileName);
+        return;
+    }
+    int i=0,j=0;
+    while(isi[i][0][0]!='\0'){
+        j=0;
+        while(isi[i][j][0] != '\0'){
+            fprintf(file,"%s",isi[i][j]); 
+            j++;
+            if(isi[i][j][0] != '\0' ) fprintf(file,",");
+        }
+        fprintf(file,"\n");
+        i++;
+    }
+    fclose(file);
+}
 void LoadFolder(){
     struct stat info;
     printf("Masukkan nama folder untuk dimuat : ");
@@ -34,13 +55,21 @@ void LoadFolder(){
     // }
 }
 
-// void LoadFileComment(){
-//     char*** parseResult = ReadFile("comment.csv");
-//     if(parseResult==NULL) return;
-
-//     Tree* tr = (Tree*) comments.head->info;
-//     TreeAddress trAddr = (TreeAddress) tr->root;
-//     Comment* cmt = (Comment*) trAddr->info;
-//     ...
-
-// }
+void LoadFileComment(){
+    char*** parseResult = ReadFile("comment.csv");
+    if(parseResult==NULL) return;
+    int row = 1; //SKIP HEADER
+    while(parseResult[row][0][0] != '\0'){
+        Comment* cmt = malloc(sizeof(Comment));
+        cmt->commentId = StrToInt(parseResult[row][0]);
+        StrCpy(parseResult[row][1], cmt->postId);
+        StrCpy(parseResult[row][2], cmt->authorId);
+        cmt->parentCommentId = StrToInt(parseResult[row][3]);
+        StrCpy(parseResult[row][4], cmt->contents);
+        cmt->upVotes = StrToInt(parseResult[row][5]);
+        cmt->downVotes = StrToInt(parseResult[row][6]);
+        
+        AddCommentFile(cmt);
+        row++;
+    }
+}
