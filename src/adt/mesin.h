@@ -49,6 +49,12 @@ void START();
 //===== Read next char in STDIN =====
 void ADV();
 
+//===== REad each char in File.
+int ADVFile(FILE *file);
+
+//===== Start Reading File =====
+char*** STARTFile(FILE *file);
+
 //===== Ignore Blanks (' ') while reading STDIN
 void IgnoreBlanks();
 

@@ -10,6 +10,7 @@
 // User-Defined Header
 #include "adt.h"
 #include "boolean.h"
+#include "parse.h"
 #include "graph.h"
 #include "list.h"
 #include "mesin.h"
