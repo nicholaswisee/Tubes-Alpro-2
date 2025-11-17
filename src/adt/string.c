@@ -86,4 +86,4 @@ void ConcatStr(char str1[], char str2[], char result[]) {
     result[i] = '\0';
 }
 
-int StrToInt(const char str[]) { return (int)strtol(str, NULL, 10); }
+int StrToInt(char str[]) { return (int)strtol(str, NULL, 10); }

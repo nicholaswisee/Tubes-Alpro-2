@@ -20,7 +20,7 @@ Address getPostAdd(char postId[]);
 //===== Recursively find the address of Parent Comment node ======
 TreeAddress findCommentParentNode(TreeAddress node, int id);
 //====== get the address of CommentNode for a specific post ======
-TreeAddress getCommentAddr(Address addr, int comId);
+TreeAddress getCommentAddr(Address addr, char comId[]);
 
 //===== Write Comments function =====
 Comment* WriteComment(char postId[], char comId[]);
@@ -37,13 +37,8 @@ void DeleteComment(char postId[], char comId[]);
 //===== Print Comments on a post =====
 void PrintComments(TreeAddress node, int indent);
 
-void PrintAll();
-
 //===== Add Comment to list ======
 void AddComment(char postId[], char comId[]);
-
-//===== Add Comment to list from File =====
-void AddCommentFile(Comment* cmt);
 
 
 #endif

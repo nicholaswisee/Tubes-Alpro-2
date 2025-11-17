@@ -26,6 +26,6 @@ void PrintLStr(char** lstr);
 void ConcatStr(char str1[], char str2[], char result[]);
 
 //===== Convert str to int =====
-int StrToInt(const char str[]);
+int StrToInt(char str[]);
 
 #endif
