@@ -10,10 +10,10 @@
 // User-Defined Header
 #include "adt.h"
 #include "boolean.h"
-#include "parse.h"
 #include "graph.h"
 #include "list.h"
 #include "mesin.h"
+#include "parse.h"
 #include "register.h"
 #include "string.h"
 #include "tree.h"
@@ -21,6 +21,7 @@
 // Core Header
 #include "../entities/comments.h"
 #include "../entities/post.h"
+#include "../entities/profil.h"
 #include "../entities/subgroddit.h"
 #include "../entities/voting.h"
 #include "inisialisasi.h"
