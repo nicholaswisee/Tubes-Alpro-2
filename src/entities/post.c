@@ -47,19 +47,47 @@ Post* GetPostByTitle(const char* title) {
 }
 
 void InputPost() {
-    char* s;
-    printf("Masukkan nama Subgroddit:\n>> ");
-    if (FindSubgroddit(currentCmd.attribute[0]) == NULL) {
-        printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.",
-               s);
+    char sName[53];
+    char title[256];
+    char content[1024];
+    int maxId = 0;
+
+    printf("Masukkan nama Subgroddit:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, sName, sizeof(sName));
+    Subgroddit* s = FindSubgroddit(sName);
+    if (s == NULL) {
+        printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n",
+               sName);
         return;
     }
-    StrCpy(currentCmd.attribute[0], s);
-    char* p;
-    printf("Masukkan judul post:\n>> ");
-    StrCpy(currentCmd.attribute[0], p);
-    char* pContent;
-    // TO-DO: semua input, crosscheck nama post sama, etc.
+
+    printf("Masukkan judul post:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, title, sizeof(title));
+
+    printf("Masukkan konten post:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, content, sizeof(content));
+
+    Address node = posts.head;
+    while (node != NULL) {
+        Post* current = (Post*)node->info;
+        if (current != NULL) {
+            int idVal = (int)strtol(current->postId + 1, NULL, 10);
+            if (idVal > maxId) {
+                maxId = idVal;
+            }
+        }
+        node = node->next;
+    }
+
+    char postId[5];
+    snprintf(postId, sizeof(postId), "P%03d", maxId + 1);
+
+    Post* p = CreatePost(postId, s->subgrodditId, currentUser.user_id, title, content);
+    InsertPost(p);
+    printf("Post berhasil dibuat dengan ID: %s di Subgroddit %s!\n", postId, s->name);
 }
 
 void InsertPost(Post* p) {
