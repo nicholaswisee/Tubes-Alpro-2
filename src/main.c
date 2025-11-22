@@ -7,6 +7,7 @@ int main() {
     Initialize();
     LoadFolder();
     LoadFileComment();
+    LoadPost();
     while (1) {
         STARTCMD();
         if (StrCmp("REGISTER", currentCmd.cmd)) {
@@ -21,20 +22,17 @@ int main() {
         } else { /* loginStatus = true */
             if (StrCmp("LOGOUT", currentCmd.cmd)) {
                 UserLogout();
-            } 
-            else if (StrCmp("COMMENT", currentCmd.cmd)) {
-                if (currentCmd.sumAtt != 2) 
+            } else if (StrCmp("COMMENT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2)
                     printf("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
-                else 
+                else
                     AddComment(currentCmd.attribute[0], currentCmd.attribute[1]);
-            }
-            else if (StrCmp("DELETE",currentCmd.cmd)){
-                if(currentCmd.sumAtt != 2)
+            } else if (StrCmp("DELETE", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2)
                     printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
                 else
-                    DeleteComment(currentCmd.attribute[0],currentCmd.attribute[1]);
-            }
-            else {
+                    DeleteComment(currentCmd.attribute[0], currentCmd.attribute[1]);
+            } else {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }
