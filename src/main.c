@@ -8,6 +8,7 @@ int main() {
     LoadFolder();
     LoadFileComment();
     LoadPost();
+    LoadVote();
     while (1) {
         STARTCMD();
         if (StrCmp("REGISTER", currentCmd.cmd)) {

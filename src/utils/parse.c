@@ -95,3 +95,24 @@ void LoadPost() {
         row++;
     }
 }
+
+void LoadVote() {
+    // TO-DO: Confirm whether to use the up/downvotes of post/comment or follow the voting.csv
+    char*** parseResult = ReadFile("voting.csv");
+    if (parseResult == NULL)
+        return;
+    int row = 1;
+    while (parseResult[row][0][0] != '\0') {
+        Vote* v = (Vote*)malloc(sizeof(Vote));
+        StrNCpy(parseResult[row][0], v->userId, sizeof(v->userId));
+        StrNCpy(parseResult[row][1], v->targetType, sizeof(v->targetType));
+        StrNCpy(parseResult[row][2], v->targetId, sizeof(v->targetId));
+        if (StrCmp(parseResult[row][3], "UPVOTE")) {
+            v->voteType = 1;
+        } else {
+            v->voteType = -1;
+        }
+        InsertVote(v);
+        row++;
+    }
+}

@@ -10,5 +10,6 @@ void LoadFileComment();
 void SaveFile(char*** isi, char fileName[]);
 
 void LoadPost();
+void LoadVote();
 
 #endif
