@@ -24,6 +24,9 @@ Post* GetPostById(const char* postId);
 /* Mencari Post berdasarkan title */
 Post* GetPostByTitle(const char* title);
 
+/* Melakukan input data POST */
+void InputPost();
+
 /* Menambahkan Post ke dalam List */
 void InsertPost(Post* p);
 
