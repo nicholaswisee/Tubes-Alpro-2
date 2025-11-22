@@ -32,7 +32,24 @@ int main() {
                     printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
                 else
                     DeleteComment(currentCmd.attribute[0], currentCmd.attribute[1]);
-            } else {
+            } else if (StrCmp("POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 0)
+                    printf("[ERROR] : tidak terdapat attribut pada perintah ini.\n");
+                else
+                    InputPost();
+            } else if (StrCmp("VIEW_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                else
+                    ViewPost(currentCmd.attribute[0]);
+            } else if (StrCmp("DELETE_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                else
+                    DeletePost(currentCmd.attribute[0]);
+            }
+
+            else {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }

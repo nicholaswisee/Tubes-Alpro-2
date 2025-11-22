@@ -46,6 +46,22 @@ Post* GetPostByTitle(const char* title) {
     return NULL;
 }
 
+void InputPost() {
+    char* s;
+    printf("Masukkan nama Subgroddit:\n>> ");
+    if (FindSubgroddit(currentCmd.attribute[0]) == NULL) {
+        printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.",
+               s);
+        return;
+    }
+    StrCpy(currentCmd.attribute[0], s);
+    char* p;
+    printf("Masukkan judul post:\n>> ");
+    StrCpy(currentCmd.attribute[0], p);
+    char* pContent;
+    // TO-DO: semua input, crosscheck nama post sama, etc.
+}
+
 void InsertPost(Post* p) {
     if (p == NULL) {
         return;
@@ -86,6 +102,9 @@ boolean DeletePost(const char* postId) {
     while (current != NULL) {
         Post* p = (Post*)current->info;
         if (StrCmp(p->postId, (char*)postId)) {
+            if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
+                return false; // Bukan author
+            }
             if (prev) {
                 prev->next = current->next;
             } else {
