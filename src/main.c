@@ -47,6 +47,36 @@ int main() {
                     printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
                 else
                     DeletePost(currentCmd.attribute[0]);
+            } else if (StrCmp("UPVOTE_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                else
+                    UpVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
+            } else if (StrCmp("DOWNVOTE_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                else
+                    DownVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
+            } else if (StrCmp("UNDO_VOTE_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                else
+                    UndoVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
+            } else if (StrCmp("UPVOTE_COMMENT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2)
+                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                else
+                    UpVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
+            } else if (StrCmp("DOWNVOTE_COMMENT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2)
+                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                else
+                    DownVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
+            } else if (StrCmp("UNDO_VOTE_COMMENT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 2)
+                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                else
+                    UndoVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
             }
 
             else {
