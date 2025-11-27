@@ -6,10 +6,17 @@ extern char loadFolder[30];
 char*** ReadFile(char fileName[]);
 
 void LoadFolder();
+//===== Load Comments dari File =====
 void LoadFileComment();
+
 void SaveFile(char*** isi, char fileName[]);
 
 void LoadPost();
 void LoadVote();
 
+
+//===== Save Comments to Char[][][] =====
+void SaveFileComment();
+//===== Save All File ===== 
+void SaveAll();
 #endif
