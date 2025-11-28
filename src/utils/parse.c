@@ -98,6 +98,63 @@ void LoadPost() {
     }
 }
 
+void SavePost() {
+    char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
+    int row = 0;
+
+    // ===== HEADER =====
+    isi[row] = malloc(9 * sizeof(char*));
+    isi[row][0] = malloc(20 * sizeof(char));
+    StrCpy("post_id", isi[row][0]);
+    isi[row][1] = malloc(20 * sizeof(char));
+    StrCpy("subgroddit_id", isi[row][1]);
+    isi[row][2] = malloc(20 * sizeof(char));
+    StrCpy("author_id", isi[row][2]);
+    isi[row][3] = malloc(20 * sizeof(char));
+    StrCpy("title", isi[row][3]);
+    isi[row][4] = malloc(20 * sizeof(char));
+    StrCpy("content", isi[row][4]);
+    isi[row][5] = malloc(20 * sizeof(char));
+    StrCpy("created_at", isi[row][5]);
+    isi[row][6] = malloc(20 * sizeof(char));
+    StrCpy("upvotes", isi[row][6]);
+    isi[row][7] = malloc(20 * sizeof(char));
+    StrCpy("downvotes", isi[row][7]);
+    isi[row][8] = NULL;
+    row++;
+
+    Address current = posts.head;
+    while (current != NULL) {
+        Post* post = (Post*)current->info;
+
+        isi[row] = malloc(9 * sizeof(char*));
+
+        isi[row][0] = malloc(sizeof(post->postId));
+        StrCpy(post->postId, isi[row][0]);
+        isi[row][1] = malloc(sizeof(post->subgrodditId));
+        StrCpy(post->subgrodditId, isi[row][1]);
+        isi[row][2] = malloc(sizeof(post->authorId));
+        StrCpy(post->authorId, isi[row][2]);
+        isi[row][3] = malloc((sizeof(post->title) + 3) * sizeof(char));
+        sprintf(isi[row][3], "\"%s\"", post->title);
+        isi[row][4] = malloc((sizeof(post->content) + 3) * sizeof(char));
+        sprintf(isi[row][4], "\"%s\"", post->content);
+        isi[row][5] = malloc(sizeof(post->createdAt));
+        StrCpy(post->createdAt, isi[row][5]);
+        isi[row][6] = malloc(20 * sizeof(char));
+        sprintf(isi[row][6], "%d", post->upVotes);
+        isi[row][7] = malloc(20 * sizeof(char));
+        sprintf(isi[row][7], "%d", post->downVotes);
+        isi[row][8] = NULL;
+
+        row++;
+        current = current->next;
+    }
+
+    isi[row] = NULL;
+    SaveFile(isi, "post.csv");
+}
+
 void LoadVote() {
     char*** parseResult = ReadFile("voting.csv");
     if (parseResult == NULL)
@@ -130,7 +187,7 @@ void SaveVote() {
     StrCpy("target_type", isi[row][1]);
     isi[row][2] = malloc(20 * sizeof(char));
     StrCpy("target_id", isi[row][2]);
-    isi[row][3] = malloc(25 * sizeof(char));
+    isi[row][3] = malloc(20 * sizeof(char));
     StrCpy("vote_type", isi[row][3]);
     isi[row][4] = NULL;
     row++;
@@ -140,13 +197,13 @@ void SaveVote() {
     while (current != NULL) {
         Vote* vote = (Vote*)current->info;
         isi[row] = malloc(5 * sizeof(char*));
-        isi[row][0] = malloc(20 * sizeof(char));
+        isi[row][0] = malloc(sizeof(vote->userId));
         StrCpy(vote->userId, isi[row][0]);
-        isi[row][1] = malloc(20 * sizeof(char));
+        isi[row][1] = malloc(sizeof(vote->targetType));
         StrCpy(vote->targetType, isi[row][1]);
-        isi[row][2] = malloc(20 * sizeof(char));
+        isi[row][2] = malloc(sizeof(vote->targetId));
         StrCpy(vote->targetId, isi[row][2]);
-        isi[row][3] = malloc(20 * sizeof(char));
+        isi[row][3] = malloc(10 * sizeof(char));
         if (vote->voteType == 1) {
             StrCpy("UPVOTE", isi[row][3]);
         } else {
@@ -230,6 +287,7 @@ void SaveFileComment() {
 }
 
 void SaveAll() {
+    SavePost();
     SaveVote();
     SaveFileComment();
 }
