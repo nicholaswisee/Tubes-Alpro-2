@@ -14,10 +14,7 @@ int main() {
             else {
                 LoadFolder();
                 if (loadFolder[0] != '\0') {
-                    LoadSubgroddit();
-                    LoadFileComment();
-                    LoadPost();
-                    LoadVote();
+                    LoadAll();
                     break;
                 }
             }

@@ -57,8 +57,66 @@ void LoadFolder() {
     //     PrintLStr(res[i]);
     // }
 }
+void LoadUser(){
+    char*** parseResult = ReadFile("user.csv");
+    if (parseResult == NULL)
+        return;
+    int row = 1; // SKIP HEADER
+    while (parseResult[row][0][0] != '\0') {
+        User* usr = malloc(sizeof(User));
+        StrCpy(parseResult[row][0],usr->user_id);
+        StrCpy(parseResult[row][1],usr->username);
+        StrCpy(parseResult[row][2],usr->password);
+        usr->karma = StrToInt(parseResult[row][3]);
+        StrCpy(parseResult[row][4],usr->created_at);
+        CreateUserToUserList( &userList , *usr);
+        // printf("[DEBUG] : Username in file : %s\n",parseResult[row][1]);
+        row++;
+    }
+}
 
-void LoadFileComment() {
+void SaveUser(){
+    char*** isi = malloc(1002 * sizeof(char**));
+    int row = 0;
+    // ===== HEADER =====
+    isi[row] = malloc(6 * sizeof(char*));
+    isi[row][0] = malloc(8 * sizeof(char));
+    StrCpy("user_id", isi[row][0]);
+    isi[row][1] = malloc(256 * sizeof(char));
+    StrCpy("username", isi[row][1]);
+    isi[row][2] = malloc(20 * sizeof(char));
+    StrCpy("password", isi[row][2]);
+    isi[row][3] = malloc(25 * sizeof(char));
+    StrCpy("karma", isi[row][3]);
+    isi[row][4] = malloc(20 * sizeof(char));
+    StrCpy("created_at", isi[row][4]);
+    isi[row][5] = NULL;
+    row++;
+
+    UserAddress curr = userList.head;
+    while (curr != NULL){
+        isi[row] = malloc(6 *sizeof(char*)); 
+
+        isi[row][0] = malloc(8 * sizeof(char));
+        StrCpy(curr->value.user_id, isi[row][0]);
+        isi[row][1] = malloc(256 * sizeof(char));
+        StrCpy(curr->value.username, isi[row][1]);
+        isi[row][2] = malloc(20 * sizeof(char));
+        StrCpy(curr->value.password, isi[row][2]);
+        isi[row][3] = malloc(20 * sizeof(char));
+        sprintf(isi[row][3], "%d", curr->value.karma);
+        isi[row][4] = malloc(20 * sizeof(char));
+        StrCpy(curr->value.created_at, isi[row][4]);
+        curr = curr->next;
+        
+        isi[row][5] = NULL;
+        row++;
+    }
+    isi[row] = NULL;
+    SaveFile(isi,"user.csv");
+}
+
+void LoadComment() {
     char*** parseResult = ReadFile("comment.csv");
     if (parseResult == NULL)
         return;
@@ -77,7 +135,60 @@ void LoadFileComment() {
         row++;
     }
 }
+void SaveComment() {
+    char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
+    int row = 0;
 
+    // ===== HEADER =====
+    isi[row] = malloc(8 * sizeof(char*));
+    isi[row][0] = malloc(20 * sizeof(char));
+    StrCpy("comment_id", isi[row][0]);
+    isi[row][1] = malloc(20 * sizeof(char));
+    StrCpy("post_id", isi[row][1]);
+    isi[row][2] = malloc(20 * sizeof(char));
+    StrCpy("author_id", isi[row][2]);
+    isi[row][3] = malloc(25 * sizeof(char));
+    StrCpy("parent_comment_id", isi[row][3]);
+    isi[row][4] = malloc(20 * sizeof(char));
+    StrCpy("content", isi[row][4]);
+    isi[row][5] = malloc(20 * sizeof(char));
+    StrCpy("upvotes", isi[row][5]);
+    isi[row][6] = malloc(20 * sizeof(char));
+    StrCpy("downvotes", isi[row][6]);
+    isi[row][7] = NULL;
+    row++;
+
+    Address currList = comments.head;
+    while (currList != NULL) {
+        int id = 1; // cari comment mulai dari id = 1
+        TreeAddress currCmtAddr = getCommentAddr(currList, id);
+        while (currCmtAddr != NULL) {
+            Comment* cmt = (Comment*)currCmtAddr->info;
+            isi[row] = malloc(8 *sizeof(char*)); // alokasi 7+1 kolom untuk tiap baris (ingat selalu lebihin 1 sebagai mark pada saat save)
+            isi[row][0] = malloc(20 * sizeof(char));
+            sprintf(isi[row][0], "%d", cmt->commentId);
+            isi[row][1] = malloc(20 * sizeof(char));
+            StrCpy(cmt->postId, isi[row][1]);
+            isi[row][2] = malloc(20 * sizeof(char));
+            StrCpy(cmt->authorId, isi[row][2]);
+            isi[row][3] = malloc(20 * sizeof(char));
+            sprintf(isi[row][3], "%d", cmt->parentCommentId);
+            isi[row][4] = malloc(1003 * sizeof(char));
+            sprintf(isi[row][4], "\"%s\"", cmt->contents);
+            isi[row][5] = malloc(20 * sizeof(char));
+            sprintf(isi[row][5], "%d", cmt->upVotes);
+            isi[row][6] = malloc(20 * sizeof(char));
+            sprintf(isi[row][6], "%d", cmt->downVotes);
+            isi[row][7] = NULL; // sebagai MARK habis;
+            row++;
+            id++;
+            currCmtAddr = getCommentAddr(currList, id); // cari ID selanjutnya
+        }
+        currList = currList->next; // ke Post Selanjutnya
+    }
+    isi[row] = NULL; // sebagai MARK untuk row terakhir
+    SaveFile(isi, "comment.csv");
+}
 void LoadPost() {
     char*** parseResult = ReadFile("post.csv");
     if (parseResult == NULL)
@@ -262,78 +373,20 @@ void SaveSubgroddit() {
     SaveFile(isi, "subgroddit.csv");
 }
 
-void SaveFileComment() {
-    char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
-    int row = 0;
 
-    // ===== HEADER =====
-    isi[row] = malloc(8 * sizeof(char*));
-    isi[row][0] = malloc(20 * sizeof(char));
-    StrCpy("comment_id", isi[row][0]);
-    isi[row][1] = malloc(20 * sizeof(char));
-    StrCpy("post_id", isi[row][1]);
-    isi[row][2] = malloc(20 * sizeof(char));
-    StrCpy("author_id", isi[row][2]);
-    isi[row][3] = malloc(25 * sizeof(char));
-    StrCpy("parent_comment_id", isi[row][3]);
-    isi[row][4] = malloc(20 * sizeof(char));
-    StrCpy("content", isi[row][4]);
-    isi[row][5] = malloc(20 * sizeof(char));
-    StrCpy("upvotes", isi[row][5]);
-    isi[row][6] = malloc(20 * sizeof(char));
-    StrCpy("downvotes", isi[row][6]);
-    isi[row][7] = NULL;
-    row++;
-
-    Address currList = comments.head;
-
-    while (currList != NULL) {
-        int id = 1; // cari comment mulai dari id = 1
-        TreeAddress currCmtAddr = getCommentAddr(currList, id);
-
-        while (currCmtAddr != NULL) {
-            Comment* cmt = (Comment*)currCmtAddr->info;
-
-            isi[row] = malloc(
-                8 *
-                sizeof(
-                    char*)); // alokasi 7+1 kolom untuk tiap baris (ingat selalu lebihin 1 sebagai mark pada saat save)
-
-            isi[row][0] = malloc(20 * sizeof(char));
-            sprintf(isi[row][0], "%d", cmt->commentId);
-
-            isi[row][1] = malloc(20 * sizeof(char));
-            StrCpy(cmt->postId, isi[row][1]);
-
-            isi[row][2] = malloc(20 * sizeof(char));
-            StrCpy(cmt->authorId, isi[row][2]);
-
-            isi[row][3] = malloc(20 * sizeof(char));
-            sprintf(isi[row][3], "%d", cmt->parentCommentId);
-
-            isi[row][4] = malloc(1003 * sizeof(char));
-            sprintf(isi[row][4], "\"%s\"", cmt->contents);
-
-            isi[row][5] = malloc(20 * sizeof(char));
-            sprintf(isi[row][5], "%d", cmt->upVotes);
-
-            isi[row][6] = malloc(20 * sizeof(char));
-            sprintf(isi[row][6], "%d", cmt->downVotes);
-
-            isi[row][7] = NULL; // sebagai MARK habis;
-            row++;
-            id++;
-            currCmtAddr = getCommentAddr(currList, id); // cari ID selanjutnya
-        }
-        currList = currList->next; // ke Post Selanjutnya
-    }
-    isi[row] = NULL; // sebagai MARK untuk row terakhir
-    SaveFile(isi, "comment.csv");
-}
 
 void SaveAll() {
     SaveSubgroddit();
     SavePost();
     SaveVote();
-    SaveFileComment();
+    SaveComment();
+    SaveUser();
+}
+
+void LoadAll(){
+    LoadSubgroddit();
+    LoadComment();
+    LoadPost();
+    LoadVote();
+    LoadUser();
 }

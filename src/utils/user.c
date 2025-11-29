@@ -1,10 +1,10 @@
 #include "../adt/main.h"
 
-User_list userList = {NULL};
+UserList userList = {NULL};
 boolean loginStatus = false;
 User currentUser;
 
-boolean CanCreateUser(User_list* L) {
+boolean CanCreateUser(UserList* L) {
     int Neff = CountNeff(L);
     return Neff < MAXUSERS;
 }
@@ -31,7 +31,7 @@ void CreateUserId(int IdValue, char result[]) {
     ConcatStr("USER", idUser, result);
 }
 
-boolean CreateUser(char username[], char password[], User_list* L) {
+boolean CreateUser(char username[], char password[], UserList* L) {
     if (!CanCreateUser(L)) {
         return false;
     }
@@ -75,7 +75,7 @@ void SetUserCreatedAt(char result[]) {
             t->tm_min, t->tm_sec);
 }
 
-boolean IsUserExist(User_list* L, char username[]) {
+boolean IsUserExist(UserList* L, char username[]) {
     UserAddress temp = L->head;
     while (temp != NULL) {
         if (StrCmp(temp->value.username, username)) {
@@ -104,7 +104,7 @@ UserAddress NewUser(User value) {
     return p;
 }
 
-void CreateUserToUserList(User_list* L, User value) {
+void CreateUserToUserList(UserList* L, User value) {
     UserAddress p = NewUser(value);
     if (p != NULL) {
         if (L->head == NULL) {
@@ -119,7 +119,7 @@ void CreateUserToUserList(User_list* L, User value) {
     }
 }
 
-int CountNeff(User_list* L) {
+int CountNeff(UserList* L) {
     int Neff = 0;
     UserAddress temp = L->head;
     while (temp != NULL) {
@@ -129,10 +129,11 @@ int CountNeff(User_list* L) {
     return Neff;
 }
 
-User FindLastUser(User_list* L) {
+User FindLastUser(UserList* L) {
     UserAddress tempHead = L->head;
     while (tempHead->next != NULL) {
         tempHead = tempHead->next;
     }
     return tempHead->value;
 }
+

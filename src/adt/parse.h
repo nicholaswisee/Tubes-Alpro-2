@@ -6,8 +6,13 @@ extern char loadFolder[30];
 char*** ReadFile(char fileName[]);
 
 void LoadFolder();
+
+void LoadUser();
+
 //===== Load Comments dari File =====
-void LoadFileComment();
+void LoadComment();
+//===== Save Comments to Char[][][] =====
+void SaveComment();
 
 void SaveFile(char*** isi, char fileName[]);
 
@@ -18,8 +23,8 @@ void SaveVote();
 void LoadSubgroddit();
 void SaveSubgroddit();
 
-//===== Save Comments to Char[][][] =====
-void SaveFileComment();
 //===== Save All File =====
 void SaveAll();
+//===== Load All File =====
+void LoadAll();
 #endif
