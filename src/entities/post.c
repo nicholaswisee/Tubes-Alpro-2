@@ -103,13 +103,13 @@ void InsertPost(Post* p) {
 
 void ViewPost(const char* postId) {
     Post* p = GetPostById(postId);
-    Subgroddit* s = GetSubgrodditById(p->subgrodditId);
-    const char* r = "r/unknown";
-    if (s != NULL) {
-        r = s->name;
-    }
 
-    if (p) {
+    if (p != NULL) {
+        Subgroddit* s = GetSubgrodditById(p->subgrodditId);
+        const char* r = "r/unknown";
+        if (s != NULL) {
+            r = s->name;
+        }
         printf("═══════════════════════════════════════\n");
         printf("[%s] %s\n", r, p->title);
         printf("═══════════════════════════════════════\n");
