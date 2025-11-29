@@ -182,6 +182,11 @@ void SaveComment() {
         row++;
         id++;
         currCmtAddr = getCommentAddr(currList, id); // cari ID selanjutnya
+        Address templist = currList->next;
+        while(currCmtAddr == NULL && templist != NULL){
+            currCmtAddr = getCommentAddr(templist,id);
+            templist = templist->next;
+        }
     }
     isi[row] = NULL; // sebagai MARK untuk row terakhir
     SaveFile(isi, "comment.csv");

@@ -132,7 +132,7 @@ int CountNeff(UserList* L) {
 
 char* FindUsernameById(char userId[]){
     UserAddress tempHead = userList.head;
-    while (tempHead->next != NULL) {
+    while (tempHead != NULL) {
         if(StrCmp(tempHead->value.user_id,userId)) return tempHead->value.username;
         tempHead = tempHead->next;
     }

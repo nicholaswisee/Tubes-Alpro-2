@@ -61,6 +61,10 @@ Address getPostAdd(char postId[]) {
     Address curr = comments.head;
     while (curr != NULL) {
         Tree* tr = (Tree*)curr->info;
+        if(tr->root == NULL || tr->root->info == NULL) {
+            curr = curr->next;
+            continue;
+        }
         Comment* cmt = (Comment*)tr->root->info;
         if (StrCmp(postId, cmt->postId)) {
             return curr;
@@ -107,26 +111,30 @@ TreeAddress getCommentAddr(Address postAddr, int comId){
 }
 
 
-void PrintComments(TreeAddress postAddr, int indent, int num){
+void PrintComments(TreeAddress postAddr, int indent, int* num){
     if (postAddr == NULL) return;
     Comment *cmt = (Comment*) postAddr->info;
     
     if(cmt->commentId != 0){ //skip dummy
-        if(indent == 0) printf("%d. ",num++); //update num
         for(int i=0; i<indent;i++)
             printf("  ");
         if(indent !=0 ) printf("└── ");
-        // printf("(%s) ",cmt->authorId); TODO : jdiin nama author
-        printf("[%d] (%s) %s\n",cmt->commentId,FindUsernameById(cmt->authorId),cmt->contents);
+        if(indent == 1) {
+            printf("%d. ",*num);
+            (*num)++;
+        }
+        char* username = FindUsernameById(cmt->authorId);
+        if(username == NULL) username = "UsernameNotFound";
+        printf("[%d] (%s) %s\n",cmt->commentId, username, cmt->contents);
         
         for(int i=0; i<indent;i++)
-        printf("  ");
+            printf("  ");
         printf("    ↑%d  ↓%d\n",cmt->upVotes,cmt->downVotes);
     }
     
     TreeAddress child = postAddr->first;
     while (child != NULL) {
-        PrintComments(child, indent + 1,num);
+        PrintComments(child, indent + 1, num);
         child = child->next;
     }
 }
@@ -140,7 +148,8 @@ void PrintAll(){
         printf("Komentar Post%d :\n",i);
         Tree *tr = (Tree*) addr->info;
         TreeAddress trAddr = (TreeAddress) tr->root;
-        PrintComments(trAddr,0,1);
+        int num = 1;
+        PrintComments(trAddr,0,&num);
         i++;
         addr = addr->next;
     }
@@ -152,8 +161,8 @@ void ReduceCommentId(TreeAddress trAddr, int comId){
     while (child != NULL) {
         ReduceCommentId(child,comId);
         Comment *cmt = (Comment*) child->info;
-        if(cmt->commentId > comId) 
-        cmt->commentId-= 1 ;
+        if(cmt->commentId > comId) cmt->commentId-= 1 ;
+        if(cmt->parentCommentId > comId) cmt->parentCommentId--;
         child = child->next;
     }
 }
@@ -170,6 +179,7 @@ void DeleteSubComment(Tree* tr,TreeAddress node){
     while(currAddr != NULL){
         Tree* currTree = (Tree*) currAddr->info;
         ReduceCommentId(currTree->root,cmt->commentId);
+        currAddr = currAddr->next;
     }
     free(node->info);
     free(node);
@@ -235,7 +245,8 @@ void AddCommentFile(Comment* cmt){
     else{
         TreeAddress trAdd = getCommentAddr(addr,cmt->parentCommentId);
         if (trAdd == NULL){
-            // printf("[ERROR] : Komentar #%d tidak ditemukan\n",cmt->parentCommentId);
+            printf("[ERROR] : Komentar parent #%d tidak ditemukan untuk post %s\n",cmt->parentCommentId, cmt->postId);
+            free(cmt); // Free memory karena comment tidak bisa ditambahkan
             return;
         }
         AddChild(trAdd, NewTreeNode(cmt));
