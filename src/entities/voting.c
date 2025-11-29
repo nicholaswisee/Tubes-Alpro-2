@@ -44,25 +44,25 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
 
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
-        if (!post) {
+        if (post == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
-        if (!parent) {
+        if (parent == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
-        if (!p) {
+        if (p == NULL) {
             printf("Comment [%s] pada post dengan [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
-        TreeAddress c = getCommentAddr(p,StrToInt(targetId));
-        if (!c) {
+        TreeAddress c = getCommentAddr(p, StrToInt(targetId));
+        if (c == NULL) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
@@ -85,7 +85,7 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
     Vote* currentVote = GetVote(currentUser.user_id, targetType, targetId);
     if (currentVote == NULL) {
         Vote* newVote = (Vote*)malloc(sizeof(Vote));
-        if (!newVote) {
+        if (newVote == NULL) {
             return false;
         }
 
@@ -144,25 +144,25 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
 
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
-        if (!post) {
+        if (post == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
-        if (!parent) {
+        if (parent == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
-        if (!p) {
+        if (p == NULL) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         TreeAddress c = getCommentAddr(p, StrToInt(targetId));
-        if (!c) {
+        if (c == NULL) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
@@ -185,7 +185,7 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
     Vote* currentVote = GetVote(currentUser.user_id, targetType, targetId);
     if (currentVote == NULL) {
         Vote* newVote = (Vote*)malloc(sizeof(Vote));
-        if (!newVote) {
+        if (newVote == NULL) {
             return false;
         }
 
@@ -243,25 +243,25 @@ boolean UndoVote(const char* targetType, const char* postId, const char* targetI
 
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
-        if (!post) {
+        if (post == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
-        if (!parent) {
+        if (parent == NULL) {
             printf("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
-        if (!p) {
+        if (p == NULL) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         TreeAddress c = getCommentAddr(p, StrToInt(targetId));
-        if (!c) {
+        if (c == NULL) {
             printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
@@ -321,11 +321,11 @@ boolean IsSelfVote(const char* targetType, const char* postId, const char* targe
         StrNCpy(targetId, tId, sizeof(tId));
 
         Address p = getPostAdd(pId);
-        if (!p)
+        if (p == NULL)
             return false;
 
         TreeAddress c = getCommentAddr(p, StrToInt(tId));
-        if (!c)
+        if (c == NULL)
             return false;
 
         Comment* comment = (Comment*)c->info;
