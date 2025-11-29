@@ -81,6 +81,7 @@ boolean IsUserExist(UserList* L, char username[]) {
         if (StrCmp(temp->value.username, username)) {
             return true;
         }
+        temp = temp->next;
     }
     return false;
 }
