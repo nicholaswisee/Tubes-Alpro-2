@@ -35,7 +35,7 @@ void DeleteSubComment(Tree* tr,TreeAddress node);
 void DeleteComment(char postId[], char comId[]);
 
 //===== Print Comments on a post =====
-void PrintComments(TreeAddress node, int indent);
+void PrintComments(TreeAddress node, int indent, int* num);
 
 void PrintAll();
 //===== Add Comment to list ======

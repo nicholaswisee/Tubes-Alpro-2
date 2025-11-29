@@ -130,6 +130,15 @@ int CountNeff(UserList* L) {
     return Neff;
 }
 
+char* FindUsernameById(char userId[]){
+    UserAddress tempHead = userList.head;
+    while (tempHead != NULL) {
+        if(StrCmp(tempHead->value.user_id,userId)) return tempHead->value.username;
+        tempHead = tempHead->next;
+    }
+    return NULL;
+}
+
 User FindLastUser(UserList* L) {
     UserAddress tempHead = L->head;
     while (tempHead->next != NULL) {

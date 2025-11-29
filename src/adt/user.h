@@ -50,6 +50,8 @@ void CreateUserToUserList(UserList* L, User value);
 
 int CountNeff(UserList* L);
 
+char* FindUsernameById(char userId[]);
+
 User FindLastUser(UserList* L);
 
 #endif

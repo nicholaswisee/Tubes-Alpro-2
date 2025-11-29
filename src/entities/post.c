@@ -119,7 +119,8 @@ void ViewPost(const char* postId) {
         Address comment = getPostAdd(p->postId);
         if (comment) {
             Tree* commentTree = (Tree*)comment->info;
-            PrintComments(commentTree->root, 0);
+            int num = 1;
+            PrintComments(commentTree->root, 0, &num);
         } else {
             printf("Belum terdapat komentar.\n");
         }
