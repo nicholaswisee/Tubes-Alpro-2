@@ -94,6 +94,10 @@ void InsertPost(Post* p) {
     if (p == NULL) {
         return;
     }
+    Subgroddit* s = GetSubgrodditById(p->subgrodditId);
+    if (s != NULL) {
+        InsertLast(&s->posts, (ElType)p);
+    }
     InsertLast(&posts, (ElType)p);
 }
 

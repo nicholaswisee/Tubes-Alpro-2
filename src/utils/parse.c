@@ -376,6 +376,7 @@ void SaveSubgroddit() {
 
 
 void SaveAll() {
+    SaveSubgroddit();
     SavePost();
     SaveVote();
     SaveComment();

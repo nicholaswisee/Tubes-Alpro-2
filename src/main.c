@@ -3,7 +3,7 @@
 // boolean loginStatus = false;
 
 int main() {
-    while(configFolder[0] == '\0'){
+    while (configFolder[0] == '\0') {
         Initialize();
     }
     while (1) {
@@ -106,7 +106,6 @@ int main() {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }
-        
     }
     ClosePita();
     return 0;
