@@ -15,6 +15,8 @@ void LoadPost();
 void SavePost();
 void LoadVote();
 void SaveVote();
+void LoadSubgroddit();
+void SaveSubgroddit();
 
 //===== Save Comments to Char[][][] =====
 void SaveFileComment();

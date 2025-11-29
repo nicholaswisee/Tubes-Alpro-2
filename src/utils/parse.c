@@ -217,6 +217,51 @@ void SaveVote() {
     SaveFile(isi, "voting.csv");
 }
 
+void LoadSubgroddit() {
+    char*** parseResult = ReadFile("subgroddit.csv");
+    if (parseResult == NULL)
+        return;
+    int row = 1;
+    while (parseResult[row][0][0] != '\0') {
+        Subgroddit* s = (Subgroddit*)malloc(sizeof(Subgroddit));
+        StrNCpy(parseResult[row][0], s->subgrodditId, sizeof(s->subgrodditId));
+        StrNCpy(parseResult[row][1], s->name, sizeof(s->name));
+        CreateList(&s->posts);
+        InsertSubgroddit(s);
+        row++;
+    }
+}
+
+void SaveSubgroddit() {
+    char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
+    int row = 0;
+
+    // ===== HEADER =====
+    isi[row] = malloc(3 * sizeof(char*));
+    isi[row][0] = malloc(20 * sizeof(char));
+    StrCpy("subgroddit_id", isi[row][0]);
+    isi[row][1] = malloc(60 * sizeof(char));
+    StrCpy("name", isi[row][1]);
+    isi[row][2] = NULL;
+    row++;
+
+    Address current = subgroddits.head;
+    while (current != NULL) {
+        Subgroddit* s = (Subgroddit*)current->info;
+        isi[row] = malloc(3 * sizeof(char*));
+        isi[row][0] = malloc(sizeof(s->subgrodditId));
+        StrCpy(s->subgrodditId, isi[row][0]);
+        isi[row][1] = malloc(sizeof(s->name));
+        StrCpy(s->name, isi[row][1]);
+        isi[row][2] = NULL;
+        row++;
+        current = current->next;
+    }
+
+    isi[row] = NULL;
+    SaveFile(isi, "subgroddit.csv");
+}
+
 void SaveFileComment() {
     char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
     int row = 0;
@@ -287,6 +332,7 @@ void SaveFileComment() {
 }
 
 void SaveAll() {
+    SaveSubgroddit();
     SavePost();
     SaveVote();
     SaveFileComment();

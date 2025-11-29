@@ -3,7 +3,7 @@
 // boolean loginStatus = false;
 
 int main() {
-    while(configFolder[0] == '\0'){
+    while (configFolder[0] == '\0') {
         Initialize();
     }
     while (1) {
@@ -14,6 +14,7 @@ int main() {
             else {
                 LoadFolder();
                 if (loadFolder[0] != '\0') {
+                    LoadSubgroddit();
                     LoadFileComment();
                     LoadPost();
                     LoadVote();
@@ -108,7 +109,6 @@ int main() {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }
-        
     }
     ClosePita();
     return 0;
