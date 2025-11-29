@@ -223,7 +223,10 @@ void LoadSubgroddit() {
         return;
     int row = 1;
     while (parseResult[row][0][0] != '\0') {
-        Subgroddit* s = CreateSubgroddit(parseResult[row][0], parseResult[row][1]);
+        Subgroddit* s = (Subgroddit*)malloc(sizeof(Subgroddit));
+        StrNCpy(parseResult[row][0], s->subgrodditId, sizeof(s->subgrodditId));
+        StrNCpy(parseResult[row][1], s->name, sizeof(s->name));
+        CreateList(&s->posts);
         InsertSubgroddit(s);
         row++;
     }

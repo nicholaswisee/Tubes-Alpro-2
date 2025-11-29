@@ -1,5 +1,5 @@
-// #ifndef SUBGRODDIT_H
-// #define SUBGRODDIT_H
+#ifndef SUBGRODDIT_H
+#define SUBGRODDIT_H
 
 typedef struct {
     char subgrodditId[15]; // contoh: "S001"
@@ -28,4 +28,4 @@ boolean DeleteSubgroddit(const char* name);
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
 boolean SubgrodditExists(const char* name);
 
-// #endif
+#endif
