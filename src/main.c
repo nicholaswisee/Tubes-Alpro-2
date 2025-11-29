@@ -4,9 +4,9 @@
 
 int main() {
     // printf("Selamat datang di Groddit!\n");
-    // while(configFolder[0] = '\0'){
-    Initialize();
-    // }
+    while (configFolder[0] == '\0') {
+        Initialize();
+    }
     while (1) {
         STARTCMD();
         if (StrCmp("LOAD", currentCmd.cmd)) {
