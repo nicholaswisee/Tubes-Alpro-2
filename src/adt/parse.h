@@ -12,11 +12,12 @@ void LoadFileComment();
 void SaveFile(char*** isi, char fileName[]);
 
 void LoadPost();
+void SavePost();
 void LoadVote();
-
+void SaveVote();
 
 //===== Save Comments to Char[][][] =====
 void SaveFileComment();
-//===== Save All File ===== 
+//===== Save All File =====
 void SaveAll();
 #endif

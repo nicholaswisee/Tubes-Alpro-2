@@ -6,24 +6,23 @@ int main() {
     while(configFolder[0] == '\0'){
         Initialize();
     }
-    while(1){
+    while (1) {
         STARTCMD();
-        if(StrCmp("LOAD",currentCmd.cmd)){
-            if(currentCmd.sumAtt != 0)
+        if (StrCmp("LOAD", currentCmd.cmd)) {
+            if (currentCmd.sumAtt != 0)
                 printf("[ERROR]: Tidak terdapat attribut pada perintah ini.\n");
-            else{
+            else {
                 LoadFolder();
-                if(loadFolder[0] != '\0'){
+                if (loadFolder[0] != '\0') {
                     LoadFileComment();
                     LoadPost();
                     LoadVote();
                     break;
                 }
             }
-        }
-        else if(StrCmp("NEW",currentCmd.cmd))
+        } else if (StrCmp("NEW", currentCmd.cmd))
             break;
-        else{
+        else {
             printf("Silahkan gunakan salah satu perintah berikut:\n");
             printf("  - LOAD <folder> : Memuat data dari folder konfigurasi\n");
             printf("  - NEW           : Memulai dengan data baru\n");
@@ -38,17 +37,14 @@ int main() {
         } else if (StrCmp("QUIT", currentCmd.cmd)) {
             printf("Anda telah keluar dari program Groddit.\n");
             break;
-        }
-        else if(StrCmp("SAVE",currentCmd.cmd)){
-            if(currentCmd.sumAtt != 0)
+        } else if (StrCmp("SAVE", currentCmd.cmd)) {
+            if (currentCmd.sumAtt != 0)
                 printf("[ERROR]: Tidak terdapat attribut pada perintah ini.\n");
             else
                 SaveAll();
-        }
-        else if (!loginStatus) {
+        } else if (!loginStatus) {
             printf("[ERROR]: Anda belum melakukan login!\n");
-        }
-        else { /* loginStatus = true */
+        } else { /* loginStatus = true */
             if (StrCmp("LOGOUT", currentCmd.cmd)) {
                 UserLogout();
             } else if (StrCmp("COMMENT", currentCmd.cmd)) {
