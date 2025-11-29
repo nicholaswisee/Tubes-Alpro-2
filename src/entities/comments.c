@@ -107,16 +107,17 @@ TreeAddress getCommentAddr(Address postAddr, int comId){
 }
 
 
-void PrintComments(TreeAddress postAddr, int indent){
+void PrintComments(TreeAddress postAddr, int indent, int num){
     if (postAddr == NULL) return;
     Comment *cmt = (Comment*) postAddr->info;
     
     if(cmt->commentId != 0){ //skip dummy
+        if(indent == 0) printf("%d. ",num++); //update num
         for(int i=0; i<indent;i++)
-        printf("  ");
+            printf("  ");
         if(indent !=0 ) printf("└── ");
         // printf("(%s) ",cmt->authorId); TODO : jdiin nama author
-        printf("%d. %s\n",cmt->commentId,cmt->contents);
+        printf("[%d] (%s) %s\n",cmt->commentId,FindUsernameById(cmt->authorId),cmt->contents);
         
         for(int i=0; i<indent;i++)
         printf("  ");
@@ -125,7 +126,7 @@ void PrintComments(TreeAddress postAddr, int indent){
     
     TreeAddress child = postAddr->first;
     while (child != NULL) {
-        PrintComments(child, indent + 1);
+        PrintComments(child, indent + 1,num);
         child = child->next;
     }
 }
@@ -139,7 +140,7 @@ void PrintAll(){
         printf("Komentar Post%d :\n",i);
         Tree *tr = (Tree*) addr->info;
         TreeAddress trAddr = (TreeAddress) tr->root;
-        PrintComments(trAddr,0);
+        PrintComments(trAddr,0,1);
         i++;
         addr = addr->next;
     }
@@ -165,8 +166,12 @@ void DeleteSubComment(Tree* tr,TreeAddress node){
         p = q;
     }
     Comment* cmt = (Comment*) node->info;
-    ReduceCommentId(tr->root,cmt->commentId);
-    free(node->info);//TODO : Semua info HARUS malloc (PASTIIN ULANG)
+    Address currAddr = comments.head;
+    while(currAddr != NULL){
+        Tree* currTree = (Tree*) currAddr->info;
+        ReduceCommentId(currTree->root,cmt->commentId);
+    }
+    free(node->info);
     free(node);
 }
 void DeleteComment(char postId[], char comId[]){
@@ -218,7 +223,7 @@ void AddComment(char postId[], char comId[]){
 
 void AddCommentFile(Comment* cmt){
     Address addr = getPostAdd(cmt->postId);
-    if(addr == NULL){ //kosong di list of comment, dan juga list of post
+    if(addr == NULL){ 
         InsertLast(&comments,DummyComment(cmt->postId));
         addr = getPostAdd(cmt->postId);
     }
