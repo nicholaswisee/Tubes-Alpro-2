@@ -14,9 +14,7 @@ Post* CreatePost(const char* postId, const char* subgrodditId, const char* autho
 
         time_t now = time(NULL);
         struct tm* timeInfo = localtime(&now);
-        snprintf(newPost->createdAt, sizeof(newPost->createdAt), "%04d-%02d-%02d %02d:%02d:%02d",
-                 timeInfo->tm_year + 1900, timeInfo->tm_mon + 1, timeInfo->tm_mday, timeInfo->tm_hour, timeInfo->tm_min,
-                 timeInfo->tm_sec);
+        strftime(newPost->createdAt, sizeof(newPost->createdAt), "%Y-%m-%d %H:%M:%S", timeInfo);
         newPost->upVotes = 0;
         newPost->downVotes = 0;
         return newPost;
@@ -48,22 +46,70 @@ Post* GetPostByTitle(const char* title) {
     return NULL;
 }
 
+void InputPost() {
+    char sName[53];
+    char title[256];
+    char content[1024];
+    int maxId = 0;
+
+    printf("Masukkan nama Subgroddit:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, sName, sizeof(sName));
+    Subgroddit* s = FindSubgroddit(sName);
+    if (s == NULL) {
+        printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n",
+               sName);
+        return;
+    }
+
+    printf("Masukkan judul post:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, title, sizeof(title));
+
+    printf("Masukkan konten post:\n");
+    STARTLINE();
+    StrNCpy(currentWord.tabWord, content, sizeof(content));
+
+    Address node = posts.head;
+    while (node != NULL) {
+        Post* current = (Post*)node->info;
+        if (current != NULL) {
+            int idVal = (int)strtol(current->postId + 1, NULL, 10);
+            if (idVal > maxId) {
+                maxId = idVal;
+            }
+        }
+        node = node->next;
+    }
+
+    char postId[5];
+    snprintf(postId, sizeof(postId), "P%03d", maxId + 1);
+
+    Post* p = CreatePost(postId, s->subgrodditId, currentUser.user_id, title, content);
+    InsertPost(p);
+    printf("Post berhasil dibuat dengan ID: %s di Subgroddit %s!\n", postId, s->name);
+}
+
 void InsertPost(Post* p) {
     if (p == NULL) {
         return;
+    }
+    Subgroddit* s = GetSubgrodditById(p->subgrodditId);
+    if (s != NULL) {
+        InsertLast(&s->posts, (ElType)p);
     }
     InsertLast(&posts, (ElType)p);
 }
 
 void ViewPost(const char* postId) {
     Post* p = GetPostById(postId);
-    Subgroddit* s = GetSubgrodditById(p->subgrodditId);
-    const char* r = "r/unknown";
-    if (s != NULL) {
-        r = s->name;
-    }
 
-    if (p) {
+    if (p != NULL) {
+        Subgroddit* s = GetSubgrodditById(p->subgrodditId);
+        const char* r = "r/unknown";
+        if (s != NULL) {
+            r = s->name;
+        }
         printf("═══════════════════════════════════════\n");
         printf("[%s] %s\n", r, p->title);
         printf("═══════════════════════════════════════\n");
@@ -73,7 +119,8 @@ void ViewPost(const char* postId) {
         Address comment = getPostAdd(p->postId);
         if (comment) {
             Tree* commentTree = (Tree*)comment->info;
-            PrintComments(commentTree->root, 0);
+            int num = 1;
+            PrintComments(commentTree->root, 0, &num);
         } else {
             printf("Belum terdapat komentar.\n");
         }
@@ -88,6 +135,9 @@ boolean DeletePost(const char* postId) {
     while (current != NULL) {
         Post* p = (Post*)current->info;
         if (StrCmp(p->postId, (char*)postId)) {
+            if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
+                return false; // Bukan author
+            }
             if (prev) {
                 prev->next = current->next;
             } else {

@@ -28,7 +28,6 @@ void UserRegister() {
         return;
     }
 
-    // Cek spasi
     for (int i = 0; i < currentWord.length; i++) {
         if (currentWord.tabWord[i] == ' ') {
             printf("Username tidak boleh mengandung spasi!\n");

@@ -7,7 +7,7 @@ typedef struct {
     char authorId[256];
     char title[256];
     char content[1024];
-    char createdAt[20]; // YYYY-MM-DD HH:MM:SS
+    char createdAt[32]; // YYYY-MM-DD HH:MM:SS
     int upVotes;
     int downVotes;
 } Post;
@@ -23,6 +23,9 @@ Post* GetPostById(const char* postId);
 
 /* Mencari Post berdasarkan title */
 Post* GetPostByTitle(const char* title);
+
+/* Melakukan input data POST */
+void InputPost();
 
 /* Menambahkan Post ke dalam List */
 void InsertPost(Post* p);

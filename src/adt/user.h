@@ -24,9 +24,9 @@ typedef struct UserNode {
 
 typedef struct {
     UserAddress head;
-} User_list;
+} UserList;
 
-extern User_list userList;
+extern UserList userList;
 extern boolean loginStatus;
 extern User currentUser;
 
@@ -35,21 +35,23 @@ boolean CanCreateUser();
 
 void CreateUserId(int IdValue, char result[]);
 
-boolean CreateUser(char username[], char password[], User_list* L);
+boolean CreateUser(char username[], char password[], UserList* L);
 
 void SetUserCreatedAt(char result[]);
 
-boolean IsUserExist(User_list* L, char username[]);
+boolean IsUserExist(UserList* L, char username[]);
 
 int ParseUserIdValue(char user_id[]);
 
-/* User_list */
+/* UserList */
 UserAddress NewUser(User value);
 
-void CreateUserToUserList(User_list* L, User value);
+void CreateUserToUserList(UserList* L, User value);
 
-int CountNeff(User_list* L);
+int CountNeff(UserList* L);
 
-User FindLastUser(User_list* L);
+char* FindUsernameById(char userId[]);
+
+User FindLastUser(UserList* L);
 
 #endif

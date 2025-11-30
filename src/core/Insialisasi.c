@@ -1,5 +1,6 @@
 #include "../adt/main.h"
 
+char configFolder[30];
 void Initialize() {
     struct stat info;
 
@@ -9,6 +10,7 @@ void Initialize() {
     STARTLINE();
     if (stat(currentWord.tabWord, &info) == 0 && S_ISDIR(info.st_mode)) {
         printf("Folder konfigurasi berhasil dimuat.\n");
+        StrCpy(currentWord.tabWord,configFolder);
     } else {
         printf("[ERROR] : Folder tidak ditemukan.\n");
     }

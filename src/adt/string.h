@@ -20,12 +20,12 @@ void StrNCpy(const char* str1, char* str2, int size);
 void StrClr(char str[]);
 
 //===== Print List of String =====
-void PrintLStr(char lstr[][15]);
+void PrintLStr(char** lstr);
 
 //===== Concat String =====
 void ConcatStr(char str1[], char str2[], char result[]);
 
 //===== Convert str to int =====
-int StrToInt(char str[]);
+int StrToInt(const char str[]);
 
 #endif
