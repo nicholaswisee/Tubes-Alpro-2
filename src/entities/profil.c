@@ -115,8 +115,8 @@ boolean CreateProfileInfo(ProfileInfo* info, const char username[]) {
     }
     info->postCount = 0;
     info->commentCount = 0;
-    info->followerCount = 0;  // tunggu social
-    info->followingCount = 0; // tunggu social
+    info->followerCount = CountFollowers(info->user->user_id);  
+    info->followingCount = CountFollowing(info->user->user_id); 
     info->latestPostCount = 0;
 
     Address postNode = posts.head;

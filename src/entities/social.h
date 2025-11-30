@@ -46,4 +46,10 @@ void sortRecommendations(char recIds[][8], int recMutual[], int recCount);
 
 //===== Menampilkan 10 rekomendasi teman =====
 void ShowFriendRecommendation();
+
+//===== Hitung banyak followers dari usr =====
+int CountFollowers(char userId[]);
+
+//===== Hitung banyak following dari usr =====
+int CountFollowing(char userId[]);
 #endif
