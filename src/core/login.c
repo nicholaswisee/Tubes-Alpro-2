@@ -23,7 +23,7 @@ void UserLogin() {
     printf("Masukkan kata sandi:\n");
     STARTLINE();
 
-    char password[21];
+    char password[20];
     for (int i = 0; i < currentWord.length; i++) {
         password[i] = currentWord.tabWord[i];
     }

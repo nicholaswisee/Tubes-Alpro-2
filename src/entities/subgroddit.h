@@ -2,7 +2,7 @@
 #define SUBGRODDIT_H
 
 typedef struct {
-    char subgrodditId[15]; // contoh: "S001"
+    char subgrodditId[5]; // contoh: "S001"
     char name[53];         // "r/something"
     List posts;            // list of Post* (void*)
 } Subgroddit;
