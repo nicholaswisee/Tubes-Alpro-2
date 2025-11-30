@@ -253,3 +253,34 @@ void sortRecommendations(char recIds[][8], int recMutual[], int recCount){
         }
     }
 }
+
+int CountFollowers(char userId[]){
+    int count =0;
+    for(int idx = 0;idx<socList.userCount;idx++){
+        Address curr = socList.follow[idx].head;
+        while(curr != NULL){
+            UserAddress usrAddr = (UserAddress) curr->info;
+            if(StrCmp(usrAddr->value.user_id,userId)){ //klo di daftar mengikuti (userId[idx]) terdapat usr, berarti usrId[idx] adalah follower usr.
+                count++;
+            }
+            curr = curr->next;
+        }
+    }
+    return count;
+}
+
+int CountFollowing(char userId[]){
+    int idx = findSocialUserIndex(userId);
+    if (idx == -1) {
+        printf("[ERROR] : User dengan id %s tidak ditemukan.\n", userId);
+        return;
+    }
+    Address currAddr = socList.follow[idx].head;
+    int counter=0;
+    while(currAddr != NULL){
+        counter++;
+        currAddr = currAddr->next;
+    }
+    return counter;
+
+}

@@ -157,6 +157,28 @@ int main() {
                     ShowFriendRecommendation();
             }
 //=======================================================================================
+//                         PROFILE
+//=======================================================================================
+            else if (StrCmp("PROFILE", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else {
+                    ProfileInfo info;
+                    if (CreateProfileInfo(&info, currentCmd.attribute[0])) {
+                        PrintProfile(&info);
+                    }
+                }
+            }
+//=======================================================================================
+//                         SUBGRODDIT
+//=======================================================================================
+            else if (StrCmp("CREATE_SUBGRODDIT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else
+                    CreateSubgrodditCommand(currentCmd.attribute[0]);
+            }
+//=======================================================================================
 //                         OTHERS
 //=======================================================================================
             else if (StrCmp("LOGOUT", currentCmd.cmd)) {

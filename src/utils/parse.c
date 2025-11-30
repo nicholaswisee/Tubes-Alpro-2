@@ -32,8 +32,8 @@ void SaveFile(char*** isi, char fileName[]) {
             if (isi[i][j] != NULL)
                 fprintf(file, ",");
         }
-        fprintf(file, "\n");
         i++;
+        if(isi[i] != NULL )fprintf(file, "\n");
         // printf("[DEBUG] : SUCC save 1 row\n");
     }
     fclose(file);
@@ -87,6 +87,7 @@ void SaveSocial(){
     for(int i=0; i<socList.userCount;i++){
         Address currAddr = socList.follow[i].head;
         while(currAddr != NULL){
+            printf("[DEBUG] : saved 1\n");
             UserAddress usrAddr = (UserAddress) currAddr->info;
             isi[row] = malloc(3 * sizeof(char*));
             isi[row][0] = malloc(8*sizeof(char));
@@ -94,8 +95,9 @@ void SaveSocial(){
             isi[row][1] = malloc(8*sizeof(char));
             StrCpy(usrAddr->value.user_id,isi[row][1]);
             isi[row][2] = NULL;
+            currAddr = currAddr->next;
+            row++;
         }
-        row++;
     }
     isi[row] = NULL;
     SaveFile(isi,"social.csv");
@@ -426,6 +428,7 @@ void SaveAll() {
     SaveVote();
     SaveComment();
     SaveUser();
+    SaveSocial();
 }
 
 void LoadAll(){
