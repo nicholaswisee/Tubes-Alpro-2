@@ -3,9 +3,9 @@
 
 
 typedef struct {
-    char postId[20]; // Key
+    char postId[5]; // Key
     int commentId;   // reset for every post id
-    char authorId[20];
+    char authorId[8];
     int parentCommentId;
     char contents[1000];
     int upVotes;

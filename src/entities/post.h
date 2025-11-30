@@ -3,8 +3,8 @@
 
 typedef struct {
     char postId[5];
-    char subgrodditId[256];
-    char authorId[256];
+    char subgrodditId[5];
+    char authorId[8];
     char title[256];
     char content[1024];
     char createdAt[32]; // YYYY-MM-DD HH:MM:SS
