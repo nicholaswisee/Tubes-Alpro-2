@@ -139,6 +139,24 @@ char* FindUsernameById(char userId[]){
     return NULL;
 }
 
+User FindUserByUsername(char username[]){
+    UserAddress tempHead = userList.head;
+    while (tempHead != NULL) {
+        if(StrCmp(tempHead->value.username,username)) return tempHead->value;
+        tempHead = tempHead->next;
+    }
+    User emptyUser = {0};
+    return emptyUser;
+}
+
+UserAddress FindUserAddressById(char userId[]){
+    UserAddress tempHead = userList.head;
+    while (tempHead != NULL) {
+        if(StrCmp(tempHead->value.user_id,userId)) return tempHead;
+        tempHead = tempHead->next;
+    }
+    return NULL;
+}
 User FindLastUser(UserList* L) {
     UserAddress tempHead = L->head;
     while (tempHead->next != NULL) {

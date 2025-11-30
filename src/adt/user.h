@@ -52,6 +52,10 @@ int CountNeff(UserList* L);
 
 char* FindUsernameById(char userId[]);
 
+User FindUserByUsername(char username[]);
+
+UserAddress FindUserAddressById(char userId[]);
+
 User FindLastUser(UserList* L);
 
 #endif

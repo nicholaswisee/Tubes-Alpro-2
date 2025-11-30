@@ -57,6 +57,49 @@ void LoadFolder() {
     //     PrintLStr(res[i]);
     // }
 }
+
+void LoadSocial(){
+    CreateGraph();
+    char*** parseResult = ReadFile("social.csv");
+    if (parseResult == NULL)
+        return;
+    int row = 1; // SKIP HEADER
+    while (parseResult[row][0][0] != '\0') {
+        User usr1 = FindUserByUsername(FindUsernameById(parseResult[row][0]));
+        User usr2 = FindUserByUsername(FindUsernameById(parseResult[row][1]));
+        FollowUser(usr1,usr2);
+        row++;
+    }
+}
+
+void SaveSocial(){
+    char*** isi = malloc(1002 * sizeof(char**));
+    int row = 0;
+    // ===== HEADER =====
+    isi[row] = malloc(3 * sizeof(char*));
+    isi[row][0] = malloc(8 * sizeof(char));
+    StrCpy("user_id", isi[row][0]);
+    isi[row][1] = malloc(20 * sizeof(char));
+    StrCpy("following_id", isi[row][1]);
+    isi[row][2] = NULL;
+    row++;
+
+    for(int i=0; i<socList.userCount;i++){
+        Address currAddr = socList.follow[i].head;
+        while(currAddr != NULL){
+            UserAddress usrAddr = (UserAddress) currAddr->info;
+            isi[row] = malloc(3 * sizeof(char*));
+            isi[row][0] = malloc(8*sizeof(char));
+            StrCpy(socList.userId[i],isi[row][0]);
+            isi[row][1] = malloc(8*sizeof(char));
+            StrCpy(usrAddr->value.user_id,isi[row][1]);
+            isi[row][2] = NULL;
+        }
+        row++;
+    }
+    isi[row] = NULL;
+    SaveFile(isi,"social.csv");
+}
 void LoadUser(){
     char*** parseResult = ReadFile("user.csv");
     if (parseResult == NULL)
@@ -391,4 +434,5 @@ void LoadAll(){
     LoadPost();
     LoadVote();
     LoadUser();
+    LoadSocial();
 }

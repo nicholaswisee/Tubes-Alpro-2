@@ -65,6 +65,7 @@ void UserRegister() {
         printf("\nAkun dengan username %s berhasil didaftarkan! ", username);
         printf("Silahkan gunakan perintah LOGIN untuk mengakses fitur-fitur "
                "Groddit\n");
+        CreateSocialDummy(FindLastUser(&userList).user_id);
     } else {
         printf("Gagal membuat user!\n");
     }
