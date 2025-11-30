@@ -3,9 +3,15 @@
 // boolean loginStatus = false;
 
 int main() {
+//=======================================================================================
+//                         INITIALIZE
+//=======================================================================================
     while (configFolder[0] == '\0') {
         Initialize();
     }
+//=======================================================================================
+//                         LOAD
+//=======================================================================================
     while (1) {
         STARTCMD();
         if (StrCmp("LOAD", currentCmd.cmd)) {
@@ -26,8 +32,14 @@ int main() {
             printf("  - NEW           : Memulai dengan data baru\n");
         }
     }
+//=======================================================================================
+//                         MAIN 
+//=======================================================================================
     while (1) {
         STARTCMD();
+//=======================================================================================
+//                   REGISTER & LOGIN & SAVE & QUIT
+//=======================================================================================
         if (StrCmp("REGISTER", currentCmd.cmd)) {
             UserRegister();
         } else if (StrCmp("LOGIN", currentCmd.cmd)) {
@@ -42,19 +54,26 @@ int main() {
                 SaveAll();
         } else if (!loginStatus) {
             printf("[ERROR]: Anda belum melakukan login!\n");
-        } else { /* loginStatus = true */
-            if (StrCmp("LOGOUT", currentCmd.cmd)) {
-                UserLogout();
-            } else if (StrCmp("COMMENT", currentCmd.cmd)) {
+//---------------------------------------------------------------------------------------
+//                        LOGIN TRUE SECTION
+//---------------------------------------------------------------------------------------
+        } else {
+//=======================================================================================
+//                         COMMENTS
+//=======================================================================================
+            if (StrCmp("COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
                     printf("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
                 else
                     AddComment(currentCmd.attribute[0], currentCmd.attribute[1]);
             } else if (StrCmp("DELETE_COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
-                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
                 else
                     DeleteComment(currentCmd.attribute[0], currentCmd.attribute[1]);
+//=======================================================================================
+//                         POST
+//=======================================================================================
             } else if (StrCmp("POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 0)
                     printf("[ERROR] : tidak terdapat attribut pada perintah ini.\n");
@@ -62,47 +81,87 @@ int main() {
                     InputPost();
             } else if (StrCmp("VIEW_POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
-                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
                     ViewPost(currentCmd.attribute[0]);
             } else if (StrCmp("DELETE_POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
-                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
                     DeletePost(currentCmd.attribute[0]);
+//=======================================================================================
+//                         VOTING
+//=======================================================================================
             } else if (StrCmp("UPVOTE_POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
-                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
                     UpVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
             } else if (StrCmp("DOWNVOTE_POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
-                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
                     DownVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
             } else if (StrCmp("UNDO_VOTE_POST", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
-                    printf("[ERROR] : terdapat hanya 1 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
                     UndoVote("POST", currentCmd.attribute[0], currentCmd.attribute[0]);
             } else if (StrCmp("UPVOTE_COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
-                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
                 else
                     UpVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
             } else if (StrCmp("DOWNVOTE_COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
-                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
                 else
                     DownVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
             } else if (StrCmp("UNDO_VOTE_COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
-                    printf("[ERROR] : terdapat hanya 2 attribut pada perintah ini.\n");
+                    printf("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
                 else
                     UndoVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
             }
-
-            else {
+//=======================================================================================
+//                         SOCIAL
+//=======================================================================================
+            else if (StrCmp("FOLLOW", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else
+                    FollowUser(currentUser,FindUserByUsername(currentCmd.attribute[0]));
+            }
+            else if (StrCmp("UNFOLLOW", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else
+                    UnFollowUser(FindUserByUsername(currentCmd.attribute[0]));
+            }
+            else if (StrCmp("FOLLOWERS", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else
+                    PrintFollowers(FindUserByUsername(currentCmd.attribute[0]));
+            }
+            else if (StrCmp("FOLLOWING", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1)
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                else
+                    PrintFollowing(FindUserByUsername(currentCmd.attribute[0]));
+            }
+            else if (StrCmp("FRIEND_RECOMMENDATION", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 0)
+                    printf("[ERROR] : tidak terdapat attribut pada perintah ini.\n");
+                else
+                    ShowFriendRecommendation();
+            }
+//=======================================================================================
+//                         OTHERS
+//=======================================================================================
+            else if (StrCmp("LOGOUT", currentCmd.cmd)) {
+                UserLogout();
+            } else {
                 printf("[ERROR]: Perintah tidak dikenali!\n");
             }
         }

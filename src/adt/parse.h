@@ -16,6 +16,8 @@ void SaveComment();
 
 void SaveFile(char*** isi, char fileName[]);
 
+void LoadSocial();
+void SaveSocial();
 void LoadPost();
 void SavePost();
 void LoadVote();
