@@ -178,7 +178,7 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
                 } else {
                     shouldSwap = netVotesI < netVotesJ;
                 }
-            } else { // NEW mode
+            } else { // NEW
                 int cmp = DateCmp(postArray[i]->createdAt, postArray[j]->createdAt);
 
                 if (StrCmp(order, "INCR")) {
