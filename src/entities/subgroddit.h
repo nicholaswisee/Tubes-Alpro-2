@@ -31,4 +31,7 @@ boolean SubgrodditExists(const char* name);
 // Command handler untuk membuat subgroddit baru
 void CreateSubgrodditCommand(const char* name);
 
+// Melihat seluruh postingan yang terdapat pada suatu subgroddit tertentu
+void ViewSubgroddit(const char* name, const char* mode, const char* order);
+
 #endif

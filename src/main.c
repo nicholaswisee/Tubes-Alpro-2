@@ -172,6 +172,12 @@ int main() {
                 else {
                     CreateSubgrodditCommand(currentCmd.attribute[0]);
                 }
+            } else if (StrCmp("VIEW_SUBGRODDIT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 3) {
+                    printf("[ERROR] : terdapat 3 attribut pada perintah ini.\n");
+                } else {
+                    ViewSubgroddit(currentCmd.attribute[0], currentCmd.attribute[1], currentCmd.attribute[2]);
+                }
                 //=======================================================================================
                 //                         OTHERS
                 //=======================================================================================

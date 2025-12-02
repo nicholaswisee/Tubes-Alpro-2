@@ -115,3 +115,114 @@ void CreateSubgrodditCommand(const char* name) {
     printf("Subgroddit %s berhasil dibuat dengan ID: %s!\n", name, newId);
     free(newId);
 }
+
+void ViewSubgroddit(const char* name, const char* mode, const char* order) {
+    // Check if subgroddit exists
+    Subgroddit* subgroddit = FindSubgroddit(name);
+    if (subgroddit == NULL) {
+        printf("[ERROR]: Subgroddit %s tidak ditemukan!\n", name);
+        return;
+    }
+
+    // Validate mode
+    if (!StrCmp(mode, "HOT") && !StrCmp(mode, "NEW")) {
+        printf("[ERROR]: Mode %s tidak valid! Silakan pilih HOT atau NEW.\n", mode);
+        return;
+    }
+
+    // Validate order
+    if (!StrCmp(order, "INCR") && !StrCmp(order, "DECR")) {
+        printf("[ERROR]: Order %s tidak valid! Silakan pilih INCR atau DECR.\n", order);
+        return;
+    }
+
+    // Count posts in this subgroddit
+    int postCount = 0;
+    Address current = subgroddit->posts.head;
+    while (current != NULL) {
+        postCount++;
+        current = current->next;
+    }
+
+    if (postCount == 0) {
+        printf("═════════════════════════════════════════\n");
+        if (StrCmp(mode, "HOT")) {
+            printf("🔥  Subgroddit: %s (sorted by HOT %s)\n", name, StrCmp(order, "INCR") ? "↑" : "↓");
+        } else {
+            printf("🕓  Subgroddit: %s (sorted by NEW %s)\n", name, StrCmp(order, "INCR") ? "↑" : "↓");
+        }
+        printf("═════════════════════════════════════════\n");
+        printf("Belum ada postingan di subgroddit ini.\n");
+        printf("═════════════════════════════════════════\n");
+        return;
+    }
+
+    // Create array to store posts for sorting
+    Post** postArray = (Post**)malloc(postCount * sizeof(Post*));
+    current = subgroddit->posts.head;
+    int idx = 0;
+    while (current != NULL) {
+        postArray[idx] = (Post*)current->info;
+        idx++;
+        current = current->next;
+    }
+
+    // Sort posts based on mode
+    for (int i = 0; i < postCount - 1; i++) {
+        for (int j = i + 1; j < postCount; j++) {
+            boolean shouldSwap = false;
+
+            if (StrCmp(mode, "HOT")) {
+                // Sort by upvotes (net votes = upvotes - downvotes)
+                int netVotesI = postArray[i]->upVotes - postArray[i]->downVotes;
+                int netVotesJ = postArray[j]->upVotes - postArray[j]->downVotes;
+
+                if (StrCmp(order, "INCR")) {
+                    shouldSwap = netVotesI > netVotesJ;
+                } else {
+                    shouldSwap = netVotesI < netVotesJ;
+                }
+            } else { // NEW mode
+                // Sort by created_at timestamp using proper date comparison
+                int cmp = DateCmp(postArray[i]->createdAt, postArray[j]->createdAt);
+
+                if (StrCmp(order, "INCR")) {
+                    shouldSwap = cmp > 0;
+                } else {
+                    shouldSwap = cmp < 0;
+                }
+            }
+
+            if (shouldSwap) {
+                Post* temp = postArray[i];
+                postArray[i] = postArray[j];
+                postArray[j] = temp;
+            }
+        }
+    }
+
+    // Display header
+    printf("═════════════════════════════════════════\n");
+    if (StrCmp(mode, "HOT")) {
+        printf("🔥  Subgroddit: %s (sorted by HOT %s)\n", name, StrCmp(order, "INCR") ? "↑" : "↓");
+    } else {
+        printf("🕓  Subgroddit: %s (sorted by NEW %s)\n", name, StrCmp(order, "INCR") ? "↑" : "↓");
+    }
+    printf("═════════════════════════════════════════\n");
+
+    // Display posts
+    for (int i = 0; i < postCount; i++) {
+        Post* p = postArray[i];
+        char* authorUsername = FindUsernameById(p->authorId);
+        if (authorUsername == NULL) {
+            authorUsername = "unknown";
+        }
+        printf("%d. [%s] %s (%s) - oleh %s\n", i + 1, p->postId, p->title, p->createdAt, authorUsername);
+    }
+
+    printf("═════════════════════════════════════════\n");
+    printf("\nGunakan VIEW_POST <ID> untuk melihat detail postingan.\n");
+
+    // Free the array
+    free(postArray);
+}

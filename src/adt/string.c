@@ -8,7 +8,7 @@ int StrLen(const char str[]) {
     return i;
 }
 
-boolean StrCaseCmp(const char str1[],const char str2[]) {
+boolean StrCaseCmp(const char str1[], const char str2[]) {
     if (StrLen(str1) != StrLen(str2))
         return false;
     else {
@@ -21,7 +21,7 @@ boolean StrCaseCmp(const char str1[],const char str2[]) {
     }
 }
 
-boolean StrCmp(const char str1[],const char str2[]) {
+boolean StrCmp(const char str1[], const char str2[]) {
     if (StrLen(str1) != StrLen(str2))
         return false;
     else {
@@ -87,3 +87,33 @@ void ConcatStr(char str1[], char str2[], char result[]) {
 }
 
 int StrToInt(const char str[]) { return (int)strtol(str, NULL, 10); }
+
+int DateCmp(const char date1[], const char date2[]) {
+    // Parse date1: DD/MM/YYYY HH:MM:SS
+    int day1 = (date1[0] - '0') * 10 + (date1[1] - '0');
+    int month1 = (date1[3] - '0') * 10 + (date1[4] - '0');
+    int year1 = (date1[6] - '0') * 1000 + (date1[7] - '0') * 100 + (date1[8] - '0') * 10 + (date1[9] - '0');
+    int hour1 = (date1[11] - '0') * 10 + (date1[12] - '0');
+    int min1 = (date1[14] - '0') * 10 + (date1[15] - '0');
+    int sec1 = (date1[17] - '0') * 10 + (date1[18] - '0');
+
+    // Parse date2: DD/MM/YYYY HH:MM:SS
+    int day2 = (date2[0] - '0') * 10 + (date2[1] - '0');
+    int month2 = (date2[3] - '0') * 10 + (date2[4] - '0');
+    int year2 = (date2[6] - '0') * 1000 + (date2[7] - '0') * 100 + (date2[8] - '0') * 10 + (date2[9] - '0');
+    int hour2 = (date2[11] - '0') * 10 + (date2[12] - '0');
+    int min2 = (date2[14] - '0') * 10 + (date2[15] - '0');
+    int sec2 = (date2[17] - '0') * 10 + (date2[18] - '0');
+
+    if (year1 != year2)
+        return year1 - year2;
+    if (month1 != month2)
+        return month1 - month2;
+    if (day1 != day2)
+        return day1 - day2;
+    if (hour1 != hour2)
+        return hour1 - hour2;
+    if (min1 != min2)
+        return min1 - min2;
+    return sec1 - sec2;
+}
