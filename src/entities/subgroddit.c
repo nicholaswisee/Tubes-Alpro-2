@@ -117,20 +117,17 @@ void CreateSubgrodditCommand(const char* name) {
 }
 
 void ViewSubgroddit(const char* name, const char* mode, const char* order) {
-    // Check if subgroddit exists
     Subgroddit* subgroddit = FindSubgroddit(name);
     if (subgroddit == NULL) {
         printf("[ERROR]: Subgroddit %s tidak ditemukan!\n", name);
         return;
     }
 
-    // Validate mode
     if (!StrCmp(mode, "HOT") && !StrCmp(mode, "NEW")) {
         printf("[ERROR]: Mode %s tidak valid! Silakan pilih HOT atau NEW.\n", mode);
         return;
     }
 
-    // Validate order
     if (!StrCmp(order, "INCR") && !StrCmp(order, "DECR")) {
         printf("[ERROR]: Order %s tidak valid! Silakan pilih INCR atau DECR.\n", order);
         return;
@@ -157,7 +154,7 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
         return;
     }
 
-    // Create array to store posts for sorting
+    // array to store posts for sorting
     Post** postArray = (Post**)malloc(postCount * sizeof(Post*));
     current = subgroddit->posts.head;
     int idx = 0;
@@ -173,7 +170,6 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
             boolean shouldSwap = false;
 
             if (StrCmp(mode, "HOT")) {
-                // Sort by upvotes (net votes = upvotes - downvotes)
                 int netVotesI = postArray[i]->upVotes - postArray[i]->downVotes;
                 int netVotesJ = postArray[j]->upVotes - postArray[j]->downVotes;
 
@@ -183,7 +179,6 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
                     shouldSwap = netVotesI < netVotesJ;
                 }
             } else { // NEW mode
-                // Sort by created_at timestamp using proper date comparison
                 int cmp = DateCmp(postArray[i]->createdAt, postArray[j]->createdAt);
 
                 if (StrCmp(order, "INCR")) {
@@ -201,7 +196,6 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
         }
     }
 
-    // Display header
     printf("═════════════════════════════════════════\n");
     if (StrCmp(mode, "HOT")) {
         printf("🔥  Subgroddit: %s (sorted by HOT %s)\n", name, StrCmp(order, "INCR") ? "↑" : "↓");
@@ -210,7 +204,6 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
     }
     printf("═════════════════════════════════════════\n");
 
-    // Display posts
     for (int i = 0; i < postCount; i++) {
         Post* p = postArray[i];
         char* authorUsername = FindUsernameById(p->authorId);
@@ -223,6 +216,5 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
     printf("═════════════════════════════════════════\n");
     printf("\nGunakan VIEW_POST <ID> untuk melihat detail postingan.\n");
 
-    // Free the array
-    free(postArray);
+    free(postArray); // Free array after use
 }
