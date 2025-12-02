@@ -3,8 +3,8 @@
 
 typedef struct {
     char subgrodditId[5]; // contoh: "S001"
-    char name[53];         // "r/something"
-    List posts;            // list of Post* (void*)
+    char name[53];        // "r/something"
+    List posts;           // list of Post* (void*)
 } Subgroddit;
 
 extern List subgroddits;
@@ -27,5 +27,8 @@ boolean DeleteSubgroddit(const char* name);
 
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
 boolean SubgrodditExists(const char* name);
+
+// Command handler untuk membuat subgroddit baru
+void CreateSubgrodditCommand(const char* name);
 
 #endif
