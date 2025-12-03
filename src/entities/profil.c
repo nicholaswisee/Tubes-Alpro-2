@@ -115,8 +115,8 @@ boolean CreateProfileInfo(ProfileInfo* info, const char username[]) {
     }
     info->postCount = 0;
     info->commentCount = 0;
-    info->followerCount = CountFollowers(info->user->user_id);  
-    info->followingCount = CountFollowing(info->user->user_id); 
+    info->followerCount = CountFollowers(info->user->user_id);
+    info->followingCount = CountFollowing(info->user->user_id);
     info->latestPostCount = 0;
 
     Address postNode = posts.head;
@@ -165,6 +165,11 @@ void PrintProfile(const ProfileInfo* info) {
     if (info->isCurrentUser) {
         printf("Status           : Ini adalah profil Anda sendiri.\n");
     } else {
+        if (IsFollowing(currentUser, *u)) {
+            printf("Anda mengikuti pengguna ini.\n");
+        } else {
+            printf("Anda tidak mengikuti pengguna ini.\n");
+        }
         printf("Status           : Ini adalah profil pengguna lain.\n");
     }
 
