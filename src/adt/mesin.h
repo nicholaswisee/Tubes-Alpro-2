@@ -12,8 +12,8 @@ typedef struct {
 } Word;
 
 typedef struct {
-    char cmd[15];
-    char attribute[10][15];
+    char cmd[30];
+    char attribute[10][60];
     int sumAtt;
 } Command;
 
@@ -50,10 +50,10 @@ void START();
 void ADV();
 
 //===== REad each char in File.
-int ADVFile(FILE *file);
+int ADVFile(FILE* file);
 
 //===== Start Reading File =====
-char*** STARTFile(FILE *file);
+char*** STARTFile(FILE* file);
 
 //===== Ignore Blanks (' ') while reading STDIN
 void IgnoreBlanks();
