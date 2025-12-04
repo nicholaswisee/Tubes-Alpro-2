@@ -14,7 +14,7 @@ char*** ReadFile(char fileName[]) {
     return STARTFile(file);
 }
 
-void SaveFile(char*** isi, char fileName[]) {
+void SaveFile(char*** isi, char fileName[], char mode[]) {
     char path[1100];
     snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
     FILE* file = fopen(path, "w");
@@ -23,15 +23,25 @@ void SaveFile(char*** isi, char fileName[]) {
         return;
     }
     // printf("[DEBUG] : SUCC read File\n");
+    if (StrCmp(mode, "ON"))
+        fprintf(file, "ENCRYPTED\n");
     int i = 0, j = 0;
     while (isi[i] != NULL) {
+        char buffer[1010];
+        int pos = 0;
+        buffer[0] = '\0';
         j = 0;
         while (isi[i][j] != NULL) {
-            fprintf(file, "%s", isi[i][j]);
+            pos += sprintf(buffer + pos, "%s", isi[i][j]);
             j++;
-            if (isi[i][j] != NULL)
-                fprintf(file, ",");
+            if (isi[i][j] != NULL) {
+                pos += sprintf(buffer + pos, ",");
+            }
         }
+        if (StrCmp(mode, "ON")) {
+            StrCpy(Encrypt(buffer), buffer);
+        }
+        fprintf(file, "%s", buffer);
         i++;
         if (isi[i] != NULL)
             fprintf(file, "\n");
@@ -97,7 +107,7 @@ void LoadSocial() {
     }
 }
 
-void SaveSocial() {
+void SaveSocial(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**));
     int row = 0;
     // ===== HEADER =====
@@ -124,7 +134,7 @@ void SaveSocial() {
         }
     }
     isi[row] = NULL;
-    SaveFile(isi, "social.csv");
+    SaveFile(isi, "social.csv", mode);
 }
 void LoadUser() {
     char*** parseResult = ReadFile("user.csv");
@@ -144,7 +154,7 @@ void LoadUser() {
     }
 }
 
-void SaveUser() {
+void SaveUser(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**));
     int row = 0;
     // ===== HEADER =====
@@ -182,7 +192,7 @@ void SaveUser() {
         row++;
     }
     isi[row] = NULL;
-    SaveFile(isi, "user.csv");
+    SaveFile(isi, "user.csv", mode);
 }
 
 void LoadComment() {
@@ -196,6 +206,8 @@ void LoadComment() {
         StrCpy(parseResult[row][1], cmt->postId);
         StrCpy(parseResult[row][2], cmt->authorId);
         cmt->parentCommentId = StrToInt(parseResult[row][3]);
+        // printf("%s\n",parseResult[row][0]);
+        // printf("%s\n",parseResult[row][3]);
         StrCpy(parseResult[row][4], cmt->contents);
         cmt->upVotes = StrToInt(parseResult[row][5]);
         cmt->downVotes = StrToInt(parseResult[row][6]);
@@ -204,7 +216,7 @@ void LoadComment() {
         row++;
     }
 }
-void SaveComment() {
+void SaveComment(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
     int row = 0;
 
@@ -260,7 +272,7 @@ void SaveComment() {
         }
     }
     isi[row] = NULL; // sebagai MARK untuk row terakhir
-    SaveFile(isi, "comment.csv");
+    SaveFile(isi, "comment.csv", mode);
 }
 void LoadPost() {
     char*** parseResult = ReadFile("post.csv");
@@ -282,7 +294,7 @@ void LoadPost() {
     }
 }
 
-void SavePost() {
+void SavePost(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
     int row = 0;
 
@@ -336,7 +348,7 @@ void SavePost() {
     }
 
     isi[row] = NULL;
-    SaveFile(isi, "post.csv");
+    SaveFile(isi, "post.csv", mode);
 }
 
 void LoadVote() {
@@ -359,7 +371,7 @@ void LoadVote() {
     }
 }
 
-void SaveVote() {
+void SaveVote(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
     int row = 0;
 
@@ -398,13 +410,14 @@ void SaveVote() {
         current = current->next;
     }
     isi[row] = NULL; // sebagai MARK untuk row terakhir
-    SaveFile(isi, "voting.csv");
+    SaveFile(isi, "voting.csv", mode);
 }
 
 void LoadSubgroddit() {
     char*** parseResult = ReadFile("subgroddit.csv");
-    if (parseResult == NULL)
+    if (parseResult == NULL) {
         return;
+    }
     int row = 1;
     while (parseResult[row][0][0] != '\0') {
         Subgroddit* s = (Subgroddit*)malloc(sizeof(Subgroddit));
@@ -416,7 +429,7 @@ void LoadSubgroddit() {
     }
 }
 
-void SaveSubgroddit() {
+void SaveSubgroddit(char mode[]) {
     char*** isi = malloc(1002 * sizeof(char**)); // 1000 row + 1 header + 1 mark
     int row = 0;
 
@@ -443,20 +456,27 @@ void SaveSubgroddit() {
     }
 
     isi[row] = NULL;
-    SaveFile(isi, "subgroddit.csv");
+    SaveFile(isi, "subgroddit.csv", mode);
 }
 
 void SaveAll() {
     LoadFolder();
-    SaveSubgroddit();
-    SavePost();
-    SaveVote();
-    SaveComment();
-    SaveUser();
-    SaveSocial();
+    printf("Apakah anda ingin meng-Encrypt data sebelum di save? [Y/N]\n");
+    STARTLINE();
+    char mode[10] = "";
+    if (StrCmp(currentWord.tabWord, "Y")) {
+        StrCpy("ON", mode);
+    }
+    SaveSubgroddit(mode);
+    SavePost(mode);
+    SaveVote(mode);
+    SaveComment(mode);
+    SaveUser(mode);
+    SaveSocial(mode);
 }
 
 void LoadAll() {
+    CreateKey();
     LoadSubgroddit();
     LoadComment();
     LoadPost();

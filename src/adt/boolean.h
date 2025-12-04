@@ -1,5 +1,5 @@
-#ifndef ABOOLEAN_H
-#define ABOOLEAN_H
+#ifndef BOOLEAN_H
+#define BOOLEAN_H
 
 #define boolean unsigned char
 #define true 1

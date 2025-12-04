@@ -9,19 +9,19 @@
 #include <sys/stat.h>
 #include <time.h>
 // User-Defined Header
-#include "aboolean.h"
-#include "abusive.h"
+#include "boolean.h"
+#include "string.h"
 #include "adt.h"
-#include "hashing.h"
-#include "help.h"
+#include "user.h"
 #include "list.h"
+#include "tree.h"
 #include "mesin.h"
 #include "parse.h"
+#include "help.h"
 #include "register.h"
 #include "search.h"
-#include "string.h"
-#include "tree.h"
-#include "user.h"
+#include "hashing.h"
+#include "abusive.h"
 // Core Header
 #include "../entities/comments.h"
 #include "../entities/post.h"
