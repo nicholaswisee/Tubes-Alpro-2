@@ -3,17 +3,12 @@
 
 #define MAXUSERS 1000
 
-#include <time.h>
-
-#include "boolean.h"
-#include "string.h"
-
 typedef struct user {
     char user_id[8];
     char username[256];
     char password[20];
     int karma;
-    char created_at[20];
+    char created_at[80];
 } User;
 
 typedef struct UserNode* UserAddress;

@@ -1,9 +1,8 @@
 #ifndef COMMENTS_H
 #define COMMENTS_H
 
-
 typedef struct {
-    char postId[5]; // Key
+    char postId[16]; // Key
     int commentId;   // reset for every post id
     char authorId[8];
     int parentCommentId;
@@ -28,10 +27,9 @@ Comment* WriteComment(char postId[], char comId[]);
 //===== Dummy Comments as Root =====
 Tree* DummyComment(char postId[]);
 
-
 //===== Delete Comments =====
 void ReduceCommentId(TreeAddress trAddr, int comId);
-void DeleteSubComment(Tree* tr,TreeAddress node);
+void DeleteSubComment(Tree* tr, TreeAddress node);
 void DeleteComment(char postId[], char comId[]);
 
 //===== Print Comments on a post =====

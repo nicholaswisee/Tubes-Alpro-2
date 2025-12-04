@@ -3,7 +3,7 @@
 char loadFolder[30];
 // Return Char[][][]
 char*** ReadFile(char fileName[]) {
-    char path[100];
+    char path[1100];
     snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
     FILE* file = fopen(path, "r");
     if (!file) {
@@ -15,7 +15,7 @@ char*** ReadFile(char fileName[]) {
 }
 
 void SaveFile(char*** isi, char fileName[]) {
-    char path[100];
+    char path[1100];
     snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
     FILE* file = fopen(path, "w");
     if (!file) {
@@ -33,7 +33,8 @@ void SaveFile(char*** isi, char fileName[]) {
                 fprintf(file, ",");
         }
         i++;
-        if(isi[i] != NULL )fprintf(file, "\n");
+        if (isi[i] != NULL)
+            fprintf(file, "\n");
         // printf("[DEBUG] : SUCC save 1 row\n");
     }
     fclose(file);
@@ -42,7 +43,7 @@ void LoadFolder() {
     struct stat info;
     printf("Masukkan nama folder untuk dimuat : ");
     STARTLINE();
-    char path[50];
+    char path[1100];
     snprintf(path, sizeof(path), "%s/%s", configFolder, currentWord.tabWord);
     if (stat(path, &info) == 0 && S_ISDIR(info.st_mode)) {
         printf("Folder berhasil dimuat.\n");
@@ -58,7 +59,7 @@ void LoadFolder() {
     // }
 }
 
-void LoadSocial(){
+void LoadSocial() {
     CreateGraph();
     char*** parseResult = ReadFile("social.csv");
     if (parseResult == NULL)
@@ -67,12 +68,12 @@ void LoadSocial(){
     while (parseResult[row][0][0] != '\0') {
         User usr1 = FindUserByUsername(FindUsernameById(parseResult[row][0]));
         User usr2 = FindUserByUsername(FindUsernameById(parseResult[row][1]));
-        FollowUser(usr1,usr2);
+        FollowUser(usr1, usr2);
         row++;
     }
 }
 
-void SaveSocial(){
+void SaveSocial() {
     char*** isi = malloc(1002 * sizeof(char**));
     int row = 0;
     // ===== HEADER =====
@@ -84,43 +85,43 @@ void SaveSocial(){
     isi[row][2] = NULL;
     row++;
 
-    for(int i=0; i<socList.userCount;i++){
+    for (int i = 0; i < socList.userCount; i++) {
         Address currAddr = socList.follow[i].head;
-        while(currAddr != NULL){
+        while (currAddr != NULL) {
             printf("[DEBUG] : saved 1\n");
-            UserAddress usrAddr = (UserAddress) currAddr->info;
+            UserAddress usrAddr = (UserAddress)currAddr->info;
             isi[row] = malloc(3 * sizeof(char*));
-            isi[row][0] = malloc(8*sizeof(char));
-            StrCpy(socList.userId[i],isi[row][0]);
-            isi[row][1] = malloc(8*sizeof(char));
-            StrCpy(usrAddr->value.user_id,isi[row][1]);
+            isi[row][0] = malloc(8 * sizeof(char));
+            StrCpy(socList.userId[i], isi[row][0]);
+            isi[row][1] = malloc(8 * sizeof(char));
+            StrCpy(usrAddr->value.user_id, isi[row][1]);
             isi[row][2] = NULL;
             currAddr = currAddr->next;
             row++;
         }
     }
     isi[row] = NULL;
-    SaveFile(isi,"social.csv");
+    SaveFile(isi, "social.csv");
 }
-void LoadUser(){
+void LoadUser() {
     char*** parseResult = ReadFile("user.csv");
     if (parseResult == NULL)
         return;
     int row = 1; // SKIP HEADER
     while (parseResult[row][0][0] != '\0') {
         User* usr = malloc(sizeof(User));
-        StrCpy(parseResult[row][0],usr->user_id);
-        StrCpy(parseResult[row][1],usr->username);
-        StrCpy(parseResult[row][2],usr->password);
+        StrCpy(parseResult[row][0], usr->user_id);
+        StrCpy(parseResult[row][1], usr->username);
+        StrCpy(parseResult[row][2], usr->password);
         usr->karma = StrToInt(parseResult[row][3]);
-        StrCpy(parseResult[row][4],usr->created_at);
-        CreateUserToUserList( &userList , *usr);
+        StrCpy(parseResult[row][4], usr->created_at);
+        CreateUserToUserList(&userList, *usr);
         // printf("[DEBUG] : Username in file : %s\n",parseResult[row][1]);
         row++;
     }
 }
 
-void SaveUser(){
+void SaveUser() {
     char*** isi = malloc(1002 * sizeof(char**));
     int row = 0;
     // ===== HEADER =====
@@ -139,8 +140,8 @@ void SaveUser(){
     row++;
 
     UserAddress curr = userList.head;
-    while (curr != NULL){
-        isi[row] = malloc(6 *sizeof(char*)); 
+    while (curr != NULL) {
+        isi[row] = malloc(6 * sizeof(char*));
 
         isi[row][0] = malloc(8 * sizeof(char));
         StrCpy(curr->value.user_id, isi[row][0]);
@@ -153,12 +154,12 @@ void SaveUser(){
         isi[row][4] = malloc(20 * sizeof(char));
         StrCpy(curr->value.created_at, isi[row][4]);
         curr = curr->next;
-        
+
         isi[row][5] = NULL;
         row++;
     }
     isi[row] = NULL;
-    SaveFile(isi,"user.csv");
+    SaveFile(isi, "user.csv");
 }
 
 void LoadComment() {
@@ -208,7 +209,9 @@ void SaveComment() {
     TreeAddress currCmtAddr = getCommentAddr(currList, id);
     while (currCmtAddr != NULL) {
         Comment* cmt = (Comment*)currCmtAddr->info;
-        isi[row] = malloc(8 *sizeof(char*)); // alokasi 7+1 kolom untuk tiap baris (ingat selalu lebihin 1 sebagai mark pada saat save)
+        isi[row] = malloc(
+            8 *
+            sizeof(char*)); // alokasi 7+1 kolom untuk tiap baris (ingat selalu lebihin 1 sebagai mark pada saat save)
         isi[row][0] = malloc(20 * sizeof(char));
         sprintf(isi[row][0], "%d", cmt->commentId);
         isi[row][1] = malloc(20 * sizeof(char));
@@ -228,8 +231,8 @@ void SaveComment() {
         id++;
         currCmtAddr = getCommentAddr(currList, id); // cari ID selanjutnya
         Address templist = currList->next;
-        while(currCmtAddr == NULL && templist != NULL){
-            currCmtAddr = getCommentAddr(templist,id);
+        while (currCmtAddr == NULL && templist != NULL) {
+            currCmtAddr = getCommentAddr(templist, id);
             templist = templist->next;
         }
     }
@@ -420,8 +423,6 @@ void SaveSubgroddit() {
     SaveFile(isi, "subgroddit.csv");
 }
 
-
-
 void SaveAll() {
     SaveSubgroddit();
     SavePost();
@@ -431,7 +432,7 @@ void SaveAll() {
     SaveSocial();
 }
 
-void LoadAll(){
+void LoadAll() {
     LoadSubgroddit();
     LoadComment();
     LoadPost();

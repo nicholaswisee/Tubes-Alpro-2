@@ -2,8 +2,8 @@
 #define POST_H
 
 typedef struct {
-    char postId[5];
-    char subgrodditId[5];
+    char postId[16];
+    char subgrodditId[16];
     char authorId[8];
     char title[256];
     char content[1024];

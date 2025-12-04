@@ -71,8 +71,8 @@ void SetUserCreatedAt(char result[]) {
     time_t now = time(NULL);
     struct tm* t = localtime(&now);
 
-    sprintf(result, "%04d-%02d-%02d %02d:%02d:%02d", t->tm_year + 1900, t->tm_mon + 1, t->tm_mday, t->tm_hour,
-            t->tm_min, t->tm_sec);
+    snprintf(result, 80, "%04d-%02d-%02d %02d:%02d:%02d", t->tm_year + 1900, t->tm_mon + 1, t->tm_mday, t->tm_hour,
+             t->tm_min, t->tm_sec);
 }
 
 boolean IsUserExist(UserList* L, char username[]) {
@@ -130,29 +130,32 @@ int CountNeff(UserList* L) {
     return Neff;
 }
 
-char* FindUsernameById(char userId[]){
+char* FindUsernameById(char userId[]) {
     UserAddress tempHead = userList.head;
     while (tempHead != NULL) {
-        if(StrCmp(tempHead->value.user_id,userId)) return tempHead->value.username;
+        if (StrCmp(tempHead->value.user_id, userId))
+            return tempHead->value.username;
         tempHead = tempHead->next;
     }
     return NULL;
 }
 
-User FindUserByUsername(char username[]){
+User FindUserByUsername(char username[]) {
     UserAddress tempHead = userList.head;
     while (tempHead != NULL) {
-        if(StrCmp(tempHead->value.username,username)) return tempHead->value;
+        if (StrCmp(tempHead->value.username, username))
+            return tempHead->value;
         tempHead = tempHead->next;
     }
     User emptyUser = {0};
     return emptyUser;
 }
 
-UserAddress FindUserAddressById(char userId[]){
+UserAddress FindUserAddressById(char userId[]) {
     UserAddress tempHead = userList.head;
     while (tempHead != NULL) {
-        if(StrCmp(tempHead->value.user_id,userId)) return tempHead;
+        if (StrCmp(tempHead->value.user_id, userId))
+            return tempHead;
         tempHead = tempHead->next;
     }
     return NULL;
@@ -164,4 +167,3 @@ User FindLastUser(UserList* L) {
     }
     return tempHead->value;
 }
-
