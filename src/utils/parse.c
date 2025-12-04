@@ -50,13 +50,33 @@ void LoadFolder() {
         StrCpy(currentWord.tabWord, loadFolder);
     } else {
         printf("[ERROR] : Folder tidak ditemukan.\n");
+        printf("Apakah anda ingin membuat folder dengan nama \"%s\" [Y/N]\n", currentWord.tabWord);
+        char temp[100];
+        StrCpy(currentWord.tabWord, temp);
+        STARTCMD();
+        if (currentCmd.sumAtt > 0) {
+            printf("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
+        } else {
+            if (StrCmp(currentCmd.cmd, "Y") == true) {
+                char path[1100];
+                snprintf(path, sizeof(path), "%s/%s", configFolder, temp);
+#ifdef __MINGW32__
+                int status = mkdir(path);
+#else
+                int status = mkdir(path, 0777);
+#endif
+                if (status == 0) {
+                    StrCpy(temp, loadFolder);
+                    printf("Folder %s berhasil dibuat.\n", loadFolder);
+                    return;
+                } else {
+                    printf("[ERROR] : Folder Gagal Dibuat\n");
+                    return;
+                }
+            }
+        }
         return;
     }
-    // char*** res = ReadFile("comment.csv");
-    // if(res == NULL) return;
-    // for(int i=0;i<4;i++){
-    //     PrintLStr(res[i]);
-    // }
 }
 
 void LoadSocial() {
@@ -88,7 +108,6 @@ void SaveSocial() {
     for (int i = 0; i < socList.userCount; i++) {
         Address currAddr = socList.follow[i].head;
         while (currAddr != NULL) {
-            printf("[DEBUG] : saved 1\n");
             UserAddress usrAddr = (UserAddress)currAddr->info;
             isi[row] = malloc(3 * sizeof(char*));
             isi[row][0] = malloc(8 * sizeof(char));
@@ -424,6 +443,7 @@ void SaveSubgroddit() {
 }
 
 void SaveAll() {
+    LoadFolder();
     SaveSubgroddit();
     SavePost();
     SaveVote();
