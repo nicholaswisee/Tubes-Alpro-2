@@ -2,7 +2,7 @@
 #define SUBGRODDIT_H
 
 typedef struct {
-    char subgrodditId[5]; // contoh: "S001"
+    char subgrodditId[16]; // contoh: "S001"
     char name[53];         // "r/something"
     List posts;            // list of Post* (void*)
 } Subgroddit;
@@ -27,5 +27,14 @@ boolean DeleteSubgroddit(const char* name);
 
 // Melakukan cek apakah subgroddit dengan nama tertentu ada
 boolean SubgrodditExists(const char* name);
+
+// Command handler untuk membuat subgroddit baru
+void CreateSubgrodditCommand(const char* name);
+
+// Melihat seluruh postingan yang terdapat pada suatu subgroddit tertentu
+void ViewSubgroddit(const char* name, const char* mode, const char* order);
+
+// Mencari Nama subgroddit dari Id
+char* FindSubgrodditNameById(char id[]);
 
 #endif

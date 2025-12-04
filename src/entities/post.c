@@ -82,7 +82,7 @@ void InputPost() {
         node = node->next;
     }
 
-    char postId[5];
+    char postId[16];
     snprintf(postId, sizeof(postId), "P%03d", maxId + 1);
 
     Post* p = CreatePost(postId, s->subgrodditId, currentUser.user_id, title, content);

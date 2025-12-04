@@ -5,10 +5,10 @@
 int StrLen(const char str[]);
 
 //===== COMPARE 2 STRING (CASE SENSITIVE) =====
-boolean StrCaseCmp(const char str1[],const char str2[]);
+boolean StrCaseCmp(const char str1[], const char str2[]);
 
 //===== Compare 2 String (Case InSensitive) =====
-boolean StrCmp(const char str1[],const char str2[]);
+boolean StrCmp(const char str1[], const char str2[]);
 
 //===== COPY STR1 TO STR2 =====
 void StrCpy(const char str1[], char str2[]);
@@ -27,5 +27,11 @@ void ConcatStr(char str1[], char str2[], char result[]);
 
 //===== Convert str to int =====
 int StrToInt(const char str[]);
+
+// Returns negative if date1 < date2, 0 if equal, positive if date1 > date2
+int DateCmp(const char date1[], const char date2[]);
+
+//===== Convert character to lowercase =====
+char ToLower(char c);
 
 #endif

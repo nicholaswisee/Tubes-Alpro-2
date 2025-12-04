@@ -3,27 +3,32 @@
 
 // Built-in Header
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <time.h>
 // User-Defined Header
-#include "adt.h"
 #include "boolean.h"
+#include "string.h"
+#include "adt.h"
+#include "user.h"
 #include "list.h"
+#include "tree.h"
 #include "mesin.h"
 #include "parse.h"
+#include "help.h"
 #include "register.h"
-#include "string.h"
-#include "tree.h"
-#include "user.h"
+#include "search.h"
+#include "hashing.h"
+#include "abusive.h"
 // Core Header
 #include "../entities/comments.h"
 #include "../entities/post.h"
 #include "../entities/profil.h"
+#include "../entities/social.h"
 #include "../entities/subgroddit.h"
 #include "../entities/voting.h"
-#include "../entities/social.h"
 #include "inisialisasi.h"
 #include "login.h"
 #include "logout.h"

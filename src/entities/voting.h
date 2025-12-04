@@ -4,8 +4,8 @@
 typedef struct {
     char userId[8];
     char targetType[8];
-    char targetId[5]; // POST: PXXX, COMMENT: X
-    int voteType;     // Up: 1, Down: -1
+    char targetId[16]; // POST: PXXX, COMMENT: X
+    int voteType;      // Up: 1, Down: -1
 } Vote;
 
 extern List votes;

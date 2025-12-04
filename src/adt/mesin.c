@@ -54,30 +54,76 @@ char*** STARTFile(FILE* file) {
         }
     }
     int i = 0, j = 0, k = 0;
-    while (ADVFile(file) != -1) {
-        if (currentChar == '\r') { // ignore
-            continue;
+    boolean decrypt = false;
+    char buffer[1010];
+    int idx = 0;
+    boolean eof = false;
+    while (!eof) {
+        idx = 0;
+        if (ADVFile(file) == -1)
+            break;
+        while (currentChar != '\n' && idx < 1009) { // read 1 line
+            buffer[idx] = currentChar;
+            idx++;
+            if (ADVFile(file) == -1) {
+                eof = true;
+                break;
+            }
         }
-        if (currentChar == '\n') {
+        buffer[idx] = '\0';
+
+        if (eof && idx == 0)
+            break;
+        if (StrCmp(buffer, "ENCRYPTED") && decrypt != true) {
+            decrypt = true;
+            continue; // skip "ENCRYPTED" header row
+        }
+        if (decrypt) {
+            StrCpy(Decrypt(buffer), buffer);
+        }
+        idx = 0;
+        while (buffer[idx] != '\0') {
+            if (buffer[idx] == '\r') {
+                idx++;
+                continue;
+            }
+            if (buffer[idx] == ',') {
+                if (i < 1000 && j < 15 && k < 999)
+                    res[i][j][k] = '\0';
+                k = 0;
+                j++;
+                idx++;
+                continue;
+            }
+            if (buffer[idx] == '"') {
+                idx++; // skip opening quote
+                while (buffer[idx] != '"' && buffer[idx] != '\0' && k < 999) {
+                    if (i < 1000 && j < 15) {
+                        res[i][j][k++] = buffer[idx];
+                    }
+                    idx++;
+                }
+                if (buffer[idx] == '"')
+                    idx++; // skip closing quote
+                continue;
+            }
+            if (i < 1000 && j < 15 && k < 999) {
+                res[i][j][k++] = buffer[idx];
+            }
+            idx++;
+        }
+        // Finalize the last field in the line if not already done
+        if (i < 1000 && j < 15 && k > 0 && k < 999) {
             res[i][j][k] = '\0';
+        }
+        if (j > 0 || k > 0) {
             k = 0;
             j = 0;
             i++;
-            continue;
         }
-        if (currentChar == ',') {
-            res[i][j][k] = '\0';
-            k = 0;
-            j++;
-            continue;
-        }
-        if (currentChar == '"') {
-            while (ADVFile(file) != -1 && currentChar != '"') {
-                res[i][j][k++] = currentChar;
-            }
-            continue;
-        }
-        res[i][j][k++] = currentChar;
+    }
+    if (i < 1000) {
+        res[i][0][0] = '\0';
     }
     return res;
 }
@@ -113,7 +159,7 @@ void STARTLINE() {
         START();
         endWord = false;
         CopyLine();
-    } while (invalidInput);
+    } while (invalidInput || CheckAbuse(currentWord.tabWord));
 }
 
 void STARTWORD() {

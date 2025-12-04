@@ -1,6 +1,5 @@
 #include "../adt/main.h"
 
-
 void UserLogin() {
     if (loginStatus) {
         printf("Anda sudah login sebagai %s\n", currentUser.username);
@@ -24,10 +23,7 @@ void UserLogin() {
     STARTLINE();
 
     char password[20];
-    for (int i = 0; i < currentWord.length; i++) {
-        password[i] = currentWord.tabWord[i];
-    }
-    password[currentWord.length] = '\0';
+    StrCpy(Hashing(currentWord.tabWord, username), password);
 
     UserAddress temp = userList.head;
     boolean found = false;

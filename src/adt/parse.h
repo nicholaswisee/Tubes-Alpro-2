@@ -2,7 +2,6 @@
 #define PARSE_H
 
 extern char loadFolder[30];
-
 char*** ReadFile(char fileName[]);
 
 void LoadFolder();
@@ -12,18 +11,18 @@ void LoadUser();
 //===== Load Comments dari File =====
 void LoadComment();
 //===== Save Comments to Char[][][] =====
-void SaveComment();
+void SaveComment(char mode[]);
 
-void SaveFile(char*** isi, char fileName[]);
+void SaveFile(char*** isi, char fileName[], char mode[]);
 
 void LoadSocial();
-void SaveSocial();
+void SaveSocial(char mode[]);
 void LoadPost();
-void SavePost();
+void SavePost(char mode[]);
 void LoadVote();
-void SaveVote();
+void SaveVote(char mode[]);
 void LoadSubgroddit();
-void SaveSubgroddit();
+void SaveSubgroddit(char mode[]);
 
 //===== Save All File =====
 void SaveAll();
