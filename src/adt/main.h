@@ -10,6 +10,7 @@
 // User-Defined Header
 #include "adt.h"
 #include "boolean.h"
+#include "help.h"
 #include "list.h"
 #include "mesin.h"
 #include "parse.h"
@@ -21,9 +22,9 @@
 #include "../entities/comments.h"
 #include "../entities/post.h"
 #include "../entities/profil.h"
+#include "../entities/social.h"
 #include "../entities/subgroddit.h"
 #include "../entities/voting.h"
-#include "../entities/social.h"
 #include "inisialisasi.h"
 #include "login.h"
 #include "logout.h"

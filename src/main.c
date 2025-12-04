@@ -47,6 +47,8 @@ int main() {
         } else if (StrCmp("QUIT", currentCmd.cmd)) {
             printf("Anda telah keluar dari program Groddit.\n");
             break;
+        } else if (StrCmp("HELP", currentCmd.cmd)) {
+            ShowMenu();
         } else if (StrCmp("SAVE", currentCmd.cmd)) {
             if (currentCmd.sumAtt != 0)
                 printf("[ERROR]: Tidak terdapat attribut pada perintah ini.\n");
