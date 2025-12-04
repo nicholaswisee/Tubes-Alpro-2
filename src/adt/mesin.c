@@ -113,7 +113,7 @@ void STARTLINE() {
         START();
         endWord = false;
         CopyLine();
-    } while (invalidInput);
+    } while (invalidInput || CheckAbuse(currentWord.tabWord));
 }
 
 void STARTWORD() {

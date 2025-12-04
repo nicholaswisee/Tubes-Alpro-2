@@ -99,7 +99,9 @@ void CreateSubgrodditCommand(const char* name) {
         printf("[ERROR]: Subgroddit %s sudah ada!\n", name);
         return;
     }
-
+    // check if the name was not abusive name
+    if (CheckAbuse(name))
+        return;
     // Generate new ID
     char* newId = GenerateSubgrodditId();
 

@@ -459,4 +459,5 @@ void LoadAll() {
     LoadVote();
     LoadUser();
     LoadSocial();
+    LoadAbusive();
 }

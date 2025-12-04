@@ -117,3 +117,10 @@ int DateCmp(const char date1[], const char date2[]) {
         return min1 - min2;
     return sec1 - sec2;
 }
+
+char ToLower(char c) {
+    if (c >= 'A' && c <= 'Z') {
+        return c + 32;
+    }
+    return c;
+}
