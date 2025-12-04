@@ -3,6 +3,7 @@
 
 // Built-in Header
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -11,6 +12,7 @@
 #include "aboolean.h"
 #include "abusive.h"
 #include "adt.h"
+#include "hashing.h"
 #include "help.h"
 #include "list.h"
 #include "mesin.h"

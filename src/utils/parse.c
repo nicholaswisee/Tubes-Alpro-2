@@ -73,6 +73,10 @@ void LoadFolder() {
                     printf("[ERROR] : Folder Gagal Dibuat\n");
                     return;
                 }
+            } else if (StrCmp(currentCmd.attribute[0], "N"))
+                return;
+            else {
+                printf("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
             }
         }
         return;
