@@ -181,6 +181,28 @@ int main() {
                     ViewSubgroddit(currentCmd.attribute[0], currentCmd.attribute[1], currentCmd.attribute[2]);
                 }
                 //=======================================================================================
+                //                         SEARCH
+                //=======================================================================================
+            } else if (StrCmp("SEARCH_USER", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1) {
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                } else {
+                    SearchUser(currentCmd.attribute[0]);
+                }
+            } else if (StrCmp("SEARCH_POST", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1) {
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                } else {
+                    SearchPost(currentCmd.attribute[0]);
+                }
+            } else if (StrCmp("SEARCH_SUBGRODDIT", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 1) {
+                    printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
+                } else {
+                    SearchSubgroddit(currentCmd.attribute[0]);
+                }
+
+                //=======================================================================================
                 //                         OTHERS
                 //=======================================================================================
             } else if (StrCmp("LOGOUT", currentCmd.cmd)) {

@@ -16,6 +16,7 @@
 #include "mesin.h"
 #include "parse.h"
 #include "register.h"
+#include "search.h"
 #include "string.h"
 #include "tree.h"
 #include "user.h"

@@ -34,4 +34,7 @@ void CreateSubgrodditCommand(const char* name);
 // Melihat seluruh postingan yang terdapat pada suatu subgroddit tertentu
 void ViewSubgroddit(const char* name, const char* mode, const char* order);
 
+// Mencari Nama subgroddit dari Id
+char* FindSubgrodditNameById(char id[]);
+
 #endif

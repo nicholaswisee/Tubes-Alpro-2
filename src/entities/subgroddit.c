@@ -220,3 +220,14 @@ void ViewSubgroddit(const char* name, const char* mode, const char* order) {
 
     free(postArray); // Free array after use
 }
+
+char* FindSubgrodditNameById(char id[]) {
+    Address addr = subgroddits.head;
+    while (addr != NULL) {
+        Subgroddit* s = (Subgroddit*)addr->info;
+        if (StrCmp(s->subgrodditId, id))
+            return s->name;
+        addr = addr->next;
+    }
+    return NULL;
+}
