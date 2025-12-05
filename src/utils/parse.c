@@ -240,8 +240,12 @@ void SaveComment(char mode[]) {
     row++;
 
     Address currList = comments.head;
+    TreeAddress currCmtAddr;
     int id = 1; // cari comment mulai dari id = 1
-    TreeAddress currCmtAddr = getCommentAddr(currList, id);
+    if (currList == NULL)
+        currCmtAddr = NULL;
+    else
+        currCmtAddr = getCommentAddr(currList, id);
     while (currCmtAddr != NULL) {
         Comment* cmt = (Comment*)currCmtAddr->info;
         isi[row] = malloc(
