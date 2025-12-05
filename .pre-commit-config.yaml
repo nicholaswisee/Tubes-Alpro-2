@@ -13,4 +13,6 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: '\.csv$'
       - id: end-of-file-fixer
+        exclude: '\.csv$'
