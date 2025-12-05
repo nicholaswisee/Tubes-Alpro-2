@@ -315,8 +315,8 @@ boolean IsSelfVote(const char* targetType, const char* postId, const char* targe
     }
 
     if (StrCmp(targetType, "COMMENT")) {
-        char pId[5];
-        char tId[5];
+        char pId[16];
+        char tId[16];
         StrNCpy(postId, pId, sizeof(pId));
         StrNCpy(targetId, tId, sizeof(tId));
 

@@ -102,9 +102,14 @@ void LoadSocial() {
         return;
     int row = 1; // SKIP HEADER
     while (parseResult[row][0][0] != '\0') {
-        User usr1 = FindUserByUsername(FindUsernameById(parseResult[row][0]));
-        User usr2 = FindUserByUsername(FindUsernameById(parseResult[row][1]));
-        FollowUser(usr1, usr2);
+        char* username1 = FindUsernameById(parseResult[row][0]);
+        char* username2 = FindUsernameById(parseResult[row][1]);
+        if (username1 != NULL && username2 != NULL) {
+            User usr1 = FindUserByUsername(username1);
+            if (usr1.user_id[0] != '\0') {
+                FollowUser(usr1, username2, true);
+            }
+        }
         row++;
     }
 }
@@ -207,6 +212,10 @@ void LoadComment() {
     int row = 1; // SKIP HEADER
     while (parseResult[row][0][0] != '\0') {
         Comment* cmt = malloc(sizeof(Comment));
+        if (cmt == NULL) {
+            row++;
+            continue;
+        }
         cmt->commentId = StrToInt(parseResult[row][0]);
         StrCpy(parseResult[row][1], cmt->postId);
         StrCpy(parseResult[row][2], cmt->authorId);

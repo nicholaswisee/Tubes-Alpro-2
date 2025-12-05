@@ -26,7 +26,7 @@ boolean StrCmp(const char str1[], const char str2[]) {
         return false;
     else {
         for (int i = 0; i < StrLen(str1); i++) {
-            if (str1[i] != str2[i] && abs(str1[i] - str2[i]) != 32) {
+            if (ToLower(str1[i]) != ToLower(str2[i])) {
                 return false;
             }
         }

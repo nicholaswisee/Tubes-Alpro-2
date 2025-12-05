@@ -29,7 +29,12 @@ int findSocialUserIndex(char userId[]) {
     return -1;
 }
 
-void FollowUser(User usr1, User usr2) {
+void FollowUser(User usr1, char us2[], boolean silent) {
+    User usr2 = FindUserByUsername(us2);
+    if (usr2.user_id[0] == '\0') { // check apakah user kosong
+        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", us2);
+        return;
+    }
     if (IsFollowing(usr1, usr2)) {
         printf("[ERROR] : Anda sudah memfollow user %s.\n", usr2.username);
         return;
@@ -41,13 +46,20 @@ void FollowUser(User usr1, User usr2) {
     }
     UserAddress usrAddr = FindUserAddressById(usr2.user_id);
     if (usrAddr == NULL) {
-        printf("[ERROR2] : User dengan username %s tidak ditemukan.\n", usr2.username);
+        printf("[ERROR2] : User dengan username %s tidak ditemukan.\n", us2);
         return;
     }
     InsertLast(&socList.follow[idx], (ElType)usrAddr);
+    if (!silent)
+        printf("Anda berhasil mengikuti %s.\n", usr2.username);
 }
 
-void UnFollowUser(User usr) {
+void UnFollowUser(char username[]) {
+    User usr = FindUserByUsername(username);
+    if (usr.user_id[0] == '\0') {
+        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        return;
+    }
     if (!IsFollowing(currentUser, usr)) {
         printf("[ERROR] : Anda tidak sedang memfollow user %s.\n", usr.username);
         return;
@@ -86,7 +98,12 @@ void UnFollowUser(User usr) {
     printf("[ERROR] : Anda tidak memfollow user %s.\n", usr.username);
 }
 
-void PrintFollowers(User usr) {
+void PrintFollowers(char username[]) {
+    User usr = FindUserByUsername(username);
+    if (usr.user_id[0] == '\0') {
+        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        return;
+    }
     int count = 0;
     for (int idx = 0; idx < socList.userCount; idx++) {
         Address curr = socList.follow[idx].head;
@@ -97,7 +114,11 @@ void PrintFollowers(User usr) {
                 count++;
                 if (count == 1)
                     printf("Pengikut %s : \n", usr.username);
-                printf("%d. %s.\n", count, FindUsernameById(socList.userId[idx]));
+                char* followerName = FindUsernameById(socList.userId[idx]);
+                if (followerName != NULL)
+                    printf("%d. %s.\n", count, followerName);
+                else
+                    printf("%d. (unknown).\n", count);
             }
             curr = curr->next;
         }
@@ -106,10 +127,15 @@ void PrintFollowers(User usr) {
         printf("User %s tidak memiliki pengikut.\n", usr.username);
 }
 
-void PrintFollowing(User usr) {
+void PrintFollowing(char username[]) {
+    User usr = FindUserByUsername(username);
+    if (usr.user_id[0] == '\0') {
+        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        return;
+    }
     int idx = findSocialUserIndex(usr.user_id);
     if (idx == -1) {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", usr.username);
+        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
         return;
     }
     Address curr = socList.follow[idx].head;
@@ -148,13 +174,24 @@ int CountMutual(User usr) {
         return 0;
 
     int mutual = 0;
-    Address currUserSocAddr = socList.follow[currUsrIdx].head;
-    while (currUserSocAddr != NULL) {
-        UserAddress currUserAddr = (UserAddress)currUserSocAddr->info;
-        if (IsFollowing(currUserAddr->value, usr)) { // jika following dari curr user memfollow usr, maka mutual++
+    Address firstLayerAddr = socList.follow[currUsrIdx].head;
+    while (firstLayerAddr != NULL) {
+        UserAddress firstLayerUser = (UserAddress)firstLayerAddr->info; // first layer: orang yg di-follow currentUser
+
+        int firstLayerIdx = findSocialUserIndex(firstLayerUser->value.user_id);
+        Address secLayerAddr = socList.follow[firstLayerIdx].head;
+        while (secLayerAddr != NULL) { // second layer: orang yg di-follow first layer
+            UserAddress secLayerUser = (UserAddress)secLayerAddr->info;
+            if (IsFollowing(secLayerUser->value, usr)) // check apakah second layer follow usr
+                mutual++;
+            secLayerAddr = secLayerAddr->next;
+        }
+
+        // check apakah first layer juga follow usr
+        if (IsFollowing(firstLayerUser->value, usr)) {
             mutual++;
         }
-        currUserSocAddr = currUserSocAddr->next;
+        firstLayerAddr = firstLayerAddr->next;
     }
     return mutual;
 }
@@ -170,29 +207,58 @@ void ShowFriendRecommendation() {
     int recMutual[MAX_SOCIAL_RECOMMENDATIONS];
     int recCount = 0;
 
-    Address currUserSocAddr = socList.follow[currUsrIdx].head;
-    while (currUserSocAddr != NULL) { // loop semua list dari following curruser
-        UserAddress currUserAddr = (UserAddress)currUserSocAddr->info;
-        int tempUsrIdx =
-            findSocialUserIndex(currUserAddr->value.user_id); // ambil idxList dari following followingnya curruser
-        if (tempUsrIdx != -1) {
-            Address tempUserSocAddr = socList.follow[tempUsrIdx].head;
-            while (tempUserSocAddr != NULL) {
-                UserAddress tempUserAddr = (UserAddress)tempUserSocAddr->info;
-                if (!StrCmp(tempUserAddr->value.user_id, currentUser.user_id) &&
-                    !IsFollowing(
-                        currentUser,
-                        tempUserAddr->value)) { // Skip jika itu adalah orang yang sudah difollow atau diri sendiri
-                    if (findRecommendationIndex(recIds, recCount, tempUserAddr->value.user_id) ==
-                        -1) { // kalau belum ad di list, maka insert
-                        int mutual = CountMutual(tempUserAddr->value);
-                        insertRecommendation(recIds, recMutual, &recCount, tempUserAddr->value.user_id, mutual);
+    // BFS setup - pakai 2 array paralel sebagai queue
+    int queueIdx[100];   // menyimpan userIdx
+    int queueDepth[100]; // menyimpan depth
+    int front = 0, rear = 0;
+    boolean visited[100];
+    for (int i = 0; i < socList.userCount; i++) {
+        visited[i] = false;
+    }
+
+    queueIdx[rear] = currUsrIdx;
+    queueDepth[rear] = 0;
+    rear++;
+    visited[currUsrIdx] = true;
+
+    while (front < rear) {
+
+        int currentIdx = queueIdx[front];
+        int currentDepth = queueDepth[front];
+        front++;
+
+        // Jika depth >= 2, insert candidate
+        if (currentDepth >= 2) {
+            UserAddress candidateAddr = FindUserAddressById(socList.userId[currentIdx]);
+            if (candidateAddr != NULL) {
+                // Skip jika sudah di-follow atau diri sendiri
+                if (!StrCmp(candidateAddr->value.user_id, currentUser.user_id) &&
+                    !IsFollowing(currentUser, candidateAddr->value)) {
+                    if (findRecommendationIndex(recIds, recCount, candidateAddr->value.user_id) == -1) {
+                        int mutual = CountMutual(candidateAddr->value);
+                        insertRecommendation(recIds, recMutual, &recCount, candidateAddr->value.user_id, mutual);
                     }
                 }
-                tempUserSocAddr = tempUserSocAddr->next;
+            }
+            if (currentDepth == 3) {
+                continue; // stop di layer 3
             }
         }
-        currUserSocAddr = currUserSocAddr->next;
+
+        // Explore following
+        Address followAddr = socList.follow[currentIdx].head;
+        while (followAddr != NULL) {
+            UserAddress followUser = (UserAddress)followAddr->info;
+            int followIdx = findSocialUserIndex(followUser->value.user_id);
+
+            if (followIdx != -1 && !visited[followIdx] && rear < 100) {
+                visited[followIdx] = true;
+                queueIdx[rear] = followIdx;
+                queueDepth[rear] = currentDepth + 1;
+                rear++;
+            }
+            followAddr = followAddr->next;
+        }
     }
 
     if (recCount == 0) {

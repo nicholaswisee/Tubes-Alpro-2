@@ -116,7 +116,7 @@ char* Base64Decode(char* str, int len) {
     static unsigned char output[5000];
     int outIndex = 0;
 
-    for (int i = 0; i < len; i += 4) {
+    for (int i = 0; i + 3 < len; i += 4) {
         int c1 = b64Index(str[i]);
         int c2 = b64Index(str[i + 1]);
         int c3 = (str[i + 2] == '=') ? -1 : b64Index(str[i + 2]);

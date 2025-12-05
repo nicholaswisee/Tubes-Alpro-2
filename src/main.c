@@ -131,22 +131,22 @@ int main() {
                 if (currentCmd.sumAtt != 1)
                     printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
-                    FollowUser(currentUser, FindUserByUsername(currentCmd.attribute[0]));
+                    FollowUser(currentUser, currentCmd.attribute[0], false);
             } else if (StrCmp("UNFOLLOW", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
                     printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
-                    UnFollowUser(FindUserByUsername(currentCmd.attribute[0]));
+                    UnFollowUser(currentCmd.attribute[0]);
             } else if (StrCmp("FOLLOWERS", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
                     printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
-                    PrintFollowers(FindUserByUsername(currentCmd.attribute[0]));
+                    PrintFollowers(currentCmd.attribute[0]);
             } else if (StrCmp("FOLLOWING", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 1)
                     printf("[ERROR] : terdapat 1 attribut pada perintah ini.\n");
                 else
-                    PrintFollowing(FindUserByUsername(currentCmd.attribute[0]));
+                    PrintFollowing(currentCmd.attribute[0]);
             } else if (StrCmp("FRIEND_RECOMMENDATION", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 0)
                     printf("[ERROR] : tidak terdapat attribut pada perintah ini.\n");

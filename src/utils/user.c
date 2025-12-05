@@ -161,6 +161,10 @@ UserAddress FindUserAddressById(char userId[]) {
     return NULL;
 }
 User FindLastUser(UserList* L) {
+    if (L->head == NULL) {
+        User emptyUser = {0};
+        return emptyUser;
+    }
     UserAddress tempHead = L->head;
     while (tempHead->next != NULL) {
         tempHead = tempHead->next;

@@ -7,7 +7,7 @@ typedef struct {
     int userCount;
 } Graph;
 
-extern Graph socList; //Graph Following
+extern Graph socList; // Graph Following
 
 // ===== Initiate Social With all User=====
 void CreateGraph();
@@ -18,16 +18,16 @@ void CreateSocialDummy(char userId[]);
 int findSocialUserIndex(char userId[]);
 
 // ====== usr1 Follow usr2 =====
-void FollowUser(User usr1, User usr2);
+void FollowUser(User usr1, char us[], boolean silent);
 
 // ====== Current User Unfollow usr =====
-void UnFollowUser(User usr);
+void UnFollowUser(char username[]);
 
 //===== Print usr Followers =====
-void PrintFollowers(User usr);
+void PrintFollowers(char username[]);
 
 //===== Print usr Following =====
-void PrintFollowing(User usr);
+void PrintFollowing(char username[]);
 
 //===== Check if usr1 follow usr2 =====
 boolean IsFollowing(User usr1, User usr2);
@@ -39,7 +39,7 @@ int CountMutual(User usr);
 int findRecommendationIndex(char recIds[][8], int recCount, const char* userId);
 
 //===== Insert Data userid dan mutual count ke dalam rec, ganti nilai terkecil =====
-void insertRecommendation(char recIds[][8], int recMutual[], int* recCount, const char* userId,int mutualCount);
+void insertRecommendation(char recIds[][8], int recMutual[], int* recCount, const char* userId, int mutualCount);
 
 //===== Sort hasil rec =====
 void sortRecommendations(char recIds[][8], int recMutual[], int recCount);

@@ -1,19 +1,14 @@
 #include "../adt/main.h"
 
-boolean ContainKey(char key[], char str[]) {
+boolean ContainPrefix(char key[], char str[]) {
     int i = 0;
-    int idx;
-    while (str[i] != '\0') {
-        idx = 0;
-        while (ToLower(key[idx]) == ToLower(str[i])) {
-            idx++;
-            i++;
-            if (key[idx] == '\0')
-                return true;
+    while (key[i] != '\0') {
+        if (str[i] == '\0' || key[i] != str[i]) {
+            return false;
         }
         i++;
     }
-    return false;
+    return true;
 }
 
 void SearchUser(char key[]) {
@@ -21,7 +16,7 @@ void SearchUser(char key[]) {
     int num = 1;
 
     while (usrAddr != NULL) {
-        if (ContainKey(key, usrAddr->value.username)) {
+        if (ContainPrefix(key, usrAddr->value.username)) {
             if (num == 1)
                 printf("Menampilkan hasil pencarian user dengan prefix \"%s\".\n", key);
             printf("%d. %s\n", num, usrAddr->value.username);
@@ -38,12 +33,12 @@ void SearchPost(char key[]) {
     int num = 1;
     while (addr != NULL) {
         Post* p = (Post*)addr->info;
-        if (ContainKey(key, p->title)) {
+        if (ContainPrefix(key, p->title)) {
             if (num == 1)
                 printf("Menampilkan hasil pencarian Post dengan prefix \"%s\".\n", key);
             char* subgName = FindSubgrodditNameById(p->subgrodditId);
             if (subgName == NULL) {
-                printf("[ERROR] : Nama Subgroddit dengan id %s tidak ditemukan.\n", p->subgrodditId);
+                subgName = "unknown";
             }
             printf("%d. [%s] ", num, subgName);
             printf("%s\n", p->title);
@@ -71,7 +66,7 @@ void SearchSubgroddit(char key[]) {
     int num = 1;
     while (addr != NULL) {
         Subgroddit* s = (Subgroddit*)addr->info;
-        if (ContainKey(newKey, s->name)) {
+        if (ContainPrefix(newKey, s->name)) {
             if (num == 1)
                 printf("Menampilkan hasil pencarian Subgroddit dengan prefix \"%s\".\n", key);
             printf("%d. %s\n", num, s->name);
@@ -80,5 +75,5 @@ void SearchSubgroddit(char key[]) {
         addr = addr->next;
     }
     if (num == 1)
-        printf("Tidak terdapat Post dengan prefix \"%s\".\n", key);
+        printf("Tidak terdapat Subgroddit dengan prefix \"%s\".\n", key);
 }

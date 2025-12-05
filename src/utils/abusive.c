@@ -19,9 +19,13 @@ void LoadAbusive() {
             abusiveList[row][i] = '\0';
             i = 0;
             row++;
+            if (row >= MAX_ABUSIVE)
+                break;
             continue;
         }
-        abusiveList[row][i++] = currentChar;
+        if (i < 49) {
+            abusiveList[row][i++] = currentChar;
+        }
     }
     fclose(file);
 }
@@ -36,17 +40,14 @@ void PrintAbusive() {
 
 boolean CheckAbuse(const char str[]) {
     int i = 0;
-    int idx;
-    int point;
-    while (abusiveList[i][0] != '\0') {
-        char nWord[50];
-        StrCpy(abusiveList[i], nWord);
-
-        idx = 0;
+    while (abusiveList[i][0] != '\0' && i < MAX_ABUSIVE) {
+        char* nWord = abusiveList[i];
+        int idx = 0;
         while (str[idx] != '\0') {
-            point = 0;
-            while ((ToLower(str[idx]) == ToLower(nWord[point]))) {
-                idx++;
+            int point = 0;
+            int startIdx = idx;
+            while (str[startIdx] != '\0' && ToLower(str[startIdx]) == ToLower(nWord[point])) {
+                startIdx++;
                 point++;
                 if (nWord[point] == '\0') {
                     printf("[ERROR] : Konten mengandung kata abusive \"%s\".\n", nWord);

@@ -44,11 +44,15 @@ void DeleteSubtree(TreeAddress node) {
 boolean IsTreeEmpty(Tree T) { return T.root == NULL; }
 
 void DetachTreeNode(TreeAddress parent, TreeAddress target) {
+    if (parent == NULL || target == NULL)
+        return;
     if (parent->first == target) {
         parent->first = target->next;
         return;
     }
     TreeAddress curr = parent->first;
+    if (curr == NULL)
+        return;
     while (curr->next != NULL) {
         if (curr->next == target) {
             curr->next = target->next;

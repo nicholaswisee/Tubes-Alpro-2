@@ -16,6 +16,8 @@ char* GenerateSubgrodditId() {
         current = current->next;
     }
     char* newId = (char*)malloc(6 * sizeof(char));
+    if (newId == NULL)
+        return NULL;
     int nextId = (maxId + 1) % 1000;
     snprintf(newId, 6, "S%03d", nextId);
     return newId;
