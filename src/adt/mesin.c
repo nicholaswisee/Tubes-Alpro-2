@@ -78,6 +78,10 @@ char*** STARTFile(FILE* file) {
             decrypt = true;
             continue; // skip "ENCRYPTED" header row
         }
+        if (StrCmp(buffer, "HASHED")) {
+            hashState = true;
+            continue; // skip "hashed" header row
+        }
         if (decrypt) {
             StrCpy(Decrypt(buffer), buffer);
         }
@@ -216,7 +220,7 @@ void CopyLine() {
     int i = 0;
     ClearWord(&currentWord);
     while (currentChar != MARK) {
-        while (currentChar == '\0') // impossible, but just prevent the case
+        while (currentChar == '\0' || currentChar == '\n') // impossible, but just prevent the case
             ADV();
         currentWord.tabWord[i] = currentChar;
         i++;

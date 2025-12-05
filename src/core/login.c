@@ -23,8 +23,10 @@ void UserLogin() {
     STARTLINE();
 
     char password[20];
-    StrCpy(Hashing(currentWord.tabWord, username), password);
-
+    if (hashState)
+        StrCpy(Hashing(currentWord.tabWord, username), password);
+    else
+        StrCpy(currentWord.tabWord, password);
     UserAddress temp = userList.head;
     boolean found = false;
 

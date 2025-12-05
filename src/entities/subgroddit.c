@@ -32,6 +32,10 @@ Subgroddit* CreateSubgroddit(const char* id, const char* name) {
 }
 
 Subgroddit* FindSubgroddit(const char* name) {
+    if (name[0] != 'r' || name[1] != '/') {
+        printf("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
+        return NULL;
+    }
     Address current = subgroddits.head;
     while (current != NULL) {
         Subgroddit* s = (Subgroddit*)current->info;

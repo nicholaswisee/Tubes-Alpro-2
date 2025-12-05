@@ -56,7 +56,10 @@ void UserRegister() {
     }
 
     char password[20];
-    StrCpy(Hashing(currentWord.tabWord, username), password);
+    if (hashState)
+        StrCpy(Hashing(currentWord.tabWord, username), password);
+    else
+        StrCpy(currentWord.tabWord, password);
 
     if (CreateUser(username, password, &userList)) {
         printf("\nAkun dengan username %s berhasil didaftarkan! ", username);

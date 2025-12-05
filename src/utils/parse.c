@@ -25,6 +25,8 @@ void SaveFile(char*** isi, char fileName[], char mode[]) {
     // printf("[DEBUG] : SUCC read File\n");
     if (StrCmp(mode, "ON"))
         fprintf(file, "ENCRYPTED\n");
+    if (hashState && StrCmp(fileName, "user.csv"))
+        fprintf(file, "HASHED\n");
     int i = 0, j = 0;
     while (isi[i] != NULL) {
         char buffer[1010];
@@ -83,7 +85,7 @@ void LoadFolder() {
                     printf("[ERROR] : Folder Gagal Dibuat\n");
                     return;
                 }
-            } else if (StrCmp(currentCmd.attribute[0], "N"))
+            } else if (StrCmp(currentCmd.cmd, "N") == true)
                 return;
             else {
                 printf("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
@@ -154,7 +156,7 @@ void LoadUser() {
     }
 }
 
-void SaveUser(char mode[]) {
+void SaveUser(char mode[], boolean doHash) {
     char*** isi = malloc(1002 * sizeof(char**));
     int row = 0;
     // ===== HEADER =====
@@ -181,7 +183,10 @@ void SaveUser(char mode[]) {
         isi[row][1] = malloc(256 * sizeof(char));
         StrCpy(curr->value.username, isi[row][1]);
         isi[row][2] = malloc(20 * sizeof(char));
-        StrCpy(curr->value.password, isi[row][2]);
+        if (doHash)
+            StrCpy(Hashing(curr->value.password, curr->value.username), isi[row][2]);
+        else
+            StrCpy(curr->value.password, isi[row][2]);
         isi[row][3] = malloc(20 * sizeof(char));
         sprintf(isi[row][3], "%d", curr->value.karma);
         isi[row][4] = malloc(20 * sizeof(char));
@@ -465,6 +470,15 @@ void SaveSubgroddit(char mode[]) {
 
 void SaveAll() {
     LoadFolder();
+    boolean doHash = false;
+    if (hashState == false) {
+        printf("Apakah anda ingin Hashing Password sebelum di save? [Y/N]\n");
+        STARTLINE();
+        if (StrCmp(currentWord.tabWord, "Y")) {
+            hashState = true;
+            doHash = true;
+        }
+    }
     printf("Apakah anda ingin meng-Encrypt data sebelum di save? [Y/N]\n");
     STARTLINE();
     char mode[10] = "";
@@ -473,7 +487,7 @@ void SaveAll() {
     }
     currentKey = fileKey.head;
     // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
-    SaveUser(mode);
+    SaveUser(mode, doHash);
     SaveVote(mode);
     SavePost(mode);
     SaveComment(mode);
@@ -484,6 +498,7 @@ void SaveAll() {
 void LoadAll() {
     CreateKey();
     currentKey = fileKey.head;
+    hashState = false;
     // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
     LoadUser();
     LoadVote();

@@ -6,6 +6,7 @@ char*** ReadFile(char fileName[]);
 
 void LoadFolder();
 
+void SaveUser(char mode[], boolean doHash);
 void LoadUser();
 
 //===== Load Comments dari File =====

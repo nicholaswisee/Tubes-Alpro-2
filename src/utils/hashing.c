@@ -2,6 +2,7 @@
 
 List fileKey;
 Address currentKey;
+boolean hashState;
 uint64_t RotateLeft(uint64_t x, uint64_t n) { return (x << n) | (x >> (64 - n)); }
 
 char* HashToStr(uint64_t hash) {

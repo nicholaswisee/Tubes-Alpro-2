@@ -3,6 +3,7 @@
 
 extern List fileKey;
 extern Address currentKey;
+extern boolean hashState;
 uint64_t RotateLeft(uint64_t x, uint64_t n);
 char* HashToStr(uint64_t hash);
 char* Hashing(char pass[], char salt[]);
