@@ -50,8 +50,9 @@ void ShowMenu() {
     printf("Bonus\n");
     // printf("SHOW_FEED [LATEST/NEWEST] [LIMIT]: Menampilkan feed dari user yang diikuti.\n");
     // printf("TRENDING [SUBGRODDIT] [TIME] [HOUR/MINUTE/SECOND]: Menampilkan analisis keyword tren pada
-    // subgroddit.\n"); printf("SEARCH_USER [USERNAME_PREFIX]: Mencari user berdasarkan prefix.\n"); printf("SEARCH_POST
-    // [POST_PREFIX]: Mencari post berdasarkan prefix.\n"); printf("SEARCH_SUBGRODDIT [SUBGRODDIT_PREFIX]: Mencari
-    // subgroddit berdasarkan prefix.\n");
+    // subgroddit.\n");
+    printf("SEARCH_USER [USERNAME_PREFIX]: Mencari user berdasarkan prefix.\n");
+    printf("SEARCH_POST [POST_PREFIX]: Mencari post berdasarkan prefix.\n");
+    printf("SEARCH_SUBGRODDIT [SUBGRODDIT_PREFIX]: Mencari subgroddit berdasarkan prefix.\n");
     printf("FRIEND_RECOMMENDATION: Memberikan rekomendasi user untuk di-follow.\n\n");
 }
