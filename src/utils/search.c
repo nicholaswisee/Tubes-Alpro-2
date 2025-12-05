@@ -55,18 +55,11 @@ void SearchSubgroddit(char key[]) {
         printf("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
         return;
     }
-    int i = 2;
-    char newKey[60];
-    while (key[i] != '\0') {
-        newKey[i - 2] = key[i];
-        i++;
-    }
-    newKey[i - 2] = '\0';
     Address addr = subgroddits.head;
     int num = 1;
     while (addr != NULL) {
         Subgroddit* s = (Subgroddit*)addr->info;
-        if (ContainPrefix(newKey, s->name)) {
+        if (ContainPrefix(key, s->name)) {
             if (num == 1)
                 printf("Menampilkan hasil pencarian Subgroddit dengan prefix \"%s\".\n", key);
             printf("%d. %s\n", num, s->name);
