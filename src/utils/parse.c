@@ -467,21 +467,25 @@ void SaveAll() {
     if (StrCmp(currentWord.tabWord, "Y")) {
         StrCpy("ON", mode);
     }
-    SaveSubgroddit(mode);
-    SavePost(mode);
-    SaveVote(mode);
-    SaveComment(mode);
+    currentKey = fileKey.head;
+    // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
     SaveUser(mode);
+    SaveVote(mode);
+    SavePost(mode);
+    SaveComment(mode);
     SaveSocial(mode);
+    SaveSubgroddit(mode);
 }
 
 void LoadAll() {
     CreateKey();
-    LoadSubgroddit();
-    LoadComment();
-    LoadPost();
-    LoadVote();
+    currentKey = fileKey.head;
+    // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
     LoadUser();
+    LoadVote();
+    LoadPost();
+    LoadComment();
     LoadSocial();
+    LoadSubgroddit();
     LoadAbusive();
 }
