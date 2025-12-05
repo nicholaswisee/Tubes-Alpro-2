@@ -57,8 +57,9 @@ void InputPost() {
     StrNCpy(currentWord.tabWord, sName, sizeof(sName));
     Subgroddit* s = FindSubgroddit(sName);
     if (s == NULL) {
-        printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n",
-               sName);
+        PrintError(
+            "Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n",
+            sName);
         return;
     }
 
@@ -87,7 +88,7 @@ void InputPost() {
 
     Post* p = CreatePost(postId, s->subgrodditId, currentUser.user_id, title, content);
     InsertPost(p);
-    printf("Post berhasil dibuat dengan ID: %s di Subgroddit %s!\n", postId, s->name);
+    PrintSuccess("Post berhasil dibuat dengan ID: %s di Subgroddit %s!\n", postId, s->name);
 }
 
 void InsertPost(Post* p) {

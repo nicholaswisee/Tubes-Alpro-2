@@ -1,5 +1,13 @@
+#ifndef PRINTER_H
+#define PRINTER_H
+
+#include <stdarg.h>
 #include <stdio.h>
 
-void PrintError(const char* message);
+// Print error message in red with ✗ symbol (supports printf-style formatting)
+void PrintError(const char* format, ...);
 
-void PrintSuccess(const char* message);
+// Print success message in green with ✓ symbol (supports printf-style formatting)
+void PrintSuccess(const char* format, ...);
+
+#endif

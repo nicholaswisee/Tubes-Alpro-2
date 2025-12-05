@@ -52,7 +52,7 @@ void SearchPost(char key[]) {
 
 void SearchSubgroddit(char key[]) {
     if (key[0] != 'r' || key[1] != '/') {
-        printf("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
+        PrintError("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
         return;
     }
     int i = 2;
@@ -75,5 +75,5 @@ void SearchSubgroddit(char key[]) {
         addr = addr->next;
     }
     if (num == 1)
-        printf("Tidak terdapat Subgroddit dengan prefix \"%s\".\n", key);
+        PrintError("Tidak terdapat Subgroddit dengan prefix \"%s\".\n", key);
 }

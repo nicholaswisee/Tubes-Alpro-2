@@ -7,7 +7,7 @@ void LoadAbusive() {
     snprintf(path, sizeof(path), "%s/%s", configFolder, "abusive.csv");
     FILE* file = fopen(path, "r");
     if (!file) {
-        printf("[ERROR] : Gagal Buka File abusive.csv\n");
+        PrintError("[ERROR] : Gagal Buka File abusive.csv\n");
         return;
     }
     int row = 0;
@@ -50,7 +50,7 @@ boolean CheckAbuse(const char str[]) {
                 startIdx++;
                 point++;
                 if (nWord[point] == '\0') {
-                    printf("[ERROR] : Konten mengandung kata abusive \"%s\".\n", nWord);
+                    PrintError("[ERROR] : Konten mengandung kata abusive \"%s\".\n", nWord);
                     printf("Silahkan input ulang.\n");
                     return true;
                 }

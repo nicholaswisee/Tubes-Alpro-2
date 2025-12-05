@@ -35,7 +35,7 @@ Subgroddit* CreateSubgroddit(const char* id, const char* name) {
 
 Subgroddit* FindSubgroddit(const char* name) {
     if (name[0] != 'r' || name[1] != '/') {
-        printf("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
+        PrintError("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
         return NULL;
     }
     Address current = subgroddits.head;
@@ -96,13 +96,13 @@ boolean SubgrodditExists(const char* name) { return FindSubgroddit(name) != NULL
 void CreateSubgrodditCommand(const char* name) {
     // Validate name starts with "r/"
     if (name[0] != 'r' || name[1] != '/') {
-        printf("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
+        PrintError("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
         return;
     }
 
     // Check if subgroddit already exists
     if (SubgrodditExists(name)) {
-        printf("[ERROR]: Subgroddit %s sudah ada!\n", name);
+        PrintError("[ERROR]: Subgroddit %s sudah ada!\n", name);
         return;
     }
     // check if the name was not abusive name
@@ -114,30 +114,30 @@ void CreateSubgrodditCommand(const char* name) {
     // Create and insert new subgroddit
     Subgroddit* newSubgroddit = CreateSubgroddit(newId, name);
     if (newSubgroddit == NULL) {
-        printf("[ERROR]: Gagal membuat subgroddit\n");
+        PrintError("[ERROR]: Gagal membuat subgroddit\n");
         free(newId);
         return;
     }
 
     InsertSubgroddit(newSubgroddit);
-    printf("Subgroddit %s berhasil dibuat dengan ID: %s!\n", name, newId);
+    PrintSuccess("Subgroddit %s berhasil dibuat dengan ID: %s!\n", name, newId);
     free(newId);
 }
 
 void ViewSubgroddit(const char* name, const char* mode, const char* order) {
     Subgroddit* subgroddit = FindSubgroddit(name);
     if (subgroddit == NULL) {
-        printf("[ERROR]: Subgroddit %s tidak ditemukan!\n", name);
+        PrintError("[ERROR]: Subgroddit %s tidak ditemukan!\n", name);
         return;
     }
 
     if (!StrCmp(mode, "HOT") && !StrCmp(mode, "NEW")) {
-        printf("[ERROR]: Mode %s tidak valid! Silakan pilih HOT atau NEW.\n", mode);
+        PrintError("[ERROR]: Mode %s tidak valid! Silakan pilih HOT atau NEW.\n", mode);
         return;
     }
 
     if (!StrCmp(order, "INCR") && !StrCmp(order, "DECR")) {
-        printf("[ERROR]: Order %s tidak valid! Silakan pilih INCR atau DECR.\n", order);
+        PrintError("[ERROR]: Order %s tidak valid! Silakan pilih INCR atau DECR.\n", order);
         return;
     }
 

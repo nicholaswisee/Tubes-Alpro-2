@@ -32,46 +32,47 @@ int findSocialUserIndex(char userId[]) {
 void FollowUser(User usr1, char us2[], boolean silent) {
     User usr2 = FindUserByUsername(us2);
     if (usr2.user_id[0] == '\0') { // check apakah user kosong
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", us2);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", us2);
         return;
     }
     if (IsFollowing(usr1, usr2)) {
-        printf("[ERROR] : Anda sudah memfollow user %s.\n", usr2.username);
+        PrintError("[ERROR] : Anda sudah memfollow user %s.\n", usr2.username);
         return;
     }
     int idx = findSocialUserIndex(usr1.user_id); // cari user idx user Sekarang
     if (idx == -1) {
-        printf("[ERROR1] : User dengan username %s tidak ditemukan.\n", usr1.username); // impossible to happen
+        PrintError("[ERROR1] : User dengan username %s tidak ditemukan.\n", usr1.username); // impossible to happen
         return;
     }
     UserAddress usrAddr = FindUserAddressById(usr2.user_id);
     if (usrAddr == NULL) {
-        printf("[ERROR2] : User dengan username %s tidak ditemukan.\n", us2);
+        PrintError("[ERROR2] : User dengan username %s tidak ditemukan.\n", us2);
         return;
     }
     InsertLast(&socList.follow[idx], (ElType)usrAddr);
     if (!silent)
-        printf("Anda berhasil mengikuti %s.\n", usr2.username);
+        PrintSuccess("Anda berhasil mengikuti %s.\n", usr2.username);
 }
 
 void UnFollowUser(char username[]) {
     User usr = FindUserByUsername(username);
     if (usr.user_id[0] == '\0') {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
         return;
     }
     if (!IsFollowing(currentUser, usr)) {
-        printf("[ERROR] : Anda tidak sedang memfollow user %s.\n", usr.username);
+        PrintError("[ERROR] : Anda tidak sedang memfollow user %s.\n", usr.username);
         return;
     }
     int idx = findSocialUserIndex(currentUser.user_id); // cari user idx user Sekarang
     if (idx == -1) {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", currentUser.username); // impossible to happen
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n",
+                   currentUser.username); // impossible to happen
         return;
     }
     UserAddress usrAddr = FindUserAddressById(usr.user_id);
     if (usrAddr == NULL) {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", usr.username);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", usr.username);
         return;
     }
     List* L = &socList.follow[idx];
@@ -89,19 +90,19 @@ void UnFollowUser(char username[]) {
                 prev->next = curr->next;
                 free(curr);
             }
-            printf("Anda berhasil berhenti mengikuti %s.\n", usr.username);
+            PrintSuccess("Anda berhasil berhenti mengikuti %s.\n", usr.username);
             return;
         }
         prev = curr;
         curr = curr->next;
     }
-    printf("[ERROR] : Anda tidak memfollow user %s.\n", usr.username);
+    PrintError("[ERROR] : Anda tidak memfollow user %s.\n", usr.username);
 }
 
 void PrintFollowers(char username[]) {
     User usr = FindUserByUsername(username);
     if (usr.user_id[0] == '\0') {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
         return;
     }
     int count = 0;
@@ -130,12 +131,12 @@ void PrintFollowers(char username[]) {
 void PrintFollowing(char username[]) {
     User usr = FindUserByUsername(username);
     if (usr.user_id[0] == '\0') {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
         return;
     }
     int idx = findSocialUserIndex(usr.user_id);
     if (idx == -1) {
-        printf("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
+        PrintError("[ERROR] : User dengan username %s tidak ditemukan.\n", username);
         return;
     }
     Address curr = socList.follow[idx].head;
@@ -199,7 +200,7 @@ int CountMutual(User usr) {
 void ShowFriendRecommendation() {
     int currUsrIdx = findSocialUserIndex(currentUser.user_id);
     if (currUsrIdx == -1) {
-        printf("[ERROR] : Data pengguna saat ini tidak ditemukan dalam graph sosial.\n");
+        PrintError("[ERROR] : Data pengguna saat ini tidak ditemukan dalam graph sosial.\n");
         return;
     }
 
@@ -347,7 +348,7 @@ int CountFollowers(char userId[]) {
 int CountFollowing(char userId[]) {
     int idx = findSocialUserIndex(userId);
     if (idx == -1) {
-        printf("[ERROR] : User dengan id %s tidak ditemukan.\n", userId);
+        PrintError("[ERROR] : User dengan id %s tidak ditemukan.\n", userId);
         return 0;
     }
     Address currAddr = socList.follow[idx].head;

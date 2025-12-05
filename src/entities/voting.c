@@ -35,7 +35,7 @@ void InsertVote(Vote* v) {
 
 boolean UpVote(const char* targetType, const char* postId, const char* targetId) {
     if (!loginStatus) {
-        printf("Anda belum melakukan autentikasi!\n");
+        PrintError("Anda belum melakukan autentikasi!\n");
         return false;
     }
 
@@ -45,39 +45,39 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
         if (post == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
         if (parent == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
         if (p == NULL) {
-            printf("Comment [%s] pada post dengan [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post dengan [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         TreeAddress c = getCommentAddr(p, StrToInt(targetId));
         if (c == NULL) {
-            printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         comment = (Comment*)c->info;
     } else {
-        printf("Jenis target tidak valid.\n");
+        PrintError("Jenis target tidak valid.\n");
         return false;
     }
 
     if (IsSelfVote(targetType, postId, targetId)) {
         if (StrCmp(targetType, "POST")) {
-            printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
+            PrintError("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         } else {
-            printf("Anda tidak dapat memberikan vote pada comment Anda sendiri!\n");
+            PrintError("Anda tidak dapat memberikan vote pada comment Anda sendiri!\n");
         }
         return false;
     }
@@ -98,10 +98,10 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
 
         if (StrCmp(targetType, "POST")) {
             post->upVotes += 1;
-            printf("Anda berhasil memberikan upvote pada post [%s].\n", postId);
+            PrintSuccess("Anda berhasil memberikan upvote pada post [%s].\n", postId);
         } else {
             comment->upVotes += 1;
-            printf("Anda berhasil memberikan upvote pada comment [%s] di post [%s].\n", targetId, postId);
+            PrintSuccess("Anda berhasil memberikan upvote pada comment [%s] di post [%s].\n", targetId, postId);
         }
 
         return true;
@@ -121,11 +121,12 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
         if (StrCmp(targetType, "POST")) {
             post->upVotes += 1;
             post->downVotes -= 1;
-            printf("Vote Anda pada post [%s] berhasil diubah menjadi upvote.\n", postId);
+            PrintSuccess("Vote Anda pada post [%s] berhasil diubah menjadi upvote.\n", postId);
         } else {
             comment->upVotes += 1;
             comment->downVotes -= 1;
-            printf("Vote Anda pada comment [%s] di post [%s] berhasil diubah menjadi upvote.\n", targetId, postId);
+            PrintSuccess("Vote Anda pada comment [%s] di post [%s] berhasil diubah menjadi upvote.\n", targetId,
+                         postId);
         }
         return true;
     }
@@ -135,7 +136,7 @@ boolean UpVote(const char* targetType, const char* postId, const char* targetId)
 
 boolean DownVote(const char* targetType, const char* postId, const char* targetId) {
     if (!loginStatus) {
-        printf("Anda belum melakukan autentikasi!\n");
+        PrintError("Anda belum melakukan autentikasi!\n");
         return false;
     }
 
@@ -145,39 +146,39 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
         if (post == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
         if (parent == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
         if (p == NULL) {
-            printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         TreeAddress c = getCommentAddr(p, StrToInt(targetId));
         if (c == NULL) {
-            printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         comment = (Comment*)c->info;
     } else {
-        printf("Jenis target tidak valid.\n");
+        PrintError("Jenis target tidak valid.\n");
         return false;
     }
 
     if (IsSelfVote(targetType, postId, targetId)) {
         if (StrCmp(targetType, "POST")) {
-            printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
+            PrintError("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         } else {
-            printf("Anda tidak dapat memberikan vote pada comment Anda sendiri!\n");
+            PrintError("Anda tidak dapat memberikan vote pada comment Anda sendiri!\n");
         }
         return false;
     }
@@ -198,10 +199,10 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
 
         if (StrCmp(targetType, "POST")) {
             post->downVotes += 1;
-            printf("Anda berhasil memberikan downvote pada post [%s].\n", postId);
+            PrintSuccess("Anda berhasil memberikan downvote pada post [%s].\n", postId);
         } else {
             comment->downVotes += 1;
-            printf("Anda berhasil memberikan downvote pada comment [%s] di post [%s].\n", targetId, postId);
+            PrintSuccess("Anda berhasil memberikan downvote pada comment [%s] di post [%s].\n", targetId, postId);
         }
         return true;
     }
@@ -220,11 +221,12 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
         if (StrCmp(targetType, "POST")) {
             post->upVotes -= 1;
             post->downVotes += 1;
-            printf("Vote Anda pada post [%s] berhasil diubah menjadi downvote.\n", postId);
+            PrintSuccess("Vote Anda pada post [%s] berhasil diubah menjadi downvote.\n", postId);
         } else {
             comment->upVotes -= 1;
             comment->downVotes += 1;
-            printf("Vote Anda pada comment [%s] di post [%s] berhasil diubah menjadi downvote.\n", targetId, postId);
+            PrintSuccess("Vote Anda pada comment [%s] di post [%s] berhasil diubah menjadi downvote.\n", targetId,
+                         postId);
         }
         return true;
     }
@@ -234,7 +236,7 @@ boolean DownVote(const char* targetType, const char* postId, const char* targetI
 
 boolean UndoVote(const char* targetType, const char* postId, const char* targetId) {
     if (!loginStatus) {
-        printf("Anda belum melakukan autentikasi!\n");
+        PrintError("Anda belum melakukan autentikasi!\n");
         return false;
     }
 
@@ -244,40 +246,40 @@ boolean UndoVote(const char* targetType, const char* postId, const char* targetI
     if (StrCmp(targetType, "POST")) {
         post = GetPostById(postId);
         if (post == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
     } else if (StrCmp(targetType, "COMMENT")) {
         Post* parent = GetPostById(postId);
         if (parent == NULL) {
-            printf("Post [%s] tidak ditemukan!\n", postId);
+            PrintError("Post [%s] tidak ditemukan!\n", postId);
             return false;
         }
 
         Address p = getPostAdd((char*)postId);
         if (p == NULL) {
-            printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         TreeAddress c = getCommentAddr(p, StrToInt(targetId));
         if (c == NULL) {
-            printf("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
+            PrintError("Comment [%s] pada post [%s] tidak ditemukan!\n", targetId, postId);
             return false;
         }
 
         comment = (Comment*)c->info;
     } else {
-        printf("Jenis target tidak valid.\n");
+        PrintError("Jenis target tidak valid.\n");
         return false;
     }
 
     Vote* currentVote = GetVote(currentUser.user_id, targetType, targetId);
     if (currentVote == NULL) {
         if (StrCmp(targetType, "POST")) {
-            printf("Anda belum memberikan vote pada post [%s].\n", postId);
+            PrintError("Anda belum memberikan vote pada post [%s].\n", postId);
         } else {
-            printf("Anda belum memberikan vote pada comment [%s] di post [%s].\n", targetId, postId);
+            PrintError("Anda belum memberikan vote pada comment [%s] di post [%s].\n", targetId, postId);
         }
         return false;
     }
@@ -298,9 +300,9 @@ boolean UndoVote(const char* targetType, const char* postId, const char* targetI
 
     RemoveVote(currentUser.user_id, targetType, targetId);
     if (StrCmp(targetType, "POST")) {
-        printf("Vote Anda pada post [%s] berhasil dibatalkan.\n", postId);
+        PrintSuccess("Vote Anda pada post [%s] berhasil dibatalkan.\n", postId);
     } else {
-        printf("Vote Anda pada comment [%s] di post [%s] berhasil dibatalkan.\n", targetId, postId);
+        PrintSuccess("Vote Anda pada comment [%s] di post [%s] berhasil dibatalkan.\n", targetId, postId);
     }
     return true;
 }

@@ -9,10 +9,10 @@ void Initialize() {
     printf("Masukkan folder konfigurasi untuk dimuat : ");
     STARTLINE();
     if (stat(currentWord.tabWord, &info) == 0 && S_ISDIR(info.st_mode)) {
-        printf("Folder konfigurasi berhasil dimuat.\n");
-        StrCpy(currentWord.tabWord,configFolder);
+        PrintSuccess("Folder konfigurasi berhasil dimuat.\n");
+        StrCpy(currentWord.tabWord, configFolder);
     } else {
-        printf("[ERROR] : Folder tidak ditemukan.\n");
+        PrintError("[ERROR] : Folder tidak ditemukan.\n");
     }
     printf("================================================================\n");
 }

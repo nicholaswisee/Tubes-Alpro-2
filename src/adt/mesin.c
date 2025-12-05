@@ -198,10 +198,10 @@ void CopyWord() {
         currentWord.tabWord[i] = currentChar;
         i++;
         if (currentChar == '\n') {
-            printf("[ERROR] : Input harus diakhiri ';'\n"); // tidak perlu clear
-                                                            // pita karena udh
-                                                            // bersih (kalau clear
-                                                            // lgi bakal error)
+            PrintError("[ERROR] : Input harus diakhiri ';'\n"); // tidak perlu clear
+                                                                // pita karena udh
+                                                                // bersih (kalau clear
+                                                                // lgi bakal error)
             ClearCmd(&currentCmd);
             ClearWord(&currentWord);
             endWord = true;

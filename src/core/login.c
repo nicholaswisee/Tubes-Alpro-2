@@ -9,7 +9,7 @@ void UserLogin() {
     STARTLINE();
 
     if (currentWord.length == 0) {
-        printf("Username tidak boleh kosong!\n");
+        PrintError("Username tidak boleh kosong!\n");
         return;
     }
 
@@ -42,9 +42,9 @@ void UserLogin() {
     }
 
     if (found) {
-        printf("\nLogin berhasil, selamat datang di Groddit!\n");
+        PrintSuccess("\nLogin berhasil, selamat datang di Groddit!\n");
     } else {
-        printf("\nLogin gagal, username atau password yang dimasukkan tidak "
-               "valid.\n");
+        PrintError("\nLogin gagal, username atau password yang dimasukkan tidak "
+                   "valid.\n");
     }
 }

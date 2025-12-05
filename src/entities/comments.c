@@ -200,14 +200,14 @@ void DeleteSubComment(Tree* tr, TreeAddress node) {
 void DeleteComment(char postId[], char comId[]) {
     Address postAddr = getPostAdd(postId);
     if (postAddr == NULL) {
-        printf("[ERROR] : Postingan %s tidak ditemukan\n", postId);
+        PrintError("[ERROR] : Postingan %s tidak ditemukan\n", postId);
         return;
     }
     Tree* tr = (Tree*)postAddr->info;
     TreeAddress parent = findCommentParentNode(tr->root, StrToInt(comId));
     TreeAddress child = getCommentAddr(postAddr, StrToInt(comId));
     if (child == NULL || parent == NULL) {
-        printf("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
+        PrintError("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
         return;
     }
     DetachTreeNode(parent, child);
@@ -220,7 +220,7 @@ void AddComment(char postId[], char comId[]) {
     Comment* currCmt = WriteComment(postId, comId);
     Address addr = getPostAdd(postId);
     if (addr == NULL) { // kosong di list of comment, dan juga list of post
-        printf("[ERROR] : Postingan %s tidak ditemukan\n", postId);
+        PrintError("[ERROR] : Postingan %s tidak ditemukan\n", postId);
         return;
     }
     Tree* tr = (Tree*)addr->info;
@@ -230,7 +230,7 @@ void AddComment(char postId[], char comId[]) {
     } else {
         TreeAddress trAdd = getCommentAddr(addr, StrToInt(comId));
         if (trAdd == NULL) {
-            printf("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
+            PrintError("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
             return;
         }
         AddChild(trAdd, NewTreeNode(currCmt));
@@ -264,7 +264,8 @@ void AddCommentFile(Comment* cmt) {
     } else {
         TreeAddress trAdd = getCommentAddr(addr, cmt->parentCommentId);
         if (trAdd == NULL) {
-            printf("[ERROR] : Komentar parent #%d tidak ditemukan untuk post %s\n", cmt->parentCommentId, cmt->postId);
+            PrintError("[ERROR] : Komentar parent #%d tidak ditemukan untuk post %s\n", cmt->parentCommentId,
+                       cmt->postId);
             free(cmt); // Free memory karena comment tidak bisa ditambahkan
             return;
         }
