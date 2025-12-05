@@ -1,7 +1,7 @@
 #include "../adt/main.h"
 
 List fileKey;
-
+Address currentKey;
 uint64_t RotateLeft(uint64_t x, uint64_t n) { return (x << n) | (x >> (64 - n)); }
 
 char* HashToStr(uint64_t hash) {
@@ -30,7 +30,7 @@ char* Hashing(char pass[], char salt[]) {
 
 void CreateKey() {
     CreateList(&fileKey);
-    for (int i = 1; i <= 10; i++) {
+    for (int i = 1; i <= 250; i++) {
         int* a = malloc(sizeof(int));
         *a = ((i * 21) ^ (i << 3) ^ 0x10) % 95;
         int* b = malloc(sizeof(int));
@@ -49,10 +49,9 @@ void CreateKey() {
 char* Vignere(char plain[], char mode[]) {
     static char result[1000];
     int i = 0;
-    Address key = fileKey.head;
     while (plain[i] != '\0') {
         unsigned char p = (unsigned char)plain[i];
-        int shift = *(int*)(key->info);
+        int shift = *(int*)(currentKey->info);
         unsigned char c;
         if (StrCmp(mode, "decrypt")) {
             if (p - shift < 32)
@@ -68,7 +67,7 @@ char* Vignere(char plain[], char mode[]) {
             c = p;
         }
         result[i] = (char)c;
-        key = key->next;
+        currentKey = currentKey->next;
         i++;
     }
     result[i] = '\0';
