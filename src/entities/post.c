@@ -54,6 +54,10 @@ void InputPost() {
 
     printf("Masukkan nama Subgroddit:\n");
     STARTLINE();
+    if (currentWord.length == 2) {
+        PrintError("Nama Subgroddit tidak boleh kosong.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, sName, sizeof(sName));
     Subgroddit* s = FindSubgroddit(sName);
     if (s == NULL) {
@@ -65,10 +69,18 @@ void InputPost() {
 
     printf("Masukkan judul post:\n");
     STARTLINE();
+    if (currentWord.length == 0) {
+        PrintError("Nama post tidak boleh kosong.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, title, sizeof(title));
 
     printf("Masukkan konten post:\n");
     STARTLINE();
+    if (currentWord.length == 0) {
+        PrintError("Nama konten post tidak boleh kosong.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, content, sizeof(content));
 
     Address node = posts.head;

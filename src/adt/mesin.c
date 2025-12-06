@@ -222,6 +222,8 @@ void CopyLine() {
     while (currentChar != MARK) {
         while (currentChar == '\0' || currentChar == '\n') // impossible, but just prevent the case
             ADV();
+        if (currentChar == MARK)
+            break;
         currentWord.tabWord[i] = currentChar;
         i++;
         ADV();

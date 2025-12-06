@@ -99,7 +99,11 @@ void CreateSubgrodditCommand(const char* name) {
         PrintError("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
         return;
     }
-
+    // Chech if name was a null
+    if (name[3] == '\0') {
+        PrintError("[ERROR] : Nama subgroddit tidak boleh kosong\n");
+        return;
+    }
     // Check if subgroddit already exists
     if (SubgrodditExists(name)) {
         PrintError("[ERROR]: Subgroddit %s sudah ada!\n", name);

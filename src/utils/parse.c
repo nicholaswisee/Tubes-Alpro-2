@@ -61,36 +61,8 @@ void LoadFolder() {
         PrintSuccess("Folder berhasil dimuat.\n");
         StrCpy(currentWord.tabWord, loadFolder);
     } else {
+        StrClr(loadFolder);
         PrintError("[ERROR] : Folder tidak ditemukan.\n");
-        printf("Apakah anda ingin membuat folder dengan nama \"%s\" [Y/N]\n", currentWord.tabWord);
-        char temp[100];
-        StrCpy(currentWord.tabWord, temp);
-        STARTCMD();
-        if (currentCmd.sumAtt > 0) {
-            PrintError("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
-        } else {
-            if (StrCmp(currentCmd.cmd, "Y") == true) {
-                char path[1100];
-                snprintf(path, sizeof(path), "%s/%s", configFolder, temp);
-#ifdef __MINGW32__
-                int status = mkdir(path);
-#else
-                int status = mkdir(path, 0777);
-#endif
-                if (status == 0) {
-                    StrCpy(temp, loadFolder);
-                    PrintSuccess("Folder %s berhasil dibuat.\n", loadFolder);
-                    return;
-                } else {
-                    PrintError("[ERROR] : Folder Gagal Dibuat\n");
-                    return;
-                }
-            } else if (StrCmp(currentCmd.cmd, "N") == true)
-                return;
-            else {
-                PrintError("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
-            }
-        }
         return;
     }
 }
@@ -479,6 +451,35 @@ void SaveSubgroddit(char mode[]) {
 
 void SaveAll() {
     LoadFolder();
+    if (loadFolder[0] == '\0') {
+        printf("Apakah anda ingin membuat folder dengan nama \"%s\" [Y/N]\n", currentWord.tabWord);
+        char temp[100];
+        StrCpy(currentWord.tabWord, temp);
+        STARTLINE();
+        if (StrCmp(currentWord.tabWord, "Y") == true) {
+            char path[1100];
+            snprintf(path, sizeof(path), "%s/%s", configFolder, temp);
+#ifdef __MINGW32__
+            int status = mkdir(path);
+#else
+            int status = mkdir(path, 0777);
+#endif
+            if (status == 0) {
+                StrCpy(temp, loadFolder);
+                PrintSuccess("Folder %s berhasil dibuat.\n", loadFolder);
+                return;
+            } else {
+                PrintError("[ERROR] : Folder Gagal Dibuat\n");
+                return;
+            }
+        } else if (StrCmp(currentWord.tabWord, "N") == true) {
+            PrintError("[ERROR] : Save gagal, tidak ada folder yang dimuat.\n");
+            return;
+        } else {
+            PrintError("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
+            return;
+        }
+    }
     boolean doHash = false;
     if (hashState == false) {
         printf("Apakah anda ingin Hashing Password sebelum di save? [Y/N]\n");
