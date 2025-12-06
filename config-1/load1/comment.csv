@@ -1,31 +1,32 @@
-comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
-1,P001,USER007,-1,"Wah, tubesnya asik banget!",10,1
-2,P001,USER002,1,"Setuju, bagus untuk eksplorasi nih.",7,1
-3,P001,USER003,2,"Dih, gaje.",12,0
-4,P001,USER004,-1,"Menurutku flow-nya sudah oke banget.",5,0
-5,P001,USER008,-1,"Ada beberapa bug kecil tapi overall mantap.",3,1
-6,P001,USER005,5,"Boleh share bug-nya bang?",4,0
-7,P001,USER009,-1,"UI-nya masih kurang clean sih.",2,0
-8,P001,USER010,-1,"Keren, idenya fresh!",9,1
-9,P001,USER002,8,"Betul, jarang ada yang bikin konsep begini.",6,0
-10,P001,USER003,-1,"Agak berat dijalankan di laptop low-end.",1,0
-11,P001,USER004,-1,"Suka detail kecil yang kalian masukin.",3,0
-12,P001,USER006,-1,"Mantap, semoga nilainya A semua.",8,1
-13,P001,USER005,12,"Aamiin, semoga ya!",5,0
-14,P001,USER001,-1,"Tutorial penggunaannya bisa ditambahin lagi.",4,0
-15,P001,USER007,-1,"Next buat versi mobile dong!",11,0
-16,P002,USER003,-1,"Projek ini kelihatan lebih rapi dari sebelumnya.",9,1
-17,P002,USER004,16,"Iya, struktur foldernya lebih jelas.",4,0
-18,P002,USER002,-1,"Menurutku fitur login-nya perlu diperkuat keamanan.",6,1
-19,P002,USER009,18,"Setuju, password hashing wajib!",7,0
-20,P002,USER010,-1,"Dokumentasinya masih kurang lengkap.",2,0
-21,P002,USER005,-1,"Nice work! Loading speed-nya cepat banget.",10,1
-22,P002,USER001,21,"Iya gue juga notice, smooth banget.",3,0
-23,P002,USER007,-1,"Design warna kurang kontras.",1,0
-24,P002,USER006,-1,"Suka animasinya, halus banget.",8,0
-25,P002,USER008,-1,"Boleh dong share cara buat routing-nya.",6,1
-26,P002,USER004,25,"Simple kok, pake pattern MVC standar.",4,0
-27,P002,USER009,-1,"Ada error waktu menambah data baru.",2,1
-28,P002,USER003,27,"Iya gue juga ngalamin, mungkin bug kecil.",5,0
-29,P002,USER010,-1,"Overall, ini yang paling clean version-nya.",7,0
-30,P002,USER002,-1,"Fitur export datanya lumayan membantu.",9,0
+ENCRYPTED
+Q_t^B=j(lcdJ*X{xY@i8N<IL/=O/U;~B"k[uc~gmrdH}fU<AgCmR#j]~1GMwT@8ZE8^|*8)g&t6iI5cnlm&Oxy>z/NM{\BV,
+Qzc~v@P+"np"rYOU93ui% dVOdofE*!E5<+a5'0ykPQF+leMq-xCu(8uct!-`$T(OKC'
+_Np+J4#m4`sEv}4F^HAmj W<zZA.UkH,*|/:,|=<aZ&!&5<}1]Xe?$R.kS_4f)BGAqrQe:B+`;]=JQ`D
+7V$ ?(8bkh;+{Cvh!k(pL[|A|T<M \IsuIpzPs"JyWZ3b<&$
++6y"sp<q;LjvjT5ak8S$R` LwO#lXoEfGQYfNC`*t22:I:ec?nkR2+/C2JW:z1BR:dKJ%bU-?1~W(r%#
+xS'm_\(]'6T`T>~Kv$UN|+JvB h< _<ai<=mZjqAxIF{lE?A1wJC0,zh[UbB"Y6h+i`2gk[T 3+p`wI]NDCe><s8g~x'
+./,buBM3\\KG;uvS~[ZvGb5V4VP)e7UcUi.,[;1Q9Tj!Tt`n)hEjPdPvF$&T19!u
+?m/|kCc}U"EJkbG)Q+UNZeyQi ]SxXI<SPad<^w]1$6J>%*ZG5.FkGQHw*9O0q_tDdI%Q1bE
+x?(c#l[FlI\2>E[m& `VRLPq-R}J4a+m'q$t`@bT7k\Dj"!F bjoR&GYc^"L
+Q[D__)9RI68I:pfhqk4B`Gocn:6b* bq:[HcAG3F-?zsX()W)}0b*]Xb?Hx'kuh-ob)QR#~H]dd0uN/:Iilz8F#F
+?88]tf&Nv@FG)W1PL6FRvP_V \QGv$F!MQ#C0pWO^B;W>`GD $0kH]H*rEWQ!;H(jSsPw+jvZz YEfXi3Y65^/:D
+J7uB;_jOz'U1&7kvfC.z-:5MvsIQW~JL#f_w/GT-t[)W5GL|d+wh#7#Iy}yk[[/9)u<lh=A2X/8?k_M&UgSQ
+|:=L$xDxDa5!u6JEs@KJZWrY#/DVW`,%DYPo;@t1|%tX9xU'*U%#qm*(Bro}z_So[gsU/R`)Z#et
+?,r7Mq|a-9-h]M"-|YD2CQ`"BM'#<M:nRKJ?gGpqk3(dr_@F]:/DZU*QmTDF
+yUezOA`g0YBC%pJ+'p!j1jZW^X#1#+W^0M_mZ>B)^~ <$/e(/ `C#qrF56\f<]dJ`?w.=>:G*K=h=8$w_PpO}}`P^VNQ
+i%Xz^`p<dmUeW8"a_)9lI3qm4]g@~ S^ZKB+v%1:*6AwTFCb@1&:4|QwG(6f&4MUxM.q+D{.
+V` .bt5NE4V7Y'dta;;DICS 6 U UQ0[yyX>+Dba|nOia9qG$e"F6#IxvIJ~eMzP&[S0^B;O@`l8*^QbI]-SzU!~wG6yRPFL{5/=
+CUR`8=Hk7Y7rgzOZJ'q^2_niyv'%6^Z7bG;zDe[G/xUv<n0Z<f_w.mCQkk)X5GH|c+wE$7fC4P9lEXsDsM75
+\9ZtLAlAl_|h]}2-|*5Rzw3yCQfxz])#*j`HoG8H1Yf8ba@\MHHjSOZ9|<HR)mU},k%KY]GcLf$U3J[k]R__=@]*d7#dTAY-Dq5]-7QO
+Uq7M%YDxDv4^K:340:J3=8[_jBlYc4A'zzS%M/,CqD#p#FQtuH|o]/(`Es-T4r:I;$)Z.1Bq^Yyx
+k=F["$4|EdxgYWA!v@T*"kJFlFP#N!'';#uXj?QxE>>r*Gvl4'0tg<NQ6laEr!:A~wY|cND-z]pxNLt"_&5v
+JZ'h=^^hq1c%f4NMjp!cqkzv=W"J?1;={m="aNWXlkbc);hi@^g}l?h'g(EKZ9JIM>\.w>@YFGmoLJo;V'+Skf*Nu1r.
+!2$pT6FOwvH4)I]Xi6A'PN"OxF[izR.N7&W=osk*I8Y*zk%y KP|RO|S1;+vZHVT<fMiD"tL^TBzJ\HF
+3&vK#w}R}p.yn/C>.;Fgvs/u?j )4w[{%2B$vJ-^=]Cscz,M#7#Iy}yy[#tJ dGmXNjyCAlf
+l`U&]2|Q|Ol/$dYTDR]\lI$jr?TlrkWI 3@}_`(]N3{qWOk8ctDRBmi,qEV#r$Y_MbaE}[lvFPZ*
+0Sl)`$/s?A>yM]2=-*UFT`[R{XMDY?4tWM~LE(>l:<d;wWlqR#=^|yCx]U@CrTvW#F]9.XIuFTT%<Y]V{%MK'}|/
+22$RgYySk<}>"oIXE?AAPk4^u?Yf7 KE#J[EM!Kh%naZ_O j-/KF5<'d><ukZOf#z\elijkEu)L|R&GTc^}L
+Or/"g)9QJYZK=JsDqk,c]G(rio*t o0eKl"t@l687W~}b)9W&}@b);Gb7Hk}cSlJf$6@Q#(qP`W5a`qB
+Jj+z?!LF?Mo@tR;*v1nk k$0K5O"0dtE.L]qe9p?^<}>/pu(wB/[>J5Dos,*Qsx5yU QwbX~OSOE(u^sBj8`1L~k
+7Z*0g/:~JLI%;K +zw"R|JE<eB7;Ed[N$(wp?jwT<-xr0WT2l2)\4Gv|dU9;#qfG*.9j]"xJ*>fnqN$v\Tp?h_{ET2|v
+|`5L$xDxDw5!u6JEs@K2ZWrY#/DO_aI&NjQhW@h;}<-Q:lYA"UAOii7fMv^D7nKxBVNYE@a}mN@->An7G!Sa
