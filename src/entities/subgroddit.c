@@ -106,7 +106,7 @@ void CreateSubgrodditCommand(const char* name) {
         return;
     }
     // Chech if name was a null
-    if (name[3] == '\0') {
+    if (name[2] == '\0') {
         PrintError("[ERROR] : Nama subgroddit tidak boleh kosong\n");
         return;
     }
