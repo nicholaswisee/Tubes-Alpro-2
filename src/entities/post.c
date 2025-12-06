@@ -54,6 +54,10 @@ void InputPost() {
 
     printf("Masukkan nama Subgroddit:\n");
     STARTLINE();
+    if (currentWord.length == 2) {
+        PrintError("Nama Subgroddit tidak boleh kosong.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, sName, sizeof(sName));
     Subgroddit* s = FindSubgroddit(sName);
     if (s == NULL) {
@@ -69,12 +73,20 @@ void InputPost() {
         PrintError("[ERROR]: Judul post terlalu panjang! Maksimal 255 karakter.\n");
         return;
     }
+    if (currentWord.length == 0) {
+        PrintError("Nama post tidak boleh kosong.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, title, sizeof(title));
 
     printf("Masukkan konten post:\n");
     STARTLINE();
     if (StrLen(currentWord.tabWord) >= 1024) {
         PrintError("[ERROR]: Konten post terlalu panjang! Maksimal 1023 karakter.\n");
+        return;
+    }
+    if (currentWord.length == 0) {
+        PrintError("Nama konten post tidak boleh kosong.\n");
         return;
     }
     StrNCpy(currentWord.tabWord, content, sizeof(content));

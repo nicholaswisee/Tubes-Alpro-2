@@ -3,17 +3,22 @@
 // boolean loginStatus = false;
 
 int main() {
+    boolean loadState = false;
     //=======================================================================================
     //                         INITIALIZE
     //=======================================================================================
     while (configFolder[0] == '\0') {
         Initialize();
     }
+
     //=======================================================================================
-    //                         LOAD
+    //                         MAIN
     //=======================================================================================
     while (1) {
         STARTCMD();
+        //=======================================================================================
+        //                         LOAD
+        //=======================================================================================
         if (StrCmp("LOAD", currentCmd.cmd)) {
             if (currentCmd.sumAtt != 0)
                 PrintError("[ERROR]: Tidak terdapat attribut pada perintah ini.\n");
@@ -21,26 +26,25 @@ int main() {
                 LoadFolder();
                 if (loadFolder[0] != '\0') {
                     LoadAll();
-                    break;
+                    loadState = true;
+                    PrintSuccess("LOAD berhasil, silahkan LOGIN atau REGISTER untuk memulai.\n");
                 }
             }
-        } else if (StrCmp("NEW", currentCmd.cmd))
-            break;
-        else {
-            printf("Silahkan gunakan salah satu perintah berikut:\n");
+        } else if (StrCmp("NEW", currentCmd.cmd)) {
+            CreateKey();
+            loadState = true;
+            PrintSuccess("State NEW berhasil dijalankan.\n");
+        } else if (loadState == false) {
+            PrintError("Silahkan LOAD terlebih dahulu.\n");
+            printf("Gunakan salah satu perintah berikut:\n");
             printf("  - LOAD <folder> : Memuat data dari folder konfigurasi\n");
             printf("  - NEW           : Memulai dengan data baru\n");
+            continue;
         }
-    }
-    //=======================================================================================
-    //                         MAIN
-    //=======================================================================================
-    while (1) {
-        STARTCMD();
         //=======================================================================================
         //                   REGISTER & LOGIN & SAVE & QUIT
         //=======================================================================================
-        if (StrCmp("REGISTER", currentCmd.cmd)) {
+        else if (StrCmp("REGISTER", currentCmd.cmd)) {
             UserRegister();
         } else if (StrCmp("LOGIN", currentCmd.cmd)) {
             UserLogin();
