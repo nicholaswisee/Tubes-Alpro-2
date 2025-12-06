@@ -22,6 +22,7 @@
 #include "search.h"
 #include "hashing.h"
 #include "abusive.h"
+#include "printer.h"
 // Core Header
 #include "../entities/comments.h"
 #include "../entities/post.h"

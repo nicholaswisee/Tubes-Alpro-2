@@ -7,7 +7,7 @@ char*** ReadFile(char fileName[]) {
     snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
     FILE* file = fopen(path, "r");
     if (!file) {
-        printf("[ERROR] : Gagal Buka File %s\n", fileName);
+        PrintError("[ERROR] : Gagal Buka File %s\n", fileName);
         return NULL;
     }
     // return dalam array 2D dengan tiap elemennya berupa String.
@@ -19,7 +19,7 @@ void SaveFile(char*** isi, char fileName[], char mode[]) {
     snprintf(path, sizeof(path), "%s/%s/%s", configFolder, loadFolder, fileName);
     FILE* file = fopen(path, "w");
     if (!file) {
-        printf("[ERROR] : Gagal Buat File %s\n", fileName);
+        PrintError("[ERROR] : Gagal Buat File %s\n", fileName);
         return;
     }
     // printf("[DEBUG] : SUCC read File\n");
@@ -58,16 +58,16 @@ void LoadFolder() {
     char path[1100];
     snprintf(path, sizeof(path), "%s/%s", configFolder, currentWord.tabWord);
     if (stat(path, &info) == 0 && S_ISDIR(info.st_mode)) {
-        printf("Folder berhasil dimuat.\n");
+        PrintSuccess("Folder berhasil dimuat.\n");
         StrCpy(currentWord.tabWord, loadFolder);
     } else {
-        printf("[ERROR] : Folder tidak ditemukan.\n");
+        PrintError("[ERROR] : Folder tidak ditemukan.\n");
         printf("Apakah anda ingin membuat folder dengan nama \"%s\" [Y/N]\n", currentWord.tabWord);
         char temp[100];
         StrCpy(currentWord.tabWord, temp);
         STARTCMD();
         if (currentCmd.sumAtt > 0) {
-            printf("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
+            PrintError("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
         } else {
             if (StrCmp(currentCmd.cmd, "Y") == true) {
                 char path[1100];
@@ -79,16 +79,16 @@ void LoadFolder() {
 #endif
                 if (status == 0) {
                     StrCpy(temp, loadFolder);
-                    printf("Folder %s berhasil dibuat.\n", loadFolder);
+                    PrintSuccess("Folder %s berhasil dibuat.\n", loadFolder);
                     return;
                 } else {
-                    printf("[ERROR] : Folder Gagal Dibuat\n");
+                    PrintError("[ERROR] : Folder Gagal Dibuat\n");
                     return;
                 }
             } else if (StrCmp(currentCmd.cmd, "N") == true)
                 return;
             else {
-                printf("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
+                PrintError("[ERROR] : Input tidak valid, mohon masukan Y apabila setuju dan N apabila tidak setuju\n");
             }
         }
         return;

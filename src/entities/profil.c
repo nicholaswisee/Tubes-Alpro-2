@@ -87,7 +87,7 @@ boolean CreateProfileInfo(ProfileInfo* info, const char username[]) {
     }
 
     if (!loginStatus) {
-        printf("[ERROR]: Anda belum melakukan login!\n");
+        PrintError("[ERROR]: Anda belum melakukan login!\n");
         return false;
     }
 
@@ -103,7 +103,7 @@ boolean CreateProfileInfo(ProfileInfo* info, const char username[]) {
     }
 
     if (targetUser == NULL) {
-        printf("[ERROR]: Pengguna dengan username %s tidak ditemukan.\n", username);
+        PrintError("[ERROR]: Pengguna dengan username %s tidak ditemukan.\n", username);
         return false;
     }
 
@@ -145,7 +145,7 @@ boolean CreateProfileInfo(ProfileInfo* info, const char username[]) {
 
 void PrintProfile(const ProfileInfo* info) {
     if (info == NULL || info->user == NULL) {
-        printf("[ERROR]: Data profil tidak valid.\n");
+        PrintError("[ERROR]: Data profil tidak valid.\n");
         return;
     }
 
