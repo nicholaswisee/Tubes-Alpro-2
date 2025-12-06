@@ -8,6 +8,7 @@ int main() {
     //                         INITIALIZE
     //=======================================================================================
     while (configFolder[0] == '\0') {
+        showJudul();
         Initialize();
     }
 
@@ -49,7 +50,8 @@ int main() {
         } else if (StrCmp("LOGIN", currentCmd.cmd)) {
             UserLogin();
         } else if (StrCmp("QUIT", currentCmd.cmd)) {
-            printf("Anda telah keluar dari program Groddit.\n");
+            showEnding();
+            printf("Anda telah keluar dari program Blueddit.\n");
             break;
         } else if (StrCmp("HELP", currentCmd.cmd)) {
             ShowMenu();

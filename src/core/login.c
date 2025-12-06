@@ -42,7 +42,8 @@ void UserLogin() {
     }
 
     if (found) {
-        PrintSuccess("Login berhasil, selamat datang di Groddit!\n");
+        // PrintSuccess("Login berhasil, selamat datang di Blueddit!\n");
+        showUserLogin();
     } else {
         PrintError("Login gagal, username atau password yang dimasukkan tidak "
                    "valid.\n");
