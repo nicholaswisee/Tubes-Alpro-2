@@ -10,25 +10,9 @@ boolean CanCreateUser(UserList* L) {
 }
 
 void CreateUserId(int IdValue, char result[]) {
-    char idUser[4];
-
-    int temp = IdValue;
-    int digitCount = 0;
-
-    do {
-        digitCount++;
-        temp /= 10;
-    } while (temp != 0);
-
-    idUser[digitCount] = '\0';
-    temp = IdValue;
-
-    for (int i = digitCount - 1; i >= 0; i--) {
-        idUser[i] = (temp % 10) + '0';
-        temp /= 10;
-    }
-
-    ConcatStr("USER", idUser, result);
+    if (IdValue > 999)
+        IdValue = 999;
+    snprintf(result, 8, "USER%03d", IdValue);
 }
 
 boolean CreateUser(char username[], char password[], UserList* L) {
