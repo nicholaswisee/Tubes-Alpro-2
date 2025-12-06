@@ -72,6 +72,11 @@ char*** STARTFile(FILE* file) {
         }
         buffer[idx] = '\0';
 
+        // Handle CRLF endings so header checks (HASHED/ENCRYPTED) still work
+        int cleanLen = StrLen(buffer);
+        if (cleanLen > 0 && buffer[cleanLen - 1] == '\r') {
+            buffer[cleanLen - 1] = '\0';
+        }
         if (eof && idx == 0)
             break;
         if (StrCmp(buffer, "ENCRYPTED") && decrypt != true) {
@@ -195,6 +200,10 @@ void CopyWord() {
     int i = 0;
     ClearWord(&currentWord); // clear isi dari currentWord agar tidak overlap
     while (currentChar != MARK && currentChar != BLANK) {
+        if (currentChar == '\r') { // skip carriage return from CRLF input
+            ADV();
+            continue;
+        }
         currentWord.tabWord[i] = currentChar;
         i++;
         if (currentChar == '\n') {
@@ -224,12 +233,15 @@ void CopyLine() {
             ADV();
         if (currentChar == MARK)
             break;
-        currentWord.tabWord[i] = currentChar;
-        i++;
+        if (currentChar != '\r') { // skip carriage return from CRLF input
+            currentWord.tabWord[i] = currentChar;
+            i++;
+        }
         ADV();
     }
-    // remove all spaces and \n before semicolon (;)
-    while (currentWord.tabWord[i - 1] == 32 || currentWord.tabWord[i - 1] == '\n') {
+    // remove all spaces and newline/carriage return before semicolon (;)
+    while (i > 0 && (currentWord.tabWord[i - 1] == 32 || currentWord.tabWord[i - 1] == '\n' ||
+                     currentWord.tabWord[i - 1] == '\r')) {
         currentWord.tabWord[i - 1] = '\0';
         i--;
     }

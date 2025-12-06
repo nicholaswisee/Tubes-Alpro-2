@@ -71,7 +71,7 @@ int main() {
             //=======================================================================================
             if (StrCmp("COMMENT", currentCmd.cmd)) {
                 if (currentCmd.sumAtt != 2)
-                    PrintError("[ERROR]: Hanya terdapat 2 attribut pada perintah ini.\n");
+                    PrintError("[ERROR]: terdapat 2 attribut pada perintah ini.\n");
                 else
                     AddComment(currentCmd.attribute[0], currentCmd.attribute[1]);
             } else if (StrCmp("DELETE_COMMENT", currentCmd.cmd)) {

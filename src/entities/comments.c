@@ -78,6 +78,12 @@ Address getPostAdd(char postId[]) {
     if (PostExists(postId)) {
         // Add dummy (add this post address to Comment List)
         InsertLast(&comments, DummyComment(postId));
+        // return address yang baru dimasukkan (tail)
+        Address tail = comments.head;
+        while (tail != NULL && tail->next != NULL) {
+            tail = tail->next;
+        }
+        return tail;
     }
     return NULL;
 }
@@ -259,17 +265,8 @@ void AddComment(char postId[], char comId[]) {
 void AddCommentFile(Comment* cmt) {
     Address addr = getPostAdd(cmt->postId);
     if (addr == NULL) {
-        Tree* dummy = DummyComment(cmt->postId);
-        if (dummy == NULL) { // failed to make dummy
-            free(cmt);
-            return;
-        }
-        InsertLast(&comments, dummy);
-        addr = getPostAdd(cmt->postId);
-        if (addr == NULL) {
-            free(cmt);
-            return;
-        }
+        PrintError("[ERROR] : Postingan %s tidak ditemukan.\n", cmt->postId);
+        return;
     }
     Tree* tr = (Tree*)addr->info;
     if (cmt->parentCommentId == (-1)) {

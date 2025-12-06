@@ -508,7 +508,6 @@ void SaveAll() {
 void LoadAll() {
     CreateKey();
     currentKey = fileKey.head;
-    hashState = false;
     // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
     LoadAbusive();
     LoadUser();

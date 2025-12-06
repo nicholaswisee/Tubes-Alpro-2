@@ -38,26 +38,50 @@ void PrintAbusive() {
     }
 }
 
-boolean CheckAbuse(const char str[]) {
+boolean IsAbusive(const char word[]) {
     int i = 0;
     while (abusiveList[i][0] != '\0' && i < MAX_ABUSIVE) {
-        char* nWord = abusiveList[i];
-        int idx = 0;
-        while (str[idx] != '\0') {
-            int point = 0;
-            int startIdx = idx;
-            while (str[startIdx] != '\0' && ToLower(str[startIdx]) == ToLower(nWord[point])) {
-                startIdx++;
-                point++;
-                if (nWord[point] == '\0') {
-                    PrintError("[ERROR] : Konten mengandung kata abusive \"%s\".\n", nWord);
-                    printf("Silahkan input ulang.\n");
-                    return true;
-                }
-            }
-            idx++;
+        if (StrCaseCmp(word, abusiveList[i])) {
+            return true;
         }
         i++;
     }
+    return false;
+}
+
+boolean CheckAbuse(const char str[]) {
+    int i = 0;
+    int idx = 0;
+    char currWord[50];
+
+    while (str[i] != '\0') {
+        if (str[i] == BLANK || str[i] == '\n' || str[i] == '\t') {
+            if (idx > 0) {
+                currWord[idx] = '\0';
+                if (IsAbusive(currWord)) {
+                    PrintError("[ERROR] : Konten mengandung kata abusive \"%s\".\n", currWord);
+                    printf("Silahkan input ulang.\n");
+                    return true;
+                }
+                idx = 0;
+            }
+        } else {
+            if (idx < 49) {
+                currWord[idx++] = str[i];
+            }
+        }
+        i++;
+    }
+
+    // last word
+    if (idx > 0) {
+        currWord[idx] = '\0';
+        if (IsAbusive(currWord)) {
+            PrintError("[ERROR] : Konten mengandung kata abusive \"%s\".\n", currWord);
+            printf("Silahkan input ulang.\n");
+            return true;
+        }
+    }
+
     return false;
 }
