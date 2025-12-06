@@ -156,9 +156,67 @@ boolean DeletePost(const char* postId) {
     while (current != NULL) {
         Post* p = (Post*)current->info;
         if (StrCmp(p->postId, (char*)postId)) {
-            if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
-                return false; // Bukan author
+            // // Only author can delete
+            // if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
+            //     PrintError("[ERROR] : Anda bukan author post ini.\n");
+            //     return false; // Bukan author
+            // }
+
+            // Hapus semua komentar yang terkait dengan post ini (pakai DeleteComment agar ID ter-reduce)
+            Address postCommAddr = getPostAdd(p->postId);
+            if (postCommAddr != NULL) {
+                Tree* tr = (Tree*)postCommAddr->info;
+                while (tr != NULL && tr->root != NULL && tr->root->first != NULL) {
+                    Comment* cmt = (Comment*)tr->root->first->info;
+                    char cid[16];
+                    sprintf(cid, "%d", cmt->commentId);
+                    RemoveVotesByTarget("COMMENT", cid);
+                    DeleteComment(p->postId, cid);
+                }
+
+                // Setelah kosong, hapus dummy + node list komentar
+                if (tr != NULL && tr->root != NULL) {
+                    DeleteSubtree(tr->root); // dummy root saja (kosong)
+                }
+
+                Address prevComm = NULL;
+                Address currComm = comments.head;
+                while (currComm != NULL && currComm != postCommAddr) {
+                    prevComm = currComm;
+                    currComm = currComm->next;
+                }
+                if (currComm != NULL) {
+                    if (prevComm == NULL)
+                        comments.head = currComm->next;
+                    else
+                        prevComm->next = currComm->next;
+                    free(tr);
+                    free(currComm);
+                }
             }
+
+            // Hapus vote untuk post ini
+            RemoveVotesByTarget("POST", p->postId);
+
+            // Lepas post ini dari list subgroddit terkait
+            Subgroddit* s = GetSubgrodditById(p->subgrodditId);
+            if (s != NULL) {
+                Address prevSub = NULL;
+                Address currSub = s->posts.head;
+                while (currSub != NULL) {
+                    if (currSub->info == p) {
+                        if (prevSub == NULL)
+                            s->posts.head = currSub->next;
+                        else
+                            prevSub->next = currSub->next;
+                        free(currSub);
+                        break;
+                    }
+                    prevSub = currSub;
+                    currSub = currSub->next;
+                }
+            }
+
             if (prev) {
                 prev->next = current->next;
             } else {

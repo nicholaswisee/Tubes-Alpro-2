@@ -358,6 +358,27 @@ boolean RemoveVote(const char* userId, const char* targetType, const char* targe
     return false;
 }
 
+void RemoveVotesByTarget(const char* targetType, const char* targetId) {
+    Address current = votes.head;
+    Address prev = NULL;
+    while (current != NULL) {
+        Vote* v = (Vote*)current->info;
+        if (StrCmp(v->targetType, targetType) && StrCmp(v->targetId, targetId)) {
+            Address del = current;
+            current = current->next;
+            if (prev == NULL)
+                votes.head = current;
+            else
+                prev->next = current;
+            free(v);
+            free(del);
+            continue;
+        }
+        prev = current;
+        current = current->next;
+    }
+}
+
 boolean HasVoted(const char* userId, const char* targetType, const char* targetId) {
     return GetVote(userId, targetType, targetId) != NULL;
 }

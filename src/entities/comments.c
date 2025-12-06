@@ -210,6 +210,22 @@ void DeleteSubComment(Tree* tr, TreeAddress node) {
     free(node->info);
     free(node);
 }
+
+static void RemoveVotesInSubtree(TreeAddress node) {
+    if (node == NULL)
+        return;
+    Comment* cmt = (Comment*)node->info;
+    if (cmt != NULL && cmt->commentId != 0) {
+        char cid[16];
+        sprintf(cid, "%d", cmt->commentId);
+        RemoveVotesByTarget("COMMENT", cid);
+    }
+    TreeAddress child = node->first;
+    while (child != NULL) {
+        RemoveVotesInSubtree(child);
+        child = child->next;
+    }
+}
 void DeleteComment(char postId[], char comId[]) {
     Address postAddr = getPostAdd(postId);
     if (postAddr == NULL) {
@@ -226,6 +242,9 @@ void DeleteComment(char postId[], char comId[]) {
         PrintError("[ERROR] : Komentar #%s tidak ditemukan.\n", comId);
         return;
     }
+
+    // Hapus semua vote terkait subtree komentar yang dihapus
+    RemoveVotesInSubtree(child);
 
     DetachTreeNode(parent, child);
     DeleteSubComment(tr, child);

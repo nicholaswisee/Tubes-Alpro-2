@@ -34,6 +34,9 @@ boolean IsSelfVote(const char* targetType, const char* postId, const char* targe
 /* Menghapus Upvote / Downvote pada suatu POST / COMMENT */
 boolean RemoveVote(const char* userId, const char* targetType, const char* targetId);
 
+/* Menghapus semua vote untuk target tertentu */
+void RemoveVotesByTarget(const char* targetType, const char* targetId);
+
 /* Mengecek apakah User sudah melakukan Vote pada suatu POST / COMMENT */
 boolean HasVoted(const char* userId, const char* targetType, const char* targetId);
 
