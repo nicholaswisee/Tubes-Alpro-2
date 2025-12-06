@@ -128,6 +128,11 @@ int main() {
                     PrintError("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
                 else
                     UndoVote("COMMENT", currentCmd.attribute[0], currentCmd.attribute[1]);
+            } else if (StrCmp("SHOW_FEED", currentCmd.cmd)) {
+                if (currentCmd.sumAtt > 2)
+                    PrintError("[ERROR] : terdapat 2 attribut pada perintah ini.\n");
+                else
+                    ShowFeed(currentCmd.attribute[0], currentCmd.attribute[1]);
                 //=======================================================================================
                 //                         SOCIAL
                 //=======================================================================================

@@ -31,6 +31,9 @@ int StrToInt(const char str[]);
 // Returns negative if date1 < date2, 0 if equal, positive if date1 > date2
 int DateCmp(const char date1[], const char date2[]);
 
+// Returns the absolute difference in seconds between two dates
+unsigned long DateDiff(const char date1[], const char date2[]);
+
 //===== Convert character to lowercase =====
 char ToLower(char c);
 

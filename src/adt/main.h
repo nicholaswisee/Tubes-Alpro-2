@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <time.h>
+#include <stdarg.h>
 // User-Defined Header
 #include "boolean.h"
 #include "string.h"
@@ -19,7 +20,6 @@
 #include "parse.h"
 #include "help.h"
 #include "register.h"
-#include "search.h"
 #include "hashing.h"
 #include "abusive.h"
 #include "printer.h"
@@ -33,5 +33,7 @@
 #include "inisialisasi.h"
 #include "login.h"
 #include "logout.h"
+#include "feed.h"
+#include "search.h"
 
 #endif
