@@ -65,10 +65,18 @@ void InputPost() {
 
     printf("Masukkan judul post:\n");
     STARTLINE();
+    if (StrLen(currentWord.tabWord) >= 256) {
+        PrintError("[ERROR]: Judul post terlalu panjang! Maksimal 255 karakter.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, title, sizeof(title));
 
     printf("Masukkan konten post:\n");
     STARTLINE();
+    if (StrLen(currentWord.tabWord) >= 1024) {
+        PrintError("[ERROR]: Konten post terlalu panjang! Maksimal 1023 karakter.\n");
+        return;
+    }
     StrNCpy(currentWord.tabWord, content, sizeof(content));
 
     Address node = posts.head;

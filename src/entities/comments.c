@@ -7,7 +7,6 @@ Comment* WriteComment(char postId[], char comId[]) {
     Comment* cmt = malloc(sizeof(Comment));
     if (cmt == NULL)
         return NULL;
-    STARTLINE();
     StrCpy(currentWord.tabWord, cmt->contents); // set Comment content
     StrCpy(currentUser.user_id, cmt->authorId); // set author ID
     cmt->parentCommentId = StrToInt(comId);     // set ParentCOmment ID
@@ -217,6 +216,11 @@ void DeleteComment(char postId[], char comId[]) {
 
 void AddComment(char postId[], char comId[]) {
     printf("Masukkan isi komentar : \n");
+    STARTLINE();
+    if (StrLen(currentWord.tabWord) >= 1000) {
+        PrintError("[ERROR]: Isi komentar terlalu panjang! Maksimal 999 karakter.\n");
+        return;
+    }
     Comment* currCmt = WriteComment(postId, comId);
     Address addr = getPostAdd(postId);
     if (addr == NULL) { // kosong di list of comment, dan juga list of post

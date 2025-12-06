@@ -94,6 +94,12 @@ boolean DeleteSubgroddit(const char* name) {
 boolean SubgrodditExists(const char* name) { return FindSubgroddit(name) != NULL; }
 
 void CreateSubgrodditCommand(const char* name) {
+    // Validate name length (max 53 chars including null terminator)
+    if (StrLen(name) >= 53) {
+        PrintError("[ERROR]: Nama subgroddit terlalu panjang! Maksimal 52 karakter.\n");
+        return;
+    }
+
     // Validate name starts with "r/"
     if (name[0] != 'r' || name[1] != '/') {
         PrintError("[ERROR]: Nama subgroddit harus dimulai dengan 'r/'\n");
