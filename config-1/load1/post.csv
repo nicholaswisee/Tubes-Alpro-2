@@ -1,6 +1,7 @@
-ENCRYPTED
-*S3rs+,qQ@DD$MN!k[tE*-`h'folCUb[%M\h*hC)hW[p8DL{X\o_M3D,LO[Tft*c:|YA#U^!inFfMwom4JWo\)6XE{{+oM',L0r`
-Mq|a-9-fUalR{[YUIcd CN"T,bKjTa`8xFhmkE19kxKx^.0PWV'%u-P|ulZrSPa%<]^[x(>H=^%YF5!Rkm'Nw*9O0'I~QhV|]~1CrCaz82\@y[TnOhTm3#TQ`+as=>OSy9~?0H$~`QVn+gY"b $he:z!V`xUcn"(N\l([)ARLZ'l7%bhpk<_]HE7
-rp!Jr2cR>Xxs* C%%{"#K%Gcl28U3Q[`?#Z0jyk"cw-NZ\VW^)z,mNq1R2\!N TB;Ok`"17C,Vo"66-.`kGO-@}m|_H|i6I$Psl@xGZ7be>[*GFEspD`<pYXeR- kHC$SvBL{5/=
-KE0d0r H74_5^1O[O9yF3_vKv?uR5N"8rW;[*<WE,>swWo L#gg&sES.["^N."7"f/,Ir(DP5~[uB\dG*?K_d)4xDv_?k_M&UX|S}9$Q{(3xD(]DmZcjs@y1[WZt%eq"
-SM8l9D(P?<g?fs2>2{\)uBo.Y"?_LR~C#1G3Sg&|<VP,lr;+;A=-K_t_D-j(Qe"O4]Ys@U]~Y=.H8:Ju?7JAjhkxVF0og_.*Q*yU[duWmgv"yE$ G@7h2IAd
+post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes
+P001,S001,USER001,"Perbedaan BFS dan DFS","Ada yang bisa jelaskan perbedaan dan kasus penggunaan BFS serta DFS?",2025-11-02 21:10:10,45,3
+P002,S001,USER007,"Cara kerja Topological Sort","Konten untuk post P002...",2025-11-02 21:10:10,28,1
+P003,S001,USER003,"Optimasi Dijkstra vs A*","Konten untuk post P003...",2025-11-03 21:10:10,87,2
+P004,S003,USER007,"Best C textbooks?","Konten untuk post P004...",2025-10-31 21:10:10,18,0
+P005,S001,USER9,"halo semua","kapan kuliah in berakhir",2025-12-06 19:30:49,0,0
+P006,S006,USER9,"i love kuliah","love",2025-12-06 19:31:27,0,0
