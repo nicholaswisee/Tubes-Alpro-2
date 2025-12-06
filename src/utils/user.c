@@ -12,7 +12,7 @@ boolean CanCreateUser(UserList* L) {
 void CreateUserId(int IdValue, char result[]) {
     if (IdValue > 999)
         IdValue = 999;
-    snprintf(result, 8, "USER%03d", IdValue);
+    snprintf(result, 16, "USER%03d", IdValue);
 }
 
 boolean CreateUser(char username[], char password[], UserList* L) {

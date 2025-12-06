@@ -15,4 +15,5 @@ void Initialize() {
         PrintError("[ERROR] : Folder tidak ditemukan.\n");
     }
     printf("================================================================\n");
+    hashState = false;
 }
