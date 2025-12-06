@@ -156,11 +156,11 @@ boolean DeletePost(const char* postId) {
     while (current != NULL) {
         Post* p = (Post*)current->info;
         if (StrCmp(p->postId, (char*)postId)) {
-            // // Only author can delete
-            // if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
-            //     PrintError("[ERROR] : Anda bukan author post ini.\n");
-            //     return false; // Bukan author
-            // }
+            // Only author can delete
+            if (!StrCmp(p->authorId, (char*)currentUser.user_id)) {
+                PrintError("[ERROR] : Anda bukan author post ini.\n");
+                return false; // Bukan author
+            }
 
             // Hapus semua komentar yang terkait dengan post ini (pakai DeleteComment agar ID ter-reduce)
             Address postCommAddr = getPostAdd(p->postId);
