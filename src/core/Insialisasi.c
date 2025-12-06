@@ -5,7 +5,7 @@ void Initialize() {
     struct stat info;
 
     printf("================================================================\n");
-    printf("Selamat datang di Groddit! \n");
+    printf("Selamat datang di Blueddit! \n");
     printf("Masukkan folder konfigurasi untuk dimuat : ");
     STARTLINE();
     if (stat(currentWord.tabWord, &info) == 0 && S_ISDIR(info.st_mode)) {
