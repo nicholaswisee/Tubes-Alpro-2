@@ -498,11 +498,11 @@ void SaveAll() {
     currentKey = fileKey.head;
     // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
     SaveUser(mode, doHash);
-    SaveVote(mode);
+    SaveSubgroddit(mode);
     SavePost(mode);
     SaveComment(mode);
     SaveSocial(mode);
-    SaveSubgroddit(mode);
+    SaveVote(mode);
 }
 
 void LoadAll() {
@@ -510,11 +510,11 @@ void LoadAll() {
     currentKey = fileKey.head;
     hashState = false;
     // WARNING : DO NOT MODIFY THE SEQUENCE (Load & Save must have the same Seq)
+    LoadAbusive();
     LoadUser();
-    LoadVote();
+    LoadSubgroddit();
     LoadPost();
     LoadComment();
     LoadSocial();
-    LoadSubgroddit();
-    LoadAbusive();
+    LoadVote();
 }

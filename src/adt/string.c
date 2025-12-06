@@ -118,6 +118,38 @@ int DateCmp(const char date1[], const char date2[]) {
     return sec1 - sec2;
 }
 
+unsigned long DateDiff(const char date1[], const char date2[]) {
+    // Parse date1: DD-MM-YYYY HH:MM:SS
+    int day1 = (date1[0] - '0') * 10 + (date1[1] - '0');
+    int month1 = (date1[3] - '0') * 10 + (date1[4] - '0');
+    int year1 = (date1[6] - '0') * 1000 + (date1[7] - '0') * 100 + (date1[8] - '0') * 10 + (date1[9] - '0');
+    int hour1 = (date1[11] - '0') * 10 + (date1[12] - '0');
+    int min1 = (date1[14] - '0') * 10 + (date1[15] - '0');
+    int sec1 = (date1[17] - '0') * 10 + (date1[18] - '0');
+
+    // Parse date2: DD-MM-YYYY HH:MM:SS
+    int day2 = (date2[0] - '0') * 10 + (date2[1] - '0');
+    int month2 = (date2[3] - '0') * 10 + (date2[4] - '0');
+    int year2 = (date2[6] - '0') * 1000 + (date2[7] - '0') * 100 + (date2[8] - '0') * 10 + (date2[9] - '0');
+    int hour2 = (date2[11] - '0') * 10 + (date2[12] - '0');
+    int min2 = (date2[14] - '0') * 10 + (date2[15] - '0');
+    int sec2 = (date2[17] - '0') * 10 + (date2[18] - '0');
+
+    // Convert to total seconds (asumsi 1 tahun 365 hari)
+    unsigned long totalSec1 = ((unsigned long)year1 * 365 * 24 * 60 * 60) +
+                              ((unsigned long)month1 * 30 * 24 * 60 * 60) + ((unsigned long)day1 * 24 * 60 * 60) +
+                              ((unsigned long)hour1 * 60 * 60) + ((unsigned long)min1 * 60) + (unsigned long)sec1;
+
+    unsigned long totalSec2 = ((unsigned long)year2 * 365 * 24 * 60 * 60) +
+                              ((unsigned long)month2 * 30 * 24 * 60 * 60) + ((unsigned long)day2 * 24 * 60 * 60) +
+                              ((unsigned long)hour2 * 60 * 60) + ((unsigned long)min2 * 60) + (unsigned long)sec2;
+
+    if (totalSec1 <= totalSec2)
+        return (unsigned long)totalSec2 - totalSec1;
+    else
+        return (unsigned long)totalSec1 - totalSec2;
+}
+
 char ToLower(char c) {
     if (c >= 'A' && c <= 'Z') {
         return c + 32;
