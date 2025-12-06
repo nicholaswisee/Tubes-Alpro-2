@@ -1,11 +1,6 @@
 #include "../adt/main.h"
 
 void ShowFeed(const char state[], const char limit[]) {
-    // cari following
-    // kalau null, nampilin pesan belum ikutin siapapun
-
-    // dari following, nampilin post terbaru dari account yg di follow
-
     // build array
     time_t now = time(NULL);
     struct tm* t = localtime(&now);

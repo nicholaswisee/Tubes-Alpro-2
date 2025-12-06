@@ -35,5 +35,5 @@
 #include "logout.h"
 #include "feed.h"
 #include "search.h"
-
+#include "trending.h"
 #endif

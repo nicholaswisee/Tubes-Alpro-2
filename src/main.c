@@ -210,7 +210,15 @@ int main() {
                 } else {
                     SearchSubgroddit(currentCmd.attribute[0]);
                 }
-
+                //=======================================================================================
+                //                         BONUS
+                //=======================================================================================
+            } else if (StrCmp("TRENDING", currentCmd.cmd)) {
+                if (currentCmd.sumAtt != 3) {
+                    PrintError("[ERROR] : terdapat 3 attribut pada perintah ini.\n");
+                } else {
+                    ShowTrending(currentCmd.attribute[0], currentCmd.attribute[1], currentCmd.attribute[2]);
+                }
                 //=======================================================================================
                 //                         OTHERS
                 //=======================================================================================
