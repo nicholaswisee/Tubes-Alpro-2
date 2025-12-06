@@ -199,22 +199,41 @@ void DeleteSubComment(Tree* tr, TreeAddress node) {
 void DeleteComment(char postId[], char comId[]) {
     Address postAddr = getPostAdd(postId);
     if (postAddr == NULL) {
-        PrintError("[ERROR] : Postingan %s tidak ditemukan\n", postId);
+        PrintError("[ERROR] : Postingan %s tidak ditemukan.\n", postId);
         return;
     }
+
+    int commentId = StrToInt(comId);
     Tree* tr = (Tree*)postAddr->info;
-    TreeAddress parent = findCommentParentNode(tr->root, StrToInt(comId));
-    TreeAddress child = getCommentAddr(postAddr, StrToInt(comId));
+    TreeAddress parent = findCommentParentNode(tr->root, commentId);
+    TreeAddress child = getCommentAddr(postAddr, commentId);
+
     if (child == NULL || parent == NULL) {
-        PrintError("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
+        PrintError("[ERROR] : Komentar #%s tidak ditemukan.\n", comId);
         return;
     }
+
     DetachTreeNode(parent, child);
     DeleteSubComment(tr, child);
-    // PrintAll();
+    PrintSuccess("Komentar #%s beserta balasannya berhasil dihapus.\n", comId);
 }
 
 void AddComment(char postId[], char comId[]) {
+    Address addr = getPostAdd(postId);
+    if (addr == NULL) { // kosong di list of comment, dan juga list of post
+        PrintError("[ERROR] : Postingan %s tidak ditemukan.\n", postId);
+        return;
+    }
+
+    // Check if parent comment exists when comId != -1
+    if (StrToInt(comId) != (-1)) {
+        TreeAddress trAdd = getCommentAddr(addr, StrToInt(comId));
+        if (trAdd == NULL) {
+            PrintError("[ERROR] : Komentar #%s tidak ditemukan.\n", comId);
+            return;
+        }
+    }
+
     printf("Masukkan isi komentar : \n");
     STARTLINE();
     if (StrLen(currentWord.tabWord) >= 1000) {
@@ -222,21 +241,12 @@ void AddComment(char postId[], char comId[]) {
         return;
     }
     Comment* currCmt = WriteComment(postId, comId);
-    Address addr = getPostAdd(postId);
-    if (addr == NULL) { // kosong di list of comment, dan juga list of post
-        PrintError("[ERROR] : Postingan %s tidak ditemukan\n", postId);
-        return;
-    }
     Tree* tr = (Tree*)addr->info;
     if (StrToInt(comId) == (-1)) {
         AddChild(tr->root, NewTreeNode(currCmt));
         printf("Komentar berhasil ditambahkan ke post %s\n", postId);
     } else {
         TreeAddress trAdd = getCommentAddr(addr, StrToInt(comId));
-        if (trAdd == NULL) {
-            PrintError("[ERROR] : Komentar #%s tidak ditemukan\n", comId);
-            return;
-        }
         AddChild(trAdd, NewTreeNode(currCmt));
         printf("Balasan berhasil ditambahkan ke komentar #%s\n", comId);
     }
@@ -268,7 +278,7 @@ void AddCommentFile(Comment* cmt) {
     } else {
         TreeAddress trAdd = getCommentAddr(addr, cmt->parentCommentId);
         if (trAdd == NULL) {
-            PrintError("[ERROR] : Komentar parent #%d tidak ditemukan untuk post %s\n", cmt->parentCommentId,
+            PrintError("[ERROR] : Komentar parent #%d tidak ditemukan. untuk post %s\n", cmt->parentCommentId,
                        cmt->postId);
             free(cmt); // Free memory karena comment tidak bisa ditambahkan
             return;
