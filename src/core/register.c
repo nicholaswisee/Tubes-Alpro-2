@@ -62,7 +62,7 @@ void UserRegister() {
         StrCpy(currentWord.tabWord, password);
 
     if (CreateUser(username, password, &userList)) {
-        PrintSuccess("\nAkun dengan username %s berhasil didaftarkan! ", username);
+        PrintSuccess("Akun dengan username %s berhasil didaftarkan! ", username);
         printf("Silahkan gunakan perintah LOGIN untuk mengakses fitur-fitur "
                "Groddit\n");
         CreateSocialDummy(FindLastUser(&userList).user_id);
