@@ -168,30 +168,57 @@ boolean IsFollowing(User usr1, User usr2) {
     }
     return false;
 }
-
 int CountMutual(User usr) {
     int currUsrIdx = findSocialUserIndex(currentUser.user_id);
     if (currUsrIdx == -1)
         return 0;
 
+    char counted[100][8];
+    int countedSize = 0;
     int mutual = 0;
-    Address firstLayerAddr = socList.follow[currUsrIdx].head;
-    while (firstLayerAddr != NULL) {
-        UserAddress firstLayerUser = (UserAddress)firstLayerAddr->info; // first layer: orang yg di-follow currentUser
 
+    Address firstLayerAddr = socList.follow[currUsrIdx].head;
+    while (firstLayerAddr != NULL) {                                    // looping semua first layer following
+        UserAddress firstLayerUser = (UserAddress)firstLayerAddr->info; // first layer user yg difollow
+
+        // Check first layer follow usr
+        if (IsFollowing(firstLayerUser->value, usr)) {
+            boolean alreadyCounted = false;
+            // cek apakah sudah ad nodenya?
+            for (int i = 0; i < countedSize; i++) {
+                if (StrCmp(counted[i], firstLayerUser->value.user_id)) {
+                    alreadyCounted = true;
+                    break;
+                }
+            }
+            if (!alreadyCounted) { // jik abelum ad
+                StrCpy(firstLayerUser->value.user_id, counted[countedSize++]);
+                mutual++;
+            }
+        }
+
+        // Check second layer
         int firstLayerIdx = findSocialUserIndex(firstLayerUser->value.user_id);
         Address secLayerAddr = socList.follow[firstLayerIdx].head;
-        while (secLayerAddr != NULL) { // second layer: orang yg di-follow first layer
+        while (secLayerAddr != NULL) {
             UserAddress secLayerUser = (UserAddress)secLayerAddr->info;
-            if (IsFollowing(secLayerUser->value, usr)) // check apakah second layer follow usr
-                mutual++;
+
+            if (IsFollowing(secLayerUser->value, usr)) {
+                boolean alreadyCounted = false;
+                for (int i = 0; i < countedSize; i++) {
+                    if (StrCmp(counted[i], secLayerUser->value.user_id)) {
+                        alreadyCounted = true;
+                        break;
+                    }
+                }
+                if (!alreadyCounted) {
+                    StrCpy(secLayerUser->value.user_id, counted[countedSize++]);
+                    mutual++;
+                }
+            }
             secLayerAddr = secLayerAddr->next;
         }
 
-        // check apakah first layer juga follow usr
-        if (IsFollowing(firstLayerUser->value, usr)) {
-            mutual++;
-        }
         firstLayerAddr = firstLayerAddr->next;
     }
     return mutual;
