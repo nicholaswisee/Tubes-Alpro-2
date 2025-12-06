@@ -2,7 +2,16 @@
 
 List comments;
 // FOR EACH LIST, MAKE A DUMMY AS HEAD OF THE TREE
-
+int GenerateId() {
+    Address cmtAddr = comments.head;
+    int id = 0;
+    while (cmtAddr != NULL) {
+        Tree* tr = (Tree*)cmtAddr->info;
+        id += CountTree(tr->root); // set comment ID
+        cmtAddr = cmtAddr->next;
+    }
+    return id;
+}
 Comment* WriteComment(char postId[], char comId[]) {
     Comment* cmt = malloc(sizeof(Comment));
     if (cmt == NULL)
@@ -15,8 +24,7 @@ Comment* WriteComment(char postId[], char comId[]) {
     cmt->upVotes = 0;                           // Initiate 0
     Address addr = getPostAdd(postId);
     if (addr != NULL) {
-        Tree* tr = (Tree*)addr->info;
-        cmt->commentId = CountTree(tr->root); // set comment ID
+        cmt->commentId = GenerateId() + 1;
     } else
         cmt->commentId = 1; // initiate comment ID if it was first cmt
     return cmt;

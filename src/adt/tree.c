@@ -65,7 +65,8 @@ void DetachTreeNode(TreeAddress parent, TreeAddress target) {
 int CountTree(TreeAddress trAddr) {
     if (trAddr == NULL)
         return 0;
-    int count = 1;
+    Comment* cmt = (Comment*)trAddr->info;
+    int count = (cmt == NULL || cmt->commentId != 0) ? 1 : 0; // skip dummy commentId 0
     count += CountTree(trAddr->first);
     count += CountTree(trAddr->next);
     return count;
